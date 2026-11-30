@@ -50,17 +50,17 @@ Lihat `.env.example`. Yang paling berguna:
 
 ## Aturan yang dijaga kode
 
-> * LLM tidak mengisi `nilai.jumlah`, `nilai.satuan`, `tenggat.iso`; selalu `null` dari adaptor.
-> * `kutipan` harus potongan persis dari teks butir, `jumlah_teks` harus tertulis di teks, tahun pada ekspresi tenggat harus tertulis di teks. Pelanggaran: coba ulang sekali dengan pesan galat, lalu `EkstraksiGagal`.
-> * `judge_match` dan `judge_support` yang keluarannya rusak menjadi `tidak_pasti`. Galat jaringan atau kuota tidak diubah menjadi `tidak_pasti`; itu `PenyediaGagal`, supaya angka evaluasi tidak tercemar galat teknis.
-> * Teks dokumen dibungkus tag dan diperlakukan sebagai data, bukan perintah.
+* LLM tidak mengisi `nilai.jumlah`, `nilai.satuan`, `tenggat.iso`; selalu `null` dari adaptor.
+* `kutipan` harus potongan persis dari teks butir, `jumlah_teks` harus tertulis di teks, tahun pada ekspresi tenggat harus tertulis di teks. Pelanggaran: coba ulang sekali dengan pesan galat, lalu `EkstraksiGagal`.
+* `judge_match` dan `judge_support` yang keluarannya rusak menjadi `tidak_pasti`. Galat jaringan atau kuota tidak diubah menjadi `tidak_pasti`; itu `PenyediaGagal`, supaya angka evaluasi tidak tercemar galat teknis.
+* Teks dokumen dibungkus tag dan diperlakukan sebagai data, bukan perintah.
 
 ## Penyimpangan kecil dari kontrak (disetujui Rifa)
 
-> 1. `extract` menerima argumen opsional `id_butir`, `versi`, `halaman`, karena skema butir mewajibkan ketiganya dan pemecah butirlah yang tahu nilainya.
-> 2. `extract` mengembalikan `None` bila teks ternyata bukan komitmen (filter kata kunci pasti meloloskan sebagian "will" yang hanya deskriptif). Alternatifnya memaksa LLM mengarang butir.
-> 3. Bila satu teks memuat beberapa komitmen, hanya yang pertama diekstrak dan butir diberi catatan. Pemecah butir memecah sampai satu komitmen per butir, dan butir yang masih memuat dua komitmen dicatat di `catatan`.
-> 4. Kata "akan" dan "will" polos diberi `kewajiban: tidak_jelas` oleh prompt. Di sisi pembanding Rifa, perubahan kewajiban yang melibatkan `tidak_jelas` ditandai `perlu_ditinjau`.
+1. `extract` menerima argumen opsional `id_butir`, `versi`, `halaman`, karena skema butir mewajibkan ketiganya dan pemecah butirlah yang tahu nilainya.
+2. `extract` mengembalikan `None` bila teks ternyata bukan komitmen (filter kata kunci pasti meloloskan sebagian "will" yang hanya deskriptif). Alternatifnya memaksa LLM mengarang butir.
+3. Bila satu teks memuat beberapa komitmen, hanya yang pertama diekstrak dan butir diberi catatan. Pemecah butir memecah sampai satu komitmen per butir, dan butir yang masih memuat dua komitmen dicatat di `catatan`.
+4. Kata "akan" dan "will" polos diberi `kewajiban: tidak_jelas` oleh prompt. Di sisi pembanding Rifa, perubahan kewajiban yang melibatkan `tidak_jelas` ditandai `perlu_ditinjau`.
 
 ## Kuota tercatat (paket gratis AI Studio, 30 November 2026)
 
@@ -86,11 +86,13 @@ Dengan cakupan dokumen NDC pada bagian target saja (sekitar 10 butir per dokumen
 
 ### Keputusan biaya
 
-> * **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan. Perekaman memakai `gemini-3.5-flash-lite` (500 RPD, 15 RPM) dan disebar ke **1 dan 2 Desember 2026**. Cache bersifat tambah-saja dan percobaan ulang dihitung ke RPD, jadi tiap hari disisakan margin.
-> * **Cadangan (Tier 1):** hanya bila setelah 2 Desember kuota gratis masih kurang. Dessi mengabari Rifa; cadangannya satu akun dengan batas anggaran, dan keputusan akhir ada pada Rifa. Perkiraan kasar untuk ~260 panggilan `extract` (di bawah 500K token input dan 150K token output): sekitar $2–$5, berdasarkan tarif yang dicatat Dessi (~$2–$4 per 1M token input dan ~$10–$20 per 1M token output untuk lini model utama). Angka ini belum dicocokkan ulang dengan halaman harga resmi (`ai.google.dev/gemini-api/docs/pricing`); cek dulu sebelum penagihan diaktifkan.
+* **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan. Penyetelan prompt pada **1 Desember 2026** dibatasi sekitar **100 panggilan** (pakai `TROTH_CACHE` terpisah), karena ikut memakai RPD dan tiap perubahan `PROMPT_VERSI` membuat cache lama tidak terpakai. Perekaman penuh memakai `gemini-3.5-flash-lite` (500 RPD, 15 RPM) dan baru dimulai setelah prompt final dan pasangan uji Noval final (Rabu 2 Desember 23.00), jadi rekam sintetis kemungkinan **Kamis 3 Desember 2026**, disebar ke dua jendela kuota bila perlu. Cache bersifat tambah-saja dan percobaan ulang dihitung ke RPD, jadi tiap jendela disisakan margin.
+* **Cadangan (Tier 1):** hanya bila setelah perekaman tahap pertama kuota gratis masih kurang. Dessi mengabari Rifa; cadangannya satu akun dengan batas anggaran, dan keputusan akhir ada pada Rifa. Perkiraan kasar untuk ~260 panggilan `extract` (di bawah 500K token input dan 150K token output): sekitar $2–$5, berdasarkan tarif yang dicatat Dessi (~$2–$4 per 1M token input dan ~$10–$20 per 1M token output untuk lini model utama). Angka ini belum dicocokkan ulang dengan halaman harga resmi (`ai.google.dev/gemini-api/docs/pricing`); cek dulu sebelum penagihan diaktifkan.
+
+RPD direset tengah malam waktu Pasifik, kira-kira pukul 15.00 WIB pada musim dingin (belum dicek ulang di halaman rate limit; cek `aistudio.google.com/rate-limit` sebelum merekam). Jam 00.00–15.00 WIB masih memakai kuota hari sebelumnya.
 
 Setelah run final selesai: `python -m radar.model info` menampilkan jumlah entri cache aktual.
 
 ## Yang masih draf
 
-Prompt di `radar/prompt.py` masih berstatus draf awal yang baru lolos uji panggilan dasar. Penyetelan dilakukan pada 1 Desember menggunakan bagian target NDC 2022. Perekaman ke `data/cache/model.jsonl` baru dilakukan setelah prompt selesai dituning dan `PROMPT_VERSI` ditetapkan final (tanpa entri `uji-1`). Contoh few-shot memakai dokumen fiktif Laut Tenang dan Harbourview Council; keduanya dilarang muncul di pasangan uji Noval.
+Prompt di `radar/prompt.py` masih berstatus draf awal yang baru lolos uji panggilan dasar. Penyetelan dilakukan pada 1 Desember menggunakan bagian target NDC 2022, dibatasi sekitar 100 panggilan. Perekaman ke `data/cache/model.jsonl` baru dilakukan setelah prompt selesai dituning dan `PROMPT_VERSI` ditetapkan final (tanpa entri `uji-1`). Contoh few-shot memakai dokumen fiktif Laut Tenang dan Harbourview Council; keduanya dilarang muncul di pasangan uji Noval.
