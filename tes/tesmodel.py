@@ -395,7 +395,7 @@ def test_konfigurasi_bawaan_adalah_mode_contoh(monkeypatch):
     for n in ("TROTH_MODE", "TROTH_SEGAR", "TROTH_MODEL", "TROTH_MODEL_PENILAI"):
         monkeypatch.delenv(n, raising=False)
     k = M.Konfigurasi.dari_env()
-    assert k.mode == "contoh" and k.model_ekstraksi == "gemini-4-hydrogen" and k.penilai == "gemini-4-hydrogen"
+    assert k.mode == "contoh" and k.model_ekstraksi == "gemini-3.5-flash-lite" and k.penilai == "gemini-3.5-flash-lite"
 
 
 def test_mode_tak_dikenal_ditolak(monkeypatch):

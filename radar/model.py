@@ -84,7 +84,7 @@ class Konfigurasi:
     mode: str = "contoh"
     cache: Path = CACHE_BAWAAN
     segar: bool = False
-    model_ekstraksi: str = "gemini-4-hydrogen"
+    model_ekstraksi: str = "gemini-3.5-flash-lite"
     model_penilai: str = ""          # kosong = sama dengan model_ekstraksi
     thinking: str = "low"            # hemat kuota; naikkan bila mutu ekstraksi kurang
     jeda_detik: float = 0.0          # jarak minimum antarpanggilan, isi 60/RPM bila perlu
@@ -99,7 +99,7 @@ class Konfigurasi:
             mode=e("TROTH_MODE", "contoh").strip().lower(),
             cache=Path(e("TROTH_CACHE", str(CACHE_BAWAAN))),
             segar=e("TROTH_SEGAR", "") == "1",
-            model_ekstraksi=e("TROTH_MODEL", "gemini-4-hydrogen"),
+            model_ekstraksi=e("TROTH_MODEL", "gemini-3.5-flash-lite"),
             model_penilai=e("TROTH_MODEL_PENILAI", ""),
             thinking=e("TROTH_THINKING", "low"),
             jeda_detik=_env_float("TROTH_JEDA_DETIK", 0.0),
