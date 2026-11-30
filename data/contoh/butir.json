@@ -1,0 +1,14 @@
+{
+  "id": "v1-002",
+  "versi": "2025",
+  "halaman": 1,
+  "kutipan": "Pemerintah Kota Sungai Biru wajib menyediakan 20 halte bus listrik sampai 2028.",
+  "pelaku": "Pemerintah Kota Sungai Biru",
+  "tindakan": "menyediakan halte bus listrik",
+  "nilai": {"jumlah_teks": "20", "jumlah": 20, "satuan": "halte", "kondisi": null},
+  "tenggat": {"ekspresi": {"tipe": "tahun", "nilai": 2028, "bagian": null}, "iso": "2028-12-31"},
+  "dasar": null,
+  "kewajiban": "wajib",
+  "cakupan": ["transportasi"],
+  "catatan": []
+}

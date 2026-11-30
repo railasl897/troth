@@ -1,0 +1,19 @@
+{
+  "jenis": "tenggat_bergeser",
+  "butir_lama": "v1-002",
+  "butir_baru": "v2-002",
+  "detail": {"dari": "2028-12-31", "ke": "2032-12-31", "selisih_bulan": 48},
+  "kutipan_lama": "wajib menyediakan 20 halte bus listrik sampai 2028",
+  "kutipan_baru": "wajib menyediakan 20 halte bus listrik sampai 2032",
+  "langkah": [
+    "tahun 2028, bagian tanpa keterangan: 31 Desember, 2028-12-31",
+    "tahun 2032, bagian tanpa keterangan: 31 Desember, 2032-12-31",
+    "tanggal berbeda: selisih 48 bulan, tenggat bergeser"
+  ],
+  "bukti": {
+    "kutipan_ada": true,
+    "dukungan": "mendukung",
+    "status": "terverifikasi",
+    "alasan": "Kedua kutipan memuat tindakan yang sama dengan tahun yang berbeda."
+  }
+}

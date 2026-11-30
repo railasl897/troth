@@ -1,0 +1,14 @@
+{
+  "id_pasangan": "sint01",
+  "bahasa": "id",
+  "sumber": "sintetis",
+  "berkas_lama": "data/sintetis/s01lama.txt",
+  "berkas_baru": "data/sintetis/s01baru.txt",
+  "kunci": [
+    {"jenis": "nilai_berubah", "kutipan_lama": "sebesar 30 persen dibanding tahun dasar 2020", "kutipan_baru": "sebesar 25 persen dibanding tahun dasar 2020"},
+    {"jenis": "tenggat_bergeser", "kutipan_lama": "20 halte bus listrik sampai 2028", "kutipan_baru": "20 halte bus listrik sampai 2032"},
+    {"jenis": "kewajiban_berubah", "kutipan_lama": "wajib mengelola 60 persen sampah organik", "kutipan_baru": "berupaya mengelola 60 persen sampah organik"},
+    {"jenis": "dihapus", "kutipan_lama": "menghentikan pembakaran sampah terbuka pada 2027", "kutipan_baru": null},
+    {"jenis": "ditambahkan", "kutipan_lama": null, "kutipan_baru": "memasang 500 titik pengisian kendaraan listrik pada 2031"}
+  ]
+}
