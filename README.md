@@ -1,0 +1,44 @@
+# Goalpost Radar
+
+Goalpost Radar compares two versions of a commitment document (for example a national climate pledge or a city policy) and reports what shifted: values, deadlines, obligation strength, baselines, scope, removed and added commitments. Every reported change links to the exact quote in both versions. The output is a first-pass check for a human reviewer, not an accusation.
+
+Languages supported: Indonesian and English only.
+
+Status: work in progress for SLAY HACKS 2026. The time and number resolver, the data contract and the tests are in place. The extraction, alignment, evidence checker and UI follow.
+
+## Design rule
+
+The LLM never decides what changed and never writes a final date. It fills a strict JSON schema and gives a second opinion. Deterministic code resolves dates and numbers, applies the change rules, and checks that each quote exists in the document.
+
+## Install and test
+
+    python3 -m pip install pytest jsonschema
+    python3 -m pytest -q
+    python3 -m radar.validasi data/contoh/*.json
+
+The resolver uses only the Python standard library.
+
+## Date conventions (from `radar/waktu.py`)
+
+| Phrase | Resolved to |
+|---|---|
+| `2030`, `end of 2030`, `akhir 2030` | 2030-12-31 |
+| `mid-2030`, `pertengahan 2030` | 2030-06-30 |
+| `early 2030`, `awal 2030` | 2030-03-31 (end of quarter 1) |
+| `June 2030` | last day of the month |
+| `Q2 2030`, `kuartal II 2030` | last day of the quarter |
+| `12/03/2030` | day/month/year |
+| `five years after adoption` | needs an anchor date, otherwise flagged for review |
+| `before 2030`, `soon` | flagged for review (ambiguous) |
+
+## Number conventions (from `radar/angka.py`)
+
+Decimal comma and decimal point are both read (`31,89%` and `31.89 percent`). A single separator followed by exactly three digits (`1.000`) is ambiguous between languages, so it is flagged unless the language is given. Ranges (`65-75%`) keep both bounds.
+
+## Data contract
+
+See `docs/KONTRAK.md` (Indonesian) and the JSON schemas in `skema/`.
+
+## Limits
+
+Test data is small and partly synthetic. Results on it do not show general accuracy. Synthetic documents are fictional and marked as such.
