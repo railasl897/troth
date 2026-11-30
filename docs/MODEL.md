@@ -54,7 +54,7 @@ Setelah run pertama: `python -m radar.model info` menampilkan jumlah entri cache
 
 ## Kuota tercatat
 
-RPM: ___  TPM: ___  RPD: ___  (diisi Dessi dari AI Studio, tanggal: ___)
+RPM: 5  TPM: 250K  RPD: 20  (diisi Dessi dari AI Studio, tanggal: 30 November 2026)
 
 ## Yang masih draf
 
