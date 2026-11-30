@@ -18,7 +18,10 @@ Hasil verifikasi yang dilakukan Dessi (30 November 2026):
 ```text
 $ TROTH_MODE=gemini TROTH_THINKING=minimal python -u -m radar.model uji
 mode=gemini model=gemini-3.5-flash-lite penilai=gemini-3.5-flash-lite thinking=minimal jeda=0.0s prompt=2026-11-30.1
-PenyediaGagal: GEMINI_API_KEY belum diatur. Isi di lingkungan atau berkas .env (jangan di-commit).
+extract      -> {"id": "uji-1", "versi": "uji", "halaman": null, "kutipan": "Pemerintah Kabupaten Contoh wajib menanam 500 pohon pada akhir 2029", "pelaku": "Pemerintah Kabupaten Contoh", "tindakan": "menanam pohon", "nilai": {"jumlah_teks": "500", "jumlah": null, "satuan": null, "kondisi": null}, "tenggat": {"ekspresi": {"tipe": "tahun", "nilai": 2029, "bagian": "akhir"}, "iso": null}, "dasar": null, "kewajiban": "wajib", "cakupan": [], "catatan": []}
+judge_match  -> sama
+judge_support-> {'dukungan': 'mendukung', 'alasan': 'Kutipan lama menyebutkan akhir 2029 dan kutipan baru menyebutkan akhir 2031, yang menunjukkan pergeseran tenggat sesuai dengan klaim.'}
+selesai dalam 6.3 detik; 3 panggilan (kurang bila ada yang dari cache)
 ```
 
 Paket gratis bisa memakai isi permintaan untuk keperluan Google. Aman untuk rencana kita karena demo hanya memakai dokumen publik (NDC) dan dokumen fiktif tim, tetapi jangan pernah memasukkan dokumen tempat kerja siapa pun.
