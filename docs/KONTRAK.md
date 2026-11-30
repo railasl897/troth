@@ -1,4 +1,4 @@
-# Kontrak data Goalpost Radar
+# Kontrak data Troth
 
 Dibuat Rifa, 30 November 2026. Semua anggota bekerja sejajar di atas kontrak ini. Skema resmi ada di folder `skema/`, dan contoh yang valid ada di `data/contoh/`. Cek berkas apa pun dengan:
 
