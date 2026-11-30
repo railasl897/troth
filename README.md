@@ -1,6 +1,6 @@
-# Goalpost Radar
+# Troth
 
-Goalpost Radar compares two versions of a commitment document (for example a national climate pledge or a city policy) and reports what shifted: values, deadlines, obligation strength, baselines, scope, removed and added commitments. Every reported change links to the exact quote in both versions. The output is a first-pass check for a human reviewer, not an accusation.
+Troth compares two versions of a commitment document (for example a national climate pledge or a city policy) and reports what shifted: values, deadlines, obligation strength, baselines, scope, removed and added commitments. Every reported change links to the exact quote in both versions. The output is a first-pass check for a human reviewer, not an accusation.
 
 Languages supported: Indonesian and English only.
 
