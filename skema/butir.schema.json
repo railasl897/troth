@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Butir komitmen",
+  "type": "object",
+  "required": ["id", "versi", "halaman", "kutipan", "pelaku", "tindakan", "nilai", "tenggat", "dasar", "kewajiban", "cakupan"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+-[0-9]+$"},
+    "versi": {"type": "string"},
+    "halaman": {"type": ["integer", "null"], "minimum": 1},
+    "kutipan": {"type": "string", "minLength": 1},
+    "pelaku": {"type": ["string", "null"]},
+    "tindakan": {"type": "string"},
+    "nilai": {
+      "type": ["object", "null"],
+      "required": ["jumlah_teks", "jumlah", "satuan", "kondisi"],
+      "additionalProperties": false,
+      "properties": {
+        "jumlah_teks": {"type": "string"},
+        "jumlah": {"type": ["number", "null"]},
+        "satuan": {"type": ["string", "null"]},
+        "kondisi": {"type": ["string", "null"]}
+      }
+    },
+    "tenggat": {
+      "type": ["object", "null"],
+      "required": ["ekspresi", "iso"],
+      "additionalProperties": false,
+      "properties": {
+        "ekspresi": {"type": "object", "required": ["tipe"], "properties": {"tipe": {"enum": ["tahun", "bulan", "kuartal", "tanggal", "relatif", "rentang", "tanpa_tenggat", "tidak_jelas"]}}},
+        "iso": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+      }
+    },
+    "dasar": {"type": ["string", "null"]},
+    "kewajiban": {"enum": ["wajib", "diupayakan", "tidak_jelas"]},
+    "cakupan": {"type": "array", "items": {"type": "string"}},
+    "catatan": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pasangan uji dengan kunci jawaban",
+  "type": "object",
+  "required": ["id_pasangan", "bahasa", "berkas_lama", "berkas_baru", "kunci"],
+  "additionalProperties": false,
+  "properties": {
+    "id_pasangan": {"type": "string"},
+    "bahasa": {"enum": ["id", "en"]},
+    "sumber": {"enum": ["publik", "sintetis"]},
+    "berkas_lama": {"type": "string"},
+    "berkas_baru": {"type": "string"},
+    "kunci": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["jenis", "kutipan_lama", "kutipan_baru"],
+        "additionalProperties": false,
+        "properties": {
+          "jenis": {"enum": ["dihapus", "ditambahkan", "nilai_berubah", "tenggat_bergeser", "kewajiban_berubah", "dasar_berubah", "cakupan_berubah"]},
+          "kutipan_lama": {"type": ["string", "null"]},
+          "kutipan_baru": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

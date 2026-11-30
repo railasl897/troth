@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Perubahan antar versi",
+  "type": "object",
+  "required": ["jenis", "butir_lama", "butir_baru", "detail", "kutipan_lama", "kutipan_baru", "langkah", "bukti"],
+  "additionalProperties": false,
+  "properties": {
+    "jenis": {"enum": ["dihapus", "ditambahkan", "nilai_berubah", "tenggat_bergeser", "kewajiban_berubah", "dasar_berubah", "cakupan_berubah", "tidak_ada_perubahan_bermakna"]},
+    "butir_lama": {"type": ["string", "null"]},
+    "butir_baru": {"type": ["string", "null"]},
+    "detail": {"type": "object"},
+    "kutipan_lama": {"type": ["string", "null"]},
+    "kutipan_baru": {"type": ["string", "null"]},
+    "langkah": {"type": "array", "items": {"type": "string"}},
+    "bukti": {
+      "type": "object",
+      "required": ["kutipan_ada", "dukungan", "status", "alasan"],
+      "additionalProperties": false,
+      "properties": {
+        "kutipan_ada": {"type": "boolean"},
+        "dukungan": {"enum": ["mendukung", "tidak_mendukung", "tidak_pasti"]},
+        "status": {"enum": ["terverifikasi", "ditolak", "perlu_ditinjau"]},
+        "alasan": {"type": "string"}
+      }
+    }
+  }
+}
