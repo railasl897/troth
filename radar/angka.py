@@ -1,4 +1,4 @@
-"""Normalisasi angka dan perbandingan nilai (modul JANJI).
+"""Normalisasi angka dan perbandingan nilai (modul Pledge).
 
 LLM hanya menulis teks angka (misalnya "31,89%"). Modul ini menghitung jumlah dan
 satuannya. Pemisah desimal dan ribuan berbeda antara Indonesia dan Inggris, jadi

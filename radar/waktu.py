@@ -1,4 +1,4 @@
-"""Penyelesai waktu (modul JANJI).
+"""Penyelesai waktu (modul Pledge).
 
 Aturan dasar: LLM tidak pernah menulis tanggal akhir. LLM hanya mengisi ekspresi
 terstruktur (lihat docs/KONTRAK.md). Modul ini yang menghitung tanggal ISO-nya.
