@@ -47,6 +47,10 @@ Decimal comma and decimal point are both read (`31,89%` and `31.89 percent`). A 
 
 See `docs/KONTRAK.md` (Indonesian) and the JSON schemas in `skema/`.
 
+## Tuning and held-out data
+
+The model prompt was tuned on the target section of NDC 2022 (8 tuning calls plus 3 test calls, below the cap of 100; see `docs/MODEL.md`). NDC results are therefore **not held-out**. The prompt was frozen afterwards.
+
 ## Limits
 
 Test data is small and partly synthetic. Results on it do not show general accuracy. Synthetic documents are fictional and marked as such.
