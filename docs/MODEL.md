@@ -6,7 +6,7 @@ Pemilik: Dessi. Tanggal keputusan: 30 November 2026. Kode: `radar/model.py`, pro
 
 Penyedia: **Gemini lewat Google AI Studio**, paket gratis. Tier 1 belum diaktifkan. Pustaka: `google-genai` (Interactions API).
 
-Model: **gemini-3.5-flash-lite** (bawaan `TROTH_MODEL`), dipakai untuk ekstraksi dan penilaian. Konfigurasi A sampai D memakai model yang sama supaya perbandingan evaluasi adil. `gemini-4-hydrogen` dan `gemini-3.8-flash` hanya 20 RPD sehingga tidak cukup untuk sekitar 460–510 panggilan (lihat "Anggaran panggilan").
+Model: **gemini-3.5-flash-lite** (bawaan `TROTH_MODEL`), dipakai untuk ekstraksi dan penilaian. Konfigurasi A sampai D memakai model yang sama supaya perbandingan evaluasi adil. `gemini-4-hydrogen` dan `gemini-3.8-flash` hanya 20 RPD sehingga tidak cukup untuk sekitar 210–350 panggilan (lihat "Anggaran panggilan").
 
 Alasan: mendukung keluaran JSON berskema, kuncinya tersedia lewat Google AI Studio tanpa kartu pembayaran untuk paket gratis, dan adaptornya memakai satu antarmuka.
 
@@ -72,27 +72,38 @@ Lihat `.env.example`. Yang paling berguna:
 
 ## Anggaran panggilan dan keputusan biaya (tenggat 8 Desember 2026)
 
-Dengan cakupan dokumen NDC pada bagian target saja (sekitar 10 butir per dokumen) serta penyertaan Konfigurasi A (LLM saja), berikut anggaran panggilan per fungsi untuk sekali rekam ke `data/cache/model.jsonl`:
+Angka di bawah dihitung dari data nyata: pemecah butir dijalankan pada `data/sintetis/pasangan.json` dan `data/ndc/pasangan-ndc.json` tanpa memanggil API. Taksiran awal (sekitar 460–510 panggilan, `extract` sintetis ~240) diganti karena data sintetis hanya berisi 88 butir.
 
-| Fungsi / Konfigurasi | Rincian cakupan | Perkiraan panggilan |
-| :---- | :---- | :---- |
-| `extract` (sintetis) | 20 pasang × ~6 butir × 2 versi | ~240 |
-| `extract` (dokumen NDC) | Bagian target saja (~10 butir × 2 versi) | ~20 |
-| `judge_match` | Pencocokan pasangan butir | ~30 |
-| `judge_support` | Verifikasi dukungan klaim | ~100–150 |
-| Konfigurasi A (LLM saja) | End-to-end (20 pasang sintetis + dokumen NDC) | ~25 |
-| Cadangan coba ulang (~10%) | Percobaan ulang saat validasi gagal (tetap dihitung ke RPD) | ~45 |
-| **Total anggaran panggilan** | **Sekali rekam ke cache** | **~460–510** |
+| Fungsi / Konfigurasi | Rincian | Panggilan | Jenis angka |
+| :---- | :---- | :---- | :---- |
+| `extract` (sintetis) | 88 butir dari pemecah; teks yang sama dijawab cache sekali | ≤ 88 | batas atas |
+| `extract` (NDC) | 9 butir dari pemecah | ≤ 9 | batas atas |
+| `extract` (total) | | **≤ 97** | batas atas |
+| `judge_match` | Satu per kandidat pasangan; hanya zona ragu penjajaran yang ditanyakan | **≤ 46** | batas atas |
+| `judge_support` | 21 = jumlah kunci jawaban. Jumlah sebenarnya ditentukan oleh jumlah klaim yang dihasilkan sistem di Konfigurasi D, bukan jumlah kunci. Perkiraan lama 100–150 | **≥ 21** | batas bawah |
+| Konfigurasi A (LLM saja) | End-to-end pada data yang sama | ~25 | perkiraan |
+| Cadangan coba ulang | 10% dari subtotal; percobaan ulang tetap dihitung ke RPD | ~19–32 | perkiraan |
+| **Total** | **Sekali rekam ke cache** | **~210 sampai ~350** | lihat di bawah |
+
+Cara membaca total: **~210** bila `extract` dan `judge_match` di batas atasnya dan `judge_support` tetap 21 ((97 + 46 + 21 + 25) × 1,1). **~350** bila `judge_support` naik ke 150 ((97 + 46 + 150 + 25) × 1,1). Angka sebenarnya diketahui setelah runner Konfigurasi D berjalan dan jumlah klaim jelas.
 
 ### Keputusan biaya
 
-* **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan. Penyetelan prompt pada **1 Desember 2026** dibatasi sekitar **100 panggilan** (pakai `TROTH_CACHE` terpisah), karena ikut memakai RPD dan tiap perubahan `PROMPT_VERSI` membuat cache lama tidak terpakai. Perekaman penuh memakai `gemini-3.5-flash-lite` (500 RPD, 15 RPM) dan baru dimulai setelah prompt final dan pasangan uji Noval final (Rabu 2 Desember 23.00), jadi rekam sintetis kemungkinan **Kamis 3 Desember 2026**, disebar ke dua jendela kuota bila perlu. Cache bersifat tambah-saja dan percobaan ulang dihitung ke RPD, jadi tiap jendela disisakan margin.
-* **Cadangan (Tier 1):** hanya bila setelah perekaman tahap pertama kuota gratis masih kurang. Dessi mengabari Rifa; cadangannya satu akun dengan batas anggaran, dan keputusan akhir ada pada Rifa. Perkiraan kasar untuk ~260 panggilan `extract` (di bawah 500K token input dan 150K token output): sekitar $2–$5, berdasarkan tarif yang dicatat Dessi (~$2–$4 per 1M token input dan ~$10–$20 per 1M token output untuk lini model utama). Angka ini belum dicocokkan ulang dengan halaman harga resmi (`ai.google.dev/gemini-api/docs/pricing`); cek dulu sebelum penagihan diaktifkan.
+* **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan (putusan Rifa, 1 Desember 2026). Kuota `gemini-3.5-flash-lite` (500 RPD, 15 RPM) cukup untuk total ~210 sampai ~350 panggilan, jadi perekaman bisa selesai dalam satu hari tanpa biaya. Perekaman penuh baru dimulai setelah prompt final dan pasangan uji Noval final (Rabu 2 Desember 23.00), jadi rekam kemungkinan **Kamis 3 Desember 2026**. Dua syarat dari Rifa:
+  1. Runner harus bisa dilanjutkan dari cache. Bila kena 429, lanjutkan setelah reset (sekitar 15.00 WIB), tidak mulai dari nol.
+  2. Sebelum merekam, cek `aistudio.google.com/rate-limit` dan kabari Rifa angka RPD yang tampil hari itu.
+* **Urutan rekam:** `extract` dulu, periksa hasil penjajaran secara offline (tanpa kuota), baru `judge_match`, lalu `judge_support`. Kunci cache `judge_match` bergantung pada pasangan yang ditanyakan, jadi ambang penjajaran harus final sebelum `judge_match` direkam.
+* **Cadangan (Tier 1):** tidak perlu disiapkan dari sekarang karena aktivasinya langsung berlaku. Rifa mengaktifkannya hanya bila (a) RPD yang tampil pada hari rekam ternyata di bawah angka yang tercatat di tabel kuota, atau (b) masih kena 429 terus sampai Jumat 4 Desember 2026 siang. Cadangannya satu akun dengan batas anggaran, dan keputusan akhir ada pada Rifa. Perkiraan biaya lama (sekitar $2–$5, dihitung untuk ~260 panggilan `extract`) belum dihitung ulang dengan angka 97 dan belum dicocokkan dengan halaman harga resmi (`ai.google.dev/gemini-api/docs/pricing`); hitung ulang dulu sebelum penagihan diaktifkan.
 
 RPD direset tengah malam waktu Pasifik, kira-kira pukul 15.00 WIB pada musim dingin (belum dicek ulang di halaman rate limit; cek `aistudio.google.com/rate-limit` sebelum merekam). Jam 00.00–15.00 WIB masih memakai kuota hari sebelumnya.
 
 Setelah run final selesai: `python -m radar.model info` menampilkan jumlah entri cache aktual.
 
-## Yang masih draf
+## Status prompt dan riwayat tuning
 
-Prompt di `radar/prompt.py` masih berstatus draf awal yang baru lolos uji panggilan dasar. Penyetelan dilakukan pada 1 Desember menggunakan bagian target NDC 2022, dibatasi sekitar 100 panggilan. Perekaman ke `data/cache/model.jsonl` baru dilakukan setelah prompt selesai dituning dan `PROMPT_VERSI` ditetapkan final (tanpa entri `uji-1`). Contoh few-shot memakai dokumen fiktif Laut Tenang dan Harbourview Council; keduanya dilarang muncul di pasangan uji Noval.
+Prompt di `radar/prompt.py` sudah final (keputusan 1 Desember 2026). Penyetelan memakai **8 panggilan tuning + 3 panggilan uji = 11 panggilan** (PR #1), jauh di bawah batas 100, dan sesudahnya prompt tidak diubah lagi. Angka ini dicatat supaya klaim di Devpost bisa dicek.
+
+* Data tuning: hanya bagian target **NDC 2022**. Karena itu **hasil pada NDC bukan held-out**.
+* `extract` mewajibkan argumen `bahasa` (`"id"` atau `"en"`).
+* Contoh few-shot memakai dokumen fiktif Laut Tenang dan Harbourview Council; keduanya dilarang muncul di pasangan uji Noval.
+* Perekaman ke `data/cache/model.jsonl` dilakukan hanya dengan `PROMPT_VERSI` final dan tanpa entri `uji-1`. Mengubah prompt atau skema berarti mengubah `PROMPT_VERSI` dan merekam ulang.
