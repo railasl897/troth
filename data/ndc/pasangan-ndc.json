@@ -1,0 +1,29 @@
+[
+  {
+    "id_pasangan": "ndc-2016-2021",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/ndc/ndc-2016-target.txt",
+    "berkas_baru": "data/ndc/ndc-2021-target.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "ndc-2021-2022",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/ndc/ndc-2021-target.txt",
+    "berkas_baru": "data/ndc/ndc-2022-target.txt",
+    "kunci": [
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "committed to reduce unconditionally 29% of its greenhouse gasses emissions",
+        "kutipan_baru": "increases unconditional emission reduction target of 31.89%"
+      },
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "up to 41% reduction of emissions by 2030",
+        "kutipan_baru": "up to 43.20% reduction of emissions in 2030"
+      }
+    ]
+  }
+]

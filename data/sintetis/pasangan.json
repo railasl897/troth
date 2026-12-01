@@ -1,0 +1,281 @@
+[
+  {
+    "id_pasangan": "sint-01",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-01-lama.txt",
+    "berkas_baru": "data/sintetis/sint-01-baru.txt",
+    "kunci": [
+      {
+        "jenis": "tenggat_bergeser",
+        "kutipan_lama": "mencapai netralitas emisi pada akhir 2030",
+        "kutipan_baru": "mencapai netralitas emisi pada akhir 2035"
+      },
+      {
+        "jenis": "kewajiban_berubah",
+        "kutipan_lama": "Seluruh perangkat daerah wajib menyusun anggaran rendah karbon",
+        "kutipan_baru": "Seluruh perangkat daerah diupayakan untuk menyusun anggaran rendah karbon"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-02",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-02-lama.txt",
+    "berkas_baru": "data/sintetis/sint-02-baru.txt",
+    "kunci": [
+      {
+        "jenis": "tenggat_bergeser",
+        "kutipan_lama": "cut shore-side diesel use by 60 percent by 2030",
+        "kutipan_baru": "cut shore-side diesel use by 60 percent by 2035"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-03",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-03-lama.txt",
+    "berkas_baru": "data/sintetis/sint-03-baru.txt",
+    "kunci": [
+      {
+        "jenis": "kewajiban_berubah",
+        "kutipan_lama": "Setiap unit kerja harus memilih pemasok yang memiliki sertifikat lingkungan",
+        "kutipan_baru": "Setiap unit kerja berupaya memilih pemasok yang memiliki sertifikat lingkungan"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-04",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-04-lama.txt",
+    "berkas_baru": "data/sintetis/sint-04-baru.txt",
+    "kunci": [
+      {
+        "jenis": "kewajiban_berubah",
+        "kutipan_lama": "The Council shall publish an annual emissions inventory",
+        "kutipan_baru": "The Council aims to publish an annual emissions inventory"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-05",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-05-lama.txt",
+    "berkas_baru": "data/sintetis/sint-05-baru.txt",
+    "kunci": [
+      {
+        "jenis": "cakupan_berubah",
+        "kutipan_lama": "menurunkan emisi sebesar 25 persen untuk semua sektor pada 2032",
+        "kutipan_baru": "menurunkan emisi sebesar 25 persen hanya untuk sektor transportasi pada 2032"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-06",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-06-lama.txt",
+    "berkas_baru": "data/sintetis/sint-06-baru.txt",
+    "kunci": [
+      {
+        "jenis": "dihapus",
+        "kutipan_lama": "The District will end the purchase of bottled water for school events by 2028",
+        "kutipan_baru": null
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-07",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-07-lama.txt",
+    "berkas_baru": "data/sintetis/sint-07-baru.txt",
+    "kunci": [
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": null,
+        "kutipan_baru": "Dinas Pekerjaan Umum Kabupaten Bukit Sari akan memasang 30 titik pengisian kendaraan listrik hingga akhir 2028"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-08",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-08-lama.txt",
+    "berkas_baru": "data/sintetis/sint-08-baru.txt",
+    "kunci": [
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "reduce network water losses by 18 percent by 2030",
+        "kutipan_baru": "reduce network water losses by 12 percent by 2030"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-09",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-09-lama.txt",
+    "berkas_baru": "data/sintetis/sint-09-baru.txt",
+    "kunci": [
+      {
+        "jenis": "dasar_berubah",
+        "kutipan_lama": "sebesar 30 persen pada 2030 dibandingkan tingkat emisi tahun 2015",
+        "kutipan_baru": "sebesar 30 persen pada 2030 dibandingkan skenario bisnis seperti biasa"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-10",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-10-lama.txt",
+    "berkas_baru": "data/sintetis/sint-10-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "sint-11",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-11-lama.txt",
+    "berkas_baru": "data/sintetis/sint-11-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "sint-12",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-12-lama.txt",
+    "berkas_baru": "data/sintetis/sint-12-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "sint-13",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-13-lama.txt",
+    "berkas_baru": "data/sintetis/sint-13-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "sint-14",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-14-lama.txt",
+    "berkas_baru": "data/sintetis/sint-14-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "sint-15",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-15-lama.txt",
+    "berkas_baru": "data/sintetis/sint-15-baru.txt",
+    "kunci": [
+      {
+        "jenis": "kewajiban_berubah",
+        "kutipan_lama": "The Trust must cut anaesthetic gas emissions by 50 percent by 2028",
+        "kutipan_baru": "The Trust should cut anaesthetic gas emissions by 50 percent by 2028"
+      },
+      {
+        "jenis": "tenggat_bergeser",
+        "kutipan_lama": "renewable sources by 2030",
+        "kutipan_baru": "renewable sources by 2032"
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "kutipan_lama": "The Trust will publish an annual sustainability report",
+        "kutipan_baru": "The Trust will publish an annual sustainability report for its three main hospitals"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-16",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-16-lama.txt",
+    "berkas_baru": "data/sintetis/sint-16-baru.txt",
+    "kunci": [
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "memilah 60 persen sampah rumah tangga pada 2029",
+        "kutipan_baru": "memilah 75 persen sampah rumah tangga pada 2029"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-17",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-17-lama.txt",
+    "berkas_baru": "data/sintetis/sint-17-baru.txt",
+    "kunci": [
+      {
+        "jenis": "tenggat_bergeser",
+        "kutipan_lama": "menghentikan pembakaran jerami di lahan sawah pada akhir 2028",
+        "kutipan_baru": "menghentikan pembakaran jerami di lahan sawah pada 30 Juni 2029"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-18",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-18-lama.txt",
+    "berkas_baru": "data/sintetis/sint-18-baru.txt",
+    "kunci": [
+      {
+        "jenis": "cakupan_berubah",
+        "kutipan_lama": "covering carbon dioxide, methane and nitrous oxide",
+        "kutipan_baru": "covering carbon dioxide only"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-19",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-19-lama.txt",
+    "berkas_baru": "data/sintetis/sint-19-baru.txt",
+    "kunci": [
+      {
+        "jenis": "dasar_berubah",
+        "kutipan_lama": "by 30 percent by 2030 compared with 2020 levels",
+        "kutipan_baru": "by 30 percent by 2030 compared with a business-as-usual projection"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-20",
+    "bahasa": "id",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-20-lama.txt",
+    "berkas_baru": "data/sintetis/sint-20-baru.txt",
+    "kunci": [
+      {
+        "jenis": "dihapus",
+        "kutipan_lama": "Institut akan menghentikan penggunaan kendaraan bermesin diesel di area kampus pada 2028",
+        "kutipan_baru": null
+      }
+    ]
+  },
+  {
+    "id_pasangan": "sint-21",
+    "bahasa": "en",
+    "sumber": "sintetis",
+    "berkas_lama": "data/sintetis/sint-21-lama.txt",
+    "berkas_baru": "data/sintetis/sint-21-baru.txt",
+    "kunci": [
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": null,
+        "kutipan_baru": "The Group will recycle 70 percent of its non-clinical waste by 2030"
+      }
+    ]
+  }
+]
