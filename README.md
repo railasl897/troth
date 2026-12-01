@@ -12,11 +12,11 @@ The LLM never decides what changed and never writes a final date. It fills a str
 
 ## Install and test
 
-    python3 -m pip install pytest jsonschema
+    python3 -m pip install pytest jsonschema rapidfuzz scipy
     python3 -m pytest -q
     python3 -m radar.validasi data/contoh/*.json
 
-The resolver uses only the Python standard library.
+The resolver uses only the Python standard library. The version aligner (`radar/penjajar.py`) needs `rapidfuzz` and `scipy`.
 
 ## Demo UI
 
