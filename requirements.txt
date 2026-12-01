@@ -1,2 +1,4 @@
 jsonschema>=4
 pytest>=7
+rapidfuzz>=3
+scipy>=1.10
