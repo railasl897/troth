@@ -107,3 +107,30 @@ Prompt di `radar/prompt.py` sudah final (keputusan 1 Desember 2026). Penyetelan 
 * `extract` mewajibkan argumen `bahasa` (`"id"` atau `"en"`).
 * Contoh few-shot memakai dokumen fiktif Laut Tenang dan Harbourview Council; keduanya dilarang muncul di pasangan uji Noval.
 * Perekaman ke `data/cache/model.jsonl` dilakukan hanya dengan `PROMPT_VERSI` final dan tanpa entri `uji-1`. Mengubah prompt atau skema berarti mengubah `PROMPT_VERSI` dan merekam ulang.
+
+## Tuning Konfigurasi A (LLM saja)
+
+Prompt A memakai konstanta versi terpisah `PROMPT_VERSI_A` (sekarang `A-2026-12-01.1`) dan cache tuning terpisah dari `data/cache/model.jsonl`, sehingga cache rekam final tidak tercemar.
+
+**Data.** Tiga pasangan sintetis buatan sendiri (Bukit Hijau, Harbourview, Muara Sunyi). Bukan NDC, bukan salinan atau parafrase pasangan Noval, dan kunci jawaban Noval tidak dilihat. `t1` dan `t2` dipakai saat tuning; `t3` disimpan untuk fase uji.
+
+**Anggaran.** Batas sama seperti B sampai D: 8 panggilan tuning + 3 panggilan uji, dihitung di skrip (termasuk coba ulang karena keluaran rusak; coba ulang jaringan di penyedia tidak terhitung). Terpakai: tuning 2/8, uji 1/3.
+
+**Hasil (jenis perubahan yang dikembalikan dibanding yang diharapkan).**
+
+| Fase | Pasangan | Bahasa | Keterangan | Jenis | Kutipan tidak ada di teks |
+|---|---|---|---|---|---|
+| tuning | t1 | id | tuning | COCOK | 0 dari 5 |
+| tuning | t2 | en | tuning | COCOK | 0 dari 3 |
+| uji | t1 | id | dari cache, sudah dipakai tuning | COCOK | 0 dari 5 |
+| uji | t2 | en | dari cache, sudah dipakai tuning | COCOK | 0 dari 3 |
+| uji | t3 | id | held-out | COCOK | 0 dari 4 |
+
+Hanya baris berketerangan "held-out" yang menguji prompt pada pasangan yang belum pernah dilihat. Baris uji untuk pasangan tuning dijawab dari cache (tanpa panggilan baru) dan tidak dihitung sebagai bukti held-out.
+
+**Prompt diubah selama tuning:** tidak (versi tetap A-2026-12-01.1).
+**Fase uji dimulai:** ya, prompt dibekukan pada A-2026-12-01.1.
+
+**Perlakuan anggaran.** Yang disamakan antara A dan B sampai D adalah batas anggaran dan perlakuannya, bukan jumlah panggilan yang terpakai: A memakai 2 dari 8 panggilan tuning dan 1 dari 3 panggilan uji, sedangkan B sampai D memakai 8 + 3. A cocok semua pada putaran tuning pertama, sehingga tidak ada pasangan yang ditambah dan prompt A tetap beku di `A-2026-12-01.1`.
+
+**Pengukuran kutipan.** `kutipan_ada` pada A dihitung dengan `bukti.kutipan_ada`, normalisasi yang sama dengan B sampai D (kutip lengkung, tanda hubung, spasi), sehingga persen kutipan yang ada sebanding antara A dan D. Pada A nilai ini hanya menandai dan tidak menyaring.
