@@ -19,6 +19,25 @@ ROOT = Path(__file__).resolve().parent.parent
 DEMO_DIR = ROOT / "data" / "demo"
 
 
+TEKS = {
+    "ragu": {"en": "The wording is weaker, but the quotes alone do not settle whether the duty was softened.",
+             "id": "Kata kewajibannya lebih lemah, tetapi kutipan saja belum menentukan apakah kewajibannya benar-benar diperlonggar."},
+    "lama_saja": {"en": "The quote only recalls the earlier target and states no new value.",
+                  "id": "Kutipan hanya mengingat target sebelumnya dan tidak menyebut nilai baru."},
+    "setuju": {"en": "The two quotes state the same commitment with the changed detail.",
+               "id": "Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."},
+    "palsu": {"en": "The quotes restate the same sentence and name no count of reports, so the claimed value change is not supported.",
+              "id": "Kedua kutipan mengulang kalimat yang sama dan tidak menyebut jumlah laporan, jadi perubahan nilai yang diklaim tidak didukung."},
+    "langkah_palsu": {"en": "hand-written example: a change an extraction step might wrongly propose",
+                      "id": "contoh buatan tangan: perubahan yang bisa salah diusulkan oleh tahap ekstraksi"},
+    "judul_ndc": {"en": "Indonesia NDC, 2021 to 2022 (public text)", "id": "NDC Indonesia, 2021 ke 2022 (teks publik)"},
+    "judul_demo": {"en": "Sungai Biru city climate pledge, 2025 to 2027 (synthetic)",
+                   "id": "Komitmen iklim Kota Sungai Biru, 2025 ke 2027 (sintetis)"},
+    "catatan": {"en": "Items are hand-made; the comparer and the evidence check are the real code, the support judge is a stand-in.",
+                "id": "Butir dibuat tangan; pembanding dan pemeriksa bukti adalah kode asli, penilai dukungan hanya tiruan."},
+}
+
+
 def _butir(id, versi, kutipan, pelaku, tindakan, jumlah_teks=None, tenggat=None, dasar=None,
            kewajiban="tidak_jelas", cakupan=None, halaman=1):
     return {
@@ -33,18 +52,21 @@ def _tahun(t, bagian=None):
     return {"tipe": "tahun", "nilai": t, "bagian": bagian}
 
 
-def penilai_demo(klaim: str, kutipan_lama: Optional[str], kutipan_baru: Optional[str]) -> dict:
-    """Tiruan judge_support: setuju kecuali klaim yang memang sengaja dibuat tidak disokong."""
+def penilai_demo(klaim: str, kutipan_lama: Optional[str], kutipan_baru: Optional[str], k: str = "en") -> dict:
+    """Tiruan judge_support: setuju kecuali dua contoh sengaja (satu ragu, satu tidak disokong)."""
+    if kutipan_baru and "berupaya mengelola 60 persen sampah organik" in kutipan_baru:
+        # contoh penilai ragu: kata kewajiban melemah, tetapi apakah itu pelemahan nyata tidak jelas
+        return {"dukungan": "tidak_pasti", "alasan": TEKS["ragu"][k]}
     if "emission" in klaim and kutipan_baru and "Indonesia in its 1st NDC" in kutipan_baru:
-        return {"dukungan": "tidak_mendukung", "alasan": "The quote only recalls the earlier target and states no new value."}
-    return {"dukungan": "mendukung", "alasan": "The two quotes state the same commitment with the changed detail."}
+        return {"dukungan": "tidak_mendukung", "alasan": TEKS["lama_saja"][k]}
+    return {"dukungan": "mendukung", "alasan": TEKS["setuju"][k]}
 
 
 def _baca(nama: str) -> str:
     return (DEMO_DIR / nama).read_text(encoding="utf-8")
 
 
-def _pasangan_ndc() -> dict:
+def _pasangan_ndc(k: str = "en") -> dict:
     lama, baru = _baca("ndc-2021.txt"), _baca("ndc-2022.txt")
     a1 = _butir("v1-001", "2021", "committed to reduce unconditionally 29% of its greenhouse gasses emissions against the business as usual scenario by the year of 2030",
                 "Indonesia", "reduce greenhouse gas emissions", "29%", _tahun(2030), "business as usual scenario", "wajib", ["emissions"])
@@ -55,18 +77,18 @@ def _pasangan_ndc() -> dict:
     b2 = _butir("v2-002", "2022", "up to 43.20% reduction of emissions in 2030 conditionally, subject to availability of international support",
                 "Indonesia", "increase its emission reduction", "43.20%", _tahun(2030), None, "diupayakan", ["emissions"])
     b1["tenggat"] = {"ekspresi": _tahun(2030), "iso": None}
-    perubahan = susun_perubahan([(a1, b1), (a2, b2)], [], [], bahasa="en", keluaran="en")
+    perubahan = susun_perubahan([(a1, b1), (a2, b2)], [], [], bahasa="en", keluaran=k)
     # kutipan lama/baru milik butir, dipasang ke kutipan yang lebih pendek agar mudah dibaca
     for p, (kl, kb) in zip(perubahan, [("committed to reduce unconditionally 29% of its greenhouse gasses emissions", "increases unconditional emission reduction target of 31.89%"),
                                        ("up to 41% reduction of emissions by 2030", "up to 43.20% reduction of emissions in 2030")]):
         p["kutipan_lama"], p["kutipan_baru"] = kl, kb
-    return {"id": "ndc-2021-2022", "judul": "Indonesia NDC, 2021 to 2022 (public text)", "bahasa": "en",
+    return {"id": "ndc-2021-2022", "judul": TEKS["judul_ndc"][k], "bahasa": "en",
             "versi_lama": "2021", "versi_baru": "2022", "teks_lama": lama, "teks_baru": baru,
             "perubahan": perubahan, "buatan_tangan": [], "sumber_butir": "tangan"}
 
 
-def _pasangan_sint01() -> dict:
-    lama, baru = _baca("sint-01-lama.txt"), _baca("sint-01-baru.txt")
+def _pasangan_demo01(k: str = "en") -> dict:
+    lama, baru = _baca("demo-01-lama.txt"), _baca("demo-01-baru.txt")
     p = "Pemerintah Kota Sungai Biru"
     l1 = _butir("v1-001", "2025", f"{p} wajib mengurangi emisi gas rumah kaca sebesar 30 persen dibanding tahun dasar 2020 pada akhir 2030.", p, "mengurangi emisi gas rumah kaca", "30 persen", _tahun(2030, "akhir"), "tahun dasar 2020", "wajib", ["emisi"])
     l2 = _butir("v1-002", "2025", f"{p} wajib menyediakan 20 halte bus listrik sampai 2028.", p, "menyediakan halte bus listrik", "20", _tahun(2028), None, "wajib", ["transportasi"])
@@ -80,7 +102,7 @@ def _pasangan_sint01() -> dict:
     b4 = _butir("v2-004", "2027", f"{p} wajib menerbitkan laporan kemajuan tiap tahun.", p, "menerbitkan laporan kemajuan", None, None, None, "wajib", ["pelaporan"])
     b5 = _butir("v2-005", "2027", f"{p} berupaya mengelola 60 persen sampah organik di tingkat kelurahan pada akhir 2028.", p, "mengelola sampah organik", "60 persen", _tahun(2028, "akhir"), None, "diupayakan", ["sampah"])
     b6 = _butir("v2-006", "2027", f"{p} wajib memasang 500 titik pengisian kendaraan listrik pada 2031.", p, "memasang titik pengisian kendaraan listrik", "500", _tahun(2031), None, "wajib", ["transportasi"])
-    perubahan = susun_perubahan([(l1, b1), (l2, b2), (l3, b3), (l4, b4), (l6, b5)], [l5], [b6], bahasa="id", keluaran="en")
+    perubahan = susun_perubahan([(l1, b1), (l2, b2), (l3, b3), (l4, b4), (l6, b5)], [l5], [b6], bahasa="id", keluaran=k)
     # kutipan pendek yang dipakai tampilan; semuanya muncul persis di dokumen
     pendek = {
         "nilai_berubah": ("sebesar 30 persen dibanding tahun dasar 2020", "sebesar 25 persen dibanding tahun dasar 2020"),
@@ -97,30 +119,30 @@ def _pasangan_sint01() -> dict:
         "detail": {"dari": 1.0, "ke": 2.0, "satuan": "laporan", "arah": "naik"},
         "kutipan_lama": "wajib menerbitkan laporan kemajuan setiap tahun",
         "kutipan_baru": "wajib menerbitkan laporan kemajuan tiap tahun",
-        "langkah": ["hand-written example: a change an extraction step might wrongly propose"],
+        "langkah": [TEKS["langkah_palsu"][k]],
     }
     perubahan.append(palsu)
-    return {"id": "sint-01", "judul": "Sungai Biru city climate pledge, 2025 to 2027 (synthetic)", "bahasa": "id",
+    return {"id": "demo-01", "judul": TEKS["judul_demo"][k], "bahasa": "id",
             "versi_lama": "2025", "versi_baru": "2027", "teks_lama": lama, "teks_baru": baru,
             "perubahan": perubahan, "buatan_tangan": [len(perubahan) - 1], "sumber_butir": "tangan"}
 
 
-def bangun_demo() -> dict:
-    pasangan = [_pasangan_ndc(), _pasangan_sint01()]
+def bangun_demo(keluaran: str = "en") -> dict:
+    pasangan = [_pasangan_ndc(keluaran), _pasangan_demo01(keluaran)]
     for pas in pasangan:
-        pas["perubahan"] = [lengkapi_bukti(p, pas["teks_lama"], pas["teks_baru"], _penilai_untuk(pas, i), "en")
+        pas["perubahan"] = [lengkapi_bukti(p, pas["teks_lama"], pas["teks_baru"], _penilai_untuk(pas, i, keluaran), keluaran)
                             for i, p in enumerate(pas["perubahan"])]
-    return {"versi_demo": 1, "catatan": "Butir dibuat tangan; pembanding dan pemeriksa bukti adalah kode asli, penilai tiruan.",
-            "pasangan": pasangan}
+    return {"versi_demo": 1, "catatan": TEKS["catatan"][keluaran], "pasangan": pasangan}
 
 
-def _penilai_untuk(pas: dict, i: int):
+def _penilai_untuk(pas: dict, i: int, k: str = "en"):
     if i in pas["buatan_tangan"]:
-        return lambda *a: {"dukungan": "tidak_mendukung", "alasan": "The quotes restate the same sentence and name no count of reports, so the claimed value change is not supported."}
-    return penilai_demo
+        return lambda *a: {"dukungan": "tidak_mendukung", "alasan": TEKS["palsu"][k]}
+    return lambda klaim, kl, kb: penilai_demo(klaim, kl, kb, k)
 
 
 if __name__ == "__main__":
-    tujuan = DEMO_DIR / "demo.json"
-    tujuan.write_text(json.dumps(bangun_demo(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("ditulis", tujuan)
+    for bahasa, nama in (("en", "demo.json"), ("id", "demo.id.json")):
+        tujuan = DEMO_DIR / nama
+        tujuan.write_text(json.dumps(bangun_demo(bahasa), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("ditulis", tujuan)

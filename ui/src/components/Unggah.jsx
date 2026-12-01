@@ -1,81 +1,108 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Tilt from "./Tilt.jsx";
 
-const API = import.meta.env.VITE_API_URL;
+const JEDA = 520;
 
-export default function Unggah({ pasangan, terpilih, pilih, bandingkan, hidup }) {
-  const [lama, setLama] = useState("");
-  const [baru, setBaru] = useState("");
-  const [bahasa, setBahasa] = useState("auto");
-  const [galat, setGalat] = useState(null);
-  const [sibuk, setSibuk] = useState(false);
+export default function Unggah({ t, demo, pilih, setPilih, selesai, gerak }) {
+  const [tahap, setTahap] = useState(-1); // -1 idle, 0..4 running, 5 done
+  const [fokus, setFokus] = useState(null);
+  const [berkas, setBerkas] = useState([]);
+  const [seret, setSeret] = useState(false);
+  const timer = useRef(0);
+  const jalan = tahap >= 0 && tahap < 5;
 
-  async function jalankan(e) {
-    e.preventDefault();
-    setGalat(null);
-    setSibuk(true);
-    try {
-      const res = await fetch(`${API}/compare`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ teks_lama: lama, teks_baru: baru, bahasa }),
-      });
-      if (!res.ok) throw new Error(`The server answered ${res.status}.`);
-      hidup(await res.json());
-    } catch (err) {
-      setGalat(`Could not compare: ${err.message}`);
-    } finally {
-      setSibuk(false);
-    }
-  }
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const siap = Boolean(API) && lama.trim() && baru.trim() && !sibuk;
+  const mulai = () => {
+    if (jalan) return;
+    if (!gerak) { selesai(pilih); return; }
+    setTahap(0);
+    let n = 0;
+    const lanjut = () => {
+      n += 1;
+      setTahap(n);
+      if (n < 5) timer.current = setTimeout(lanjut, JEDA);
+      else timer.current = setTimeout(() => { selesai(pilih); setTahap(-1); }, 420);
+    };
+    timer.current = setTimeout(lanjut, JEDA);
+  };
+
+  const terima = (daftar) => setBerkas(Array.from(daftar).slice(0, 2).map((f) => f.name));
+  const catatan = fokus ?? (tahap >= 0 && tahap < 5 ? tahap : null);
 
   return (
-    <section aria-labelledby="judul-unggah">
-      <h2 id="judul-unggah">Compare two versions of a commitment</h2>
-      <p className="lede">
-        Troth lists what changed between an older and a newer text, quotes both sides word for word, and says whether each claim holds up.
-      </p>
+    <section className="layar" aria-labelledby="up-judul">
+      <header className="kepala">
+        <h1 id="up-judul">{t.upTitle}</h1>
+        <p>{t.upLead}</p>
+      </header>
 
-      <div className="upload-grid">
-        <div className="panel">
-          <h3>Try an example pair</h3>
-          <div className="pairs">
-            {pasangan.map((p) => (
-              <button key={p.id} className="pair-card" aria-pressed={terpilih === p.id} onClick={() => pilih(p.id)}>
-                <strong>{p.judul}</strong>
-                <span>{p.perubahan.length} claims checked, {p.bahasa === "en" ? "English" : "Indonesian"} text</span>
-              </button>
-            ))}
+      <div className="up-grid">
+        <div className="up-kiri">
+          <h2 className="kecil">{t.upPick}</h2>
+          <div className="pasang" role="radiogroup" aria-label={t.upPick}>
+            {demo.pasangan.map((p) => {
+              const n = p.perubahan.length;
+              const aktif = p.id === pilih;
+              return (
+                <Tilt key={p.id} aktif={gerak} maks={6} className={`kartu-pasang ${aktif ? "pilih" : ""}`}>
+                  <button type="button" role="radio" aria-checked={aktif} onClick={() => setPilih(p.id)} disabled={jalan}>
+                    <span className="z1 judul-p">{p.judul}</span>
+                    <span className="z1 ver">
+                      <b>{p.versi_lama}</b>
+                      <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h18M15 1.5L19.5 5 15 8.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <b>{p.versi_baru}</b>
+                    </span>
+                    <span className="z2 hitung">{n}</span>
+                  </button>
+                </Tilt>
+              );
+            })}
           </div>
-          <button className="btn" onClick={bandingkan}>Show the changes</button>
-          <p className="note">The example runs the real comparer and evidence check on hand-made items.</p>
         </div>
 
-        <form className="panel" onSubmit={jalankan}>
-          <h3>Your own documents</h3>
-          <label className="field">
-            <span>Old version</span>
-            <textarea className="doc" value={lama} onChange={(e) => setLama(e.target.value)} disabled={!API} placeholder="Paste the older text" />
-          </label>
-          <label className="field" style={{ marginTop: 12 }}>
-            <span>New version</span>
-            <textarea className="doc" value={baru} onChange={(e) => setBaru(e.target.value)} disabled={!API} placeholder="Paste the newer text" />
-          </label>
-          <div className="row">
+        <div className="up-kanan">
+          <div
+            className={`taruh ${seret ? "seret" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setSeret(true); }}
+            onDragLeave={() => setSeret(false)}
+            onDrop={(e) => { e.preventDefault(); setSeret(false); terima(e.dataTransfer.files); }}
+          >
             <label>
-              Language{" "}
-              <select value={bahasa} onChange={(e) => setBahasa(e.target.value)} disabled={!API}>
-                <option value="auto">Detect</option>
-                <option value="en">English</option>
-                <option value="id">Indonesian</option>
-              </select>
+              <span className="taruh-judul">{t.upDrop}</span>
+              <input type="file" multiple accept=".txt,.md,text/plain" onChange={(e) => terima(e.target.files)} />
             </label>
-            <button className="btn" type="submit" disabled={!siap}>{sibuk ? "Comparing" : "Compare"}</button>
+            <div className="taruh-dua">
+              <span>{t.up.old}{berkas[0] ? `: ${berkas[0]}` : ""}</span>
+              <span>{t.up.new}{berkas[1] ? `: ${berkas[1]}` : ""}</span>
+            </div>
+            <p className="catatan">{berkas.length ? t.upLoaded(berkas.length) : t.upDropNote}</p>
           </div>
-          {!API && <p className="note warn">Live comparison needs the Troth backend, which this build is not connected to. Use an example pair.</p>}
-          {galat && <p className="note warn" role="alert">{galat}</p>}
-        </form>
+        </div>
+      </div>
+
+      <div className="rasi" aria-label="pipeline">
+        <ol className="tahap-daftar">
+          {t.stages.map((s, i) => {
+            const status = tahap > i ? "selesai" : tahap === i ? "kini" : "";
+            return (
+              <li key={s.k} className={status}>
+                <button type="button" onMouseEnter={() => setFokus(i)} onMouseLeave={() => setFokus(null)} onFocus={() => setFokus(i)} onBlur={() => setFokus(null)} aria-describedby="tahap-catatan">
+                  <span className="bola"><i /></span>
+                  <span className="nama">{s.name}</span>
+                  <span className={`siapa ${t.stageWho[s.k].includes("model") ? "llm" : "kode"}`}>{t.stageWho[s.k]}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p id="tahap-catatan" className="tahap-catatan" aria-live="polite">{catatan != null ? t.stages[catatan].note : " "}</p>
+      </div>
+
+      <div className="aksi">
+        <button type="button" className="tombol emas" onClick={mulai} disabled={jalan}>
+          {jalan ? `${t.upRunning}…` : t.upRun}
+        </button>
       </div>
     </section>
   );

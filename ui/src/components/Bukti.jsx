@@ -1,117 +1,183 @@
-import { JENIS, ringkas, diffKata } from "../lib/logika.js";
-import Lencana, { Ikon } from "./Status.jsx";
-import Kutipan from "./Kutipan.jsx";
+import { useEffect, useRef, useState } from "react";
+import Seal from "./Seal.jsx";
+import { Ringkas } from "./Panah.jsx";
+import { bagiTeks, diffKata, kekuatan, namaSatuan, ringkas, selisihNilai, tahunDari } from "../lib/logika.js";
+import { ARAH_L, JENIS_L } from "../i18n.js";
 
-function langkahBukti(p) {
-  const b = p.bukti;
-  const perlu = p.detail?.perlu_ditinjau;
-  const kutipanOk = b.kutipan_ada;
-  const hakim = !kutipanOk
-    ? { ikon: "lewati", judul: "Support check skipped", isi: "A quote that is not in the document is not worth judging." }
-    : b.dukungan === "mendukung"
-    ? { ikon: "terverifikasi", judul: "The judge says the quotes support the claim", isi: null }
-    : b.dukungan === "tidak_mendukung"
-    ? { ikon: "ditolak", judul: "The judge says the quotes do not support the claim", isi: null }
-    : { ikon: "perlu_ditinjau", judul: "The judge is not sure", isi: null };
-  const aturan = !kutipanOk || b.dukungan === "tidak_mendukung"
-    ? { ikon: "lewati", judul: "Rule check not needed", isi: "The claim already failed an earlier check." }
-    : perlu
-    ? { ikon: "perlu_ditinjau", judul: "The code rules could not decide", isi: perlu }
-    : { ikon: "terverifikasi", judul: "The code rules agree", isi: "The values were read and compared by code, not by the model." };
-  return [
-    {
-      ikon: kutipanOk ? "terverifikasi" : "ditolak",
-      judul: kutipanOk ? "The quotes appear word for word in the documents" : "A quote does not appear word for word in the document",
-      isi: "Checked by code after tidying spaces, line-end hyphens and curly quotes.",
-    },
-    hakim,
-    aturan,
-  ];
+function Tanda({ segmen, kelas }) {
+  return segmen.map((s, i) => (s.beda ? <mark key={i} className={kelas}>{s.teks}</mark> : <span key={i}>{s.teks}</span>));
 }
 
-function Sorot({ teks, kutipan }) {
-  const i = kutipan ? teks.indexOf(kutipan) : -1;
-  if (i < 0) return <>{teks}</>;
+// Two quotes stacked, the newer one revealed by a draggable edge.
+function Geser({ p, t }) {
+  const [x, setX] = useState(50);
+  const d = diffKata(p.kutipan_lama, p.kutipan_baru);
+  const ada = p.kutipan_lama != null && p.kutipan_baru != null;
+  if (!ada) {
+    const satu = p.kutipan_lama != null ? d.lama : d.baru;
+    return (
+      <figure className="geser tunggal">
+        <blockquote className="garamond"><Tanda segmen={satu} kelas={p.kutipan_lama != null ? "m-lama" : "m-baru"} /></blockquote>
+        <figcaption>{t.evOnly[p.jenis] ?? ""}</figcaption>
+      </figure>
+    );
+  }
   return (
-    <>
-      {teks.slice(0, i)}
-      <mark>{kutipan}</mark>
-      {teks.slice(i + kutipan.length)}
-    </>
+    <figure className="geser" style={{ "--x": `${x}%` }}>
+      <div className="geser-tumpuk">
+        <blockquote className="garamond lama" aria-label={t.old}><small>{t.old}</small><Tanda segmen={d.lama} kelas="m-lama" /></blockquote>
+        <blockquote className="garamond baru" aria-label={t.new}><small>{t.new}</small><Tanda segmen={d.baru} kelas="m-baru" /></blockquote>
+        <span className="geser-garis" aria-hidden="true"><i /></span>
+      </div>
+      <input type="range" min="0" max="100" value={x} onChange={(e) => setX(Number(e.target.value))} aria-label={t.evWipe} />
+      <figcaption>{t.evWipe}</figcaption>
+    </figure>
   );
 }
 
-const KALIMAT = {
-  terverifikasi: "Verified",
-  perlu_ditinjau: "Needs a human look",
-  ditolak: "Rejected, not reported as a change",
-};
-
-export default function Bukti({ pasangan, indeks, buatanTangan }) {
-  const p = pasangan?.perubahan?.[indeks];
-  if (!p) return <p className="empty">Pick a change on the Results screen to see its evidence.</p>;
-  const { lama, baru } = diffKata(p.kutipan_lama, p.kutipan_baru);
-  const rantai = langkahBukti(p);
+function VisualNilai({ p, t, bahasa }) {
+  const s = selisihNilai(p.detail);
+  if (!s) return null;
+  const maks = Math.max(Math.abs(p.detail.dari), Math.abs(p.detail.ke), 1);
+  const lebar = (v) => `${(Math.abs(v) / maks) * 100}%`;
   return (
-    <section aria-labelledby="judul-bukti">
-      <div className="ev-head">
+    <div className="viz nilai">
+      <div className="batang"><span>{t.old}</span><div><i className="lama" style={{ "--w": lebar(p.detail.dari) }} /></div><b>{p.detail.dari}</b></div>
+      <div className="batang"><span>{t.new}</span><div><i className="baru" style={{ "--w": lebar(p.detail.ke) }} /></div><b>{p.detail.ke}</b></div>
+      <p className="selisih">
+        <span className={`chip-s ${s.arah}`}>{s.delta > 0 ? "+" : ""}{s.delta} {namaSatuan(p.detail.satuan, bahasa)}</span>
+        {s.persen != null && <span className={`chip-s ${s.arah}`}>{s.persen > 0 ? "+" : ""}{s.persen}%</span>}
+        <span className="arah">{ARAH_L[bahasa][s.arah]}</span>
+      </p>
+    </div>
+  );
+}
+
+function VisualTenggat({ p, t }) {
+  const a = tahunDari(p.detail.dari);
+  const b = tahunDari(p.detail.ke);
+  if (a == null || b == null) return null;
+  const lo = Math.min(a, b) - 1;
+  const hi = Math.max(a, b) + 1;
+  const pos = (y) => `${((y - lo) / (hi - lo)) * 100}%`;
+  const tahun = [];
+  for (let y = Math.ceil(lo); y <= hi; y += hi - lo > 8 ? 2 : 1) tahun.push(y);
+  return (
+    <div className="viz garis-waktu">
+      <div className="sumbu">
+        <span className="rentang" style={{ left: pos(Math.min(a, b)), width: `${(Math.abs(b - a) / (hi - lo)) * 100}%` }} />
+        {tahun.map((y) => (<em key={y} style={{ left: pos(y) }}>{y}</em>))}
+        <b className="tanda lama" style={{ left: pos(a) }}><i />{t.old} {a}</b>
+        <b className="tanda baru" style={{ left: pos(b) }}><i />{t.new} {b}</b>
+      </div>
+    </div>
+  );
+}
+
+function VisualKewajiban({ p, t }) {
+  const a = kekuatan(p.detail.dari);
+  const b = kekuatan(p.detail.ke);
+  if (a == null || b == null) return null;
+  return (
+    <div className="viz skala" aria-label={t.scaleLabel}>
+      <p className="skala-judul">{t.scaleLabel}</p>
+      <div className="skala-garis">
+        {[0, 1, 2].map((n) => (
+          <span key={n} className="langkah"><i />{t.scale[n]}</span>
+        ))}
+        <b className="penanda lama" style={{ "--n": a }}>{t.old}</b>
+        <b className="penanda baru" style={{ "--n": b }}>{t.new}</b>
+      </div>
+    </div>
+  );
+}
+
+function Visual({ p, t, bahasa }) {
+  if (p.jenis === "nilai_berubah") return <VisualNilai p={p} t={t} bahasa={bahasa} />;
+  if (p.jenis === "tenggat_bergeser") return <VisualTenggat p={p} t={t} />;
+  if (p.jenis === "kewajiban_berubah") return <VisualKewajiban p={p} t={t} />;
+  return null;
+}
+
+function Konteks({ pasangan, p, t }) {
+  const [sisi, setSisi] = useState(p.kutipan_baru != null ? "baru" : "lama");
+  const teks = sisi === "baru" ? pasangan.teks_baru : pasangan.teks_lama;
+  const kutipan = sisi === "baru" ? p.kutipan_baru : p.kutipan_lama;
+  const penanda = useRef(null);
+  useEffect(() => { setSisi(p.kutipan_baru != null ? "baru" : "lama"); }, [p]);
+  useEffect(() => { penanda.current?.scrollIntoView?.({ block: "nearest" }); }, [sisi, p]);
+  return (
+    <div className="konteks">
+      <h3 className="kecil">{t.evContext}</h3>
+      <div className="seg" role="tablist">
+        <button type="button" role="tab" aria-selected={sisi === "lama"} onClick={() => setSisi("lama")} disabled={p.kutipan_lama == null}>{t.evCtxOld}</button>
+        <button type="button" role="tab" aria-selected={sisi === "baru"} onClick={() => setSisi("baru")} disabled={p.kutipan_baru == null}>{t.evCtxNew}</button>
+      </div>
+      <div className="kertas garamond" role="tabpanel">
+        {bagiTeks(teks, kutipan).map((s, i) => (s.sorot ? <mark key={i} ref={penanda} className={sisi === "baru" ? "m-baru sorot" : "m-lama sorot"}>{s.teks}</mark> : <span key={i}>{s.teks}</span>))}
+      </div>
+    </div>
+  );
+}
+
+export default function Bukti({ t, bahasa, pasangan, indeks, ke, kembali, ulasan, setUlasan, jumlah }) {
+  const p = pasangan.perubahan[indeks];
+  const kunci = `${pasangan.id}:${indeks}`;
+  const tanda = ulasan[kunci];
+  const ringk = ringkas(p, bahasa);
+  return (
+    <section className="layar" aria-labelledby="bk-judul">
+      <nav className="bk-nav">
+        <button type="button" className="tombol garis" onClick={kembali}>{t.evBack}</button>
+        <span className="posisi">{t.evOf(indeks + 1, jumlah)}</span>
+        <span className="pasang-nav">
+          <button type="button" className="tombol garis" onClick={() => ke(indeks - 1)} disabled={indeks === 0}>{t.evPrev}</button>
+          <button type="button" className="tombol garis" onClick={() => ke(indeks + 1)} disabled={indeks === jumlah - 1}>{t.evNext}</button>
+        </span>
+      </nav>
+
+      <header className="bk-kepala">
+        <Seal status={p.bukti.status} size={64} label={t.stat[p.bukti.status]} />
         <div>
-          <h2 id="judul-bukti">{JENIS[p.jenis]}</h2>
-          <p className="what">{ringkas(p)}</p>
+          <h1 id="bk-judul">{JENIS_L[bahasa][p.jenis]}</h1>
+          <p className="besar"><Ringkas teks={ringk} /></p>
+          <p className="status-kata">{t.stat[p.bukti.status]}</p>
         </div>
-        <div>
-          <Lencana status={p.bukti.status} />
-          {buatanTangan && <span className="hand-made">hand-made example</span>}
+      </header>
+
+      <div className="bk-grid">
+        <div className="bk-kiri">
+          <Geser p={p} t={t} />
+          <Visual p={p} t={t} bahasa={bahasa} />
+        </div>
+        <div className="bk-kanan">
+          <div className="blok">
+            <h3 className="kecil">{t.evWhy}</h3>
+            <p>{p.bukti.alasan}</p>
+          </div>
+          {p.langkah?.length > 0 && (
+            <div className="blok">
+              <h3 className="kecil">{t.evSteps}</h3>
+              <ol className="rantai">
+                {p.langkah.map((l, i) => (<li key={i} style={{ "--urut": i }}>{l}</li>))}
+              </ol>
+            </div>
+          )}
+          <div className="blok tinjau">
+            <h3 className="kecil">{t.evReview}</h3>
+            {tanda ? (
+              <p className="tanda-ulasan">{tanda === "benar" ? t.evMarkedRight : t.evMarkedWrong} <button type="button" className="tautan" onClick={() => setUlasan({ ...ulasan, [kunci]: undefined })}>{t.evClear}</button></p>
+            ) : (
+              <div className="dua-tombol">
+                <button type="button" className="tombol zamrud" onClick={() => setUlasan({ ...ulasan, [kunci]: "benar" })}>{t.evRight}</button>
+                <button type="button" className="tombol rubi" onClick={() => setUlasan({ ...ulasan, [kunci]: "salah" })}>{t.evWrong}</button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="quotes">
-        <Kutipan judul={`Old version (${pasangan.versi_lama})`} segmen={lama} kosong="Nothing in this version." kelasMark="old" />
-        <Kutipan judul={`New version (${pasangan.versi_baru})`} segmen={baru} kosong="Nothing in this version." kelasMark="new" />
-      </div>
-
-      <div className="two">
-        <div className="panel">
-          <h3>How the claim was checked</h3>
-          <ol className="chain reveal" key={`${pasangan.id}-${indeks}`}>
-            {rantai.map((l, i) => (
-              <li key={i}>
-                <Ikon jenis={l.ikon} kelas={`dot ${l.ikon}`} />
-                <div className="ttl">{l.judul}</div>
-                {l.isi && <p className="why">{l.isi}</p>}
-              </li>
-            ))}
-          </ol>
-          <div className={`verdict ${p.bukti.status}`}>
-            {KALIMAT[p.bukti.status]}
-            <small>{p.bukti.alasan}</small>
-          </div>
-        </div>
-
-        <div className="panel">
-          <h3>How the code worked it out</h3>
-          <ol className="steps">
-            {p.langkah.map((l, i) => (
-              <li key={i}>{l}</li>
-            ))}
-          </ol>
-          <p className="note">The model only reads the quotes. Types, dates and numbers come from code.</p>
-        </div>
-      </div>
-
-      <details className="source">
-        <summary>Show the quotes in the full documents</summary>
-        <div className="two">
-          <div>
-            <h3>Old version</h3>
-            <p className="source-text"><Sorot teks={pasangan.teks_lama} kutipan={p.kutipan_lama} /></p>
-          </div>
-          <div>
-            <h3>New version</h3>
-            <p className="source-text"><Sorot teks={pasangan.teks_baru} kutipan={p.kutipan_baru} /></p>
-          </div>
-        </div>
-      </details>
+      <Konteks pasangan={pasangan} p={p} t={t} />
     </section>
   );
 }

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { diffKata, ringkas, hitungJenis, urutkan, STATUS_URUT } from "./logika.js";
+import {
+  diffKata, ringkas, hitungJenis, urutkan, STATUS_URUT,
+  selisihNilai, namaSatuan, kekuatan, saring, statistik, eksporMarkdown, bagiTeks, tahunDari,
+} from "./logika.js";
 
 describe("diffKata", () => {
   it("marks only the words that differ", () => {
@@ -31,7 +34,7 @@ describe("diffKata", () => {
 
 describe("ringkas", () => {
   it("value change with unit", () => {
-    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: 29, ke: 31.89, satuan: "persen" } })).toBe("29 → 31.89 persen");
+    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: 29, ke: 31.89, satuan: "persen" } })).toBe("29 → 31.89 percent");
   });
   it("deadline with months", () => {
     expect(ringkas({ jenis: "tenggat_bergeser", detail: { dari: "2028-12-31", ke: "2032-12-31", selisih_bulan: 48 } })).toBe(
@@ -44,7 +47,7 @@ describe("ringkas", () => {
     );
   });
   it("obligation", () => {
-    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: "diupayakan" } })).toBe("wajib → diupayakan");
+    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: "diupayakan" } })).toBe("must → tries to");
   });
   it("removed and added have fixed wording", () => {
     expect(ringkas({ jenis: "dihapus", detail: {} })).toBe("Not in the new version");
@@ -56,7 +59,7 @@ describe("ringkas", () => {
     );
   });
   it("null side prints a dash", () => {
-    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: null, ke: 30, satuan: "persen" } })).toBe("none → 30 persen");
+    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: null, ke: 30, satuan: "persen" } })).toBe("none → 30 percent");
   });
 });
 
@@ -76,5 +79,126 @@ describe("hitungJenis and urutkan", () => {
     const hasil = urutkan(daftar.map((p, i) => ({ ...p, i }))).map((p) => p.bukti.status);
     expect(hasil).toEqual(["perlu_ditinjau", "terverifikasi", "ditolak"]);
     expect(STATUS_URUT.perlu_ditinjau).toBeLessThan(STATUS_URUT.ditolak);
+  });
+});
+
+
+const contoh = [
+  { jenis: "nilai_berubah", detail: { dari: 30, ke: 25, satuan: "persen" }, kutipan_lama: "sebesar 30 persen", kutipan_baru: "sebesar 25 persen", bukti: { status: "terverifikasi" } },
+  { jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: "diupayakan" }, kutipan_lama: "wajib mengelola sampah", kutipan_baru: "berupaya mengelola sampah", bukti: { status: "perlu_ditinjau" } },
+  { jenis: "dihapus", detail: {}, kutipan_lama: "wajib menghentikan pembakaran", kutipan_baru: null, bukti: { status: "ditolak" } },
+];
+
+describe("selisihNilai", () => {
+  it("gives the signed difference, the percent change and the direction", () => {
+    expect(selisihNilai({ dari: 30, ke: 25 })).toEqual({ delta: -5, persen: -16.7, arah: "turun" });
+    expect(selisihNilai({ dari: 29, ke: 31.89 })).toEqual({ delta: 2.89, persen: 10, arah: "naik" });
+  });
+  it("has no percent when the old value is zero and no result when a side is missing", () => {
+    expect(selisihNilai({ dari: 0, ke: 4 })).toEqual({ delta: 4, persen: null, arah: "naik" });
+    expect(selisihNilai({ dari: null, ke: 4 })).toBeNull();
+    expect(selisihNilai({ dari: "a", ke: 4 })).toBeNull();
+  });
+  it("calls equal values unchanged", () => {
+    expect(selisihNilai({ dari: 5, ke: 5 }).arah).toBe("tetap");
+  });
+});
+
+describe("kekuatan", () => {
+  it("ranks obligation words on a three step scale", () => {
+    expect(kekuatan("tidak_jelas")).toBe(0);
+    expect(kekuatan("diupayakan")).toBe(1);
+    expect(kekuatan("wajib")).toBe(2);
+    expect(kekuatan("lain")).toBeNull();
+  });
+});
+
+describe("saring", () => {
+  it("filters by type, by status and by a search text over the quotes", () => {
+    expect(saring(contoh, { jenis: "nilai_berubah" })).toHaveLength(1);
+    expect(saring(contoh, { status: "ditolak" })).toHaveLength(1);
+    expect(saring(contoh, { cari: "BERUPAYA" })).toHaveLength(1);
+    expect(saring(contoh, { cari: "  " })).toHaveLength(3);
+    expect(saring(contoh, { jenis: "nilai_berubah", status: "ditolak" })).toHaveLength(0);
+  });
+});
+
+describe("statistik", () => {
+  it("counts every status, rejected ones included, and the total", () => {
+    expect(statistik(contoh)).toEqual({ terverifikasi: 1, perlu_ditinjau: 1, ditolak: 1, total: 3 });
+  });
+});
+
+describe("bagiTeks", () => {
+  it("splits a document around the exact quote", () => {
+    expect(bagiTeks("a wajib b c", "wajib b")).toEqual([{ teks: "a ", sorot: false }, { teks: "wajib b", sorot: true }, { teks: " c", sorot: false }]);
+  });
+  it("returns one plain segment when the quote is absent or empty", () => {
+    expect(bagiTeks("abc", "x")).toEqual([{ teks: "abc", sorot: false }]);
+    expect(bagiTeks("abc", null)).toEqual([{ teks: "abc", sorot: false }]);
+  });
+});
+
+describe("tahunDari", () => {
+  it("reads the year from an ISO date and ignores anything else", () => {
+    expect(tahunDari("2032-12-31")).toBe(2032);
+    expect(tahunDari(null)).toBeNull();
+    expect(tahunDari("soon")).toBeNull();
+  });
+});
+
+describe("eksporMarkdown", () => {
+  const md = eksporMarkdown({ judul: "Pair", versiLama: "2025", versiBaru: "2027", perubahan: contoh, ulasan: { 0: "benar" } });
+  it("lists reported changes with status and both quotes, and keeps rejected ones apart", () => {
+    expect(md).toContain("# Pair");
+    expect(md).toContain("sebesar 30 persen");
+    expect(md).toContain("Needs review");
+    expect(md).toContain("## Rejected");
+    expect(md).not.toContain("undefined");
+  });
+  it("records the human review mark", () => {
+    expect(md).toContain("Reviewer: marked right");
+  });
+});
+
+
+describe("ringkas in Indonesian", () => {
+  it("translates the fixed phrases and keeps the numbers", () => {
+    expect(ringkas({ jenis: "tenggat_bergeser", detail: { dari: "2028-12-31", ke: "2032-12-31", selisih_bulan: 48 } }, "id")).toBe("2028-12-31 → 2032-12-31 (+48 bulan)");
+    expect(ringkas({ jenis: "dihapus" }, "id")).toBe("Tidak ada di versi baru");
+    expect(ringkas({ jenis: "ditambahkan" }, "id")).toBe("Tidak ada di versi lama");
+    expect(ringkas({ jenis: "cakupan_berubah", detail: { ditambah: ["a"], dihapus: [] } }, "id")).toBe("1 ditambah, 0 dihapus");
+    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: null } }, "id")).toBe("wajib → tidak ada");
+  });
+  it("stays English by default", () => {
+    expect(ringkas({ jenis: "dihapus" })).toBe("Not in the new version");
+  });
+});
+
+
+describe("namaSatuan", () => {
+  it("writes the percent unit as a word in English and leaves other units alone", () => {
+    expect(namaSatuan("persen", "en")).toBe("percent");
+    expect(namaSatuan("persen", "id")).toBe("persen");
+    expect(namaSatuan("laporan", "en")).toBe("laporan");
+    expect(namaSatuan(null, "en")).toBe("");
+  });
+  it("shows the unit in the summary line", () => {
+    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: 41, ke: 43.2, satuan: "persen" } }, "en")).toBe("41 → 43.2 percent");
+    expect(ringkas({ jenis: "nilai_berubah", detail: { dari: 41, ke: 43.2, satuan: "persen" } }, "id")).toBe("41 → 43.2 persen");
+  });
+});
+
+
+describe("obligation words in the summary", () => {
+  it("writes the stored level as a plain phrase in English", () => {
+    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: "diupayakan" } }, "en")).toBe("must → tries to");
+    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "tidak_jelas", ke: "wajib" } }, "en")).toBe("unclear → must");
+  });
+  it("keeps the Indonesian words in Indonesian", () => {
+    expect(ringkas({ jenis: "kewajiban_berubah", detail: { dari: "wajib", ke: "diupayakan" } }, "id")).toBe("wajib → diupayakan");
+  });
+  it("leaves a baseline untouched", () => {
+    expect(ringkas({ jenis: "dasar_berubah", detail: { dari: "tahun 2015", ke: "BAU" } }, "en")).toBe("tahun 2015 → BAU");
   });
 });

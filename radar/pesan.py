@@ -69,6 +69,15 @@ PESAN = {
 }
 
 
+# Nilai baku disimpan dengan kata Indonesia di data ("persen", "wajib", "melemah"); di keluaran
+# Inggris ditulis dengan kata Inggris. Hanya bidang yang memuat nilai baku, bukan kutipan.
+NILAI_EN = {"persen": "percent", "wajib": "must", "diupayakan": "tries to", "tidak_jelas": "unclear",
+            "melemah": "weaker", "menguat": "stronger"}
+BIDANG_BAKU = ("satuan", "dari", "ke", "tingkat", "arah", "llm", "kamus")
+
+
 def T(kunci: str, bahasa: str = "en", **isi) -> str:
     templat = PESAN[kunci]  # KeyError bila kunci salah, supaya salah ketik ketahuan
+    if bahasa != "id":
+        isi = {k: (NILAI_EN.get(v, v) if k in BIDANG_BAKU and isinstance(v, str) else v) for k, v in isi.items()}
     return templat.get(bahasa, templat["en"]).format(**isi)

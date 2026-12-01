@@ -177,7 +177,7 @@ def test_ditambahkan_yang_kutipannya_sudah_ada_di_versi_lama_ditolak():
 @pytest.mark.parametrize("jenis,detail,kata", [
     ("nilai_berubah", {"dari": 29.0, "ke": 31.89, "satuan": "persen", "arah": "naik"}, "31.89"),
     ("tenggat_bergeser", {"dari": "2028-12-31", "ke": "2032-12-31"}, "2032-12-31"),
-    ("kewajiban_berubah", {"dari": "wajib", "ke": "diupayakan", "arah": "melemah"}, "diupayakan"),
+    ("kewajiban_berubah", {"dari": "wajib", "ke": "diupayakan", "arah": "melemah"}, "tries to"),
     ("dasar_berubah", {"dari": "tahun 2015", "ke": "BAU"}, "BAU"),
     ("cakupan_berubah", {"dari": ["a"], "ke": ["b"], "ditambah": ["b"], "dihapus": ["a"]}, "b"),
     ("dihapus", {}, "old"),
