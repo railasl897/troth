@@ -69,3 +69,22 @@ def tes_id_sesuai_pola_skema():
 def tes_awalan_tidak_valid(awalan):
     with pytest.raises(ValueError):
         pecah_butir("2.1 isi", "2020", awalan)
+
+
+BAGIAN_TAMBAHAN = DUA_TINGKAT + """
+4. Target tambahan
+Kota Fiktif akan memilah 75 persen sampah pada 2029.
+"""
+
+
+def tes_baris_tanpa_nomor_berkata_kewajiban_ikut_jadi_butir():
+    butir = pecah_butir(BAGIAN_TAMBAHAN, "2020", "v1")
+    assert [b["nomor"] for b in butir] == ["2.1", "2.2", None]
+    assert [b["id"] for b in butir] == ["v1-001", "v1-002", "v1-003"]
+    assert butir[2]["teks"] == "Kota Fiktif akan memilah 75 persen sampah pada 2029."
+
+
+def tes_judul_dokumen_tidak_ikut_walau_memuat_kata_kewajiban():
+    teks = "Rencana yang akan datang\n\n2.1 Pemerintah Fiktif wajib menanam 10 pohon.\n"
+    butir = pecah_butir(teks, "2020", "v1")
+    assert [b["nomor"] for b in butir] == ["2.1"]
