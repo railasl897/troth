@@ -1,0 +1,207 @@
+{
+  "versi_demo": 1,
+  "catatan": "Items are hand-made; the comparer and the evidence check are the real code, the support judge is a stand-in.",
+  "pasangan": [
+    {
+      "id": "ndc-2021-2022",
+      "judul": "Indonesia NDC, 2021 to 2022 (public text)",
+      "bahasa": "en",
+      "versi_lama": "2021",
+      "versi_baru": "2022",
+      "teks_lama": "Indonesia has committed to reduce unconditionally 29% of its greenhouse gasses emissions against the business as usual scenario by the year of 2030.\n\nIndonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
+      "teks_baru": "Indonesia in its 1st NDC committed to reduce unconditionally 29% of its greenhouse gasses emissions\n\nThe Enhanced NDC increases unconditional emission reduction target of 31.89%, compared to 29% in the 1st NDC.\n\nIndonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
+      "perubahan": [
+        {
+          "jenis": "nilai_berubah",
+          "butir_lama": "v1-001",
+          "butir_baru": "v2-001",
+          "detail": {
+            "dari": 29.0,
+            "ke": 31.89,
+            "satuan": "persen",
+            "arah": "naik"
+          },
+          "kutipan_lama": "committed to reduce unconditionally 29% of its greenhouse gasses emissions",
+          "kutipan_baru": "increases unconditional emission reduction target of 31.89%",
+          "langkah": [
+            "'29%' read as 29.0 percent",
+            "'31.89%' read as 31.89 percent",
+            "difference 2.89, above tolerance 0.01"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        },
+        {
+          "jenis": "nilai_berubah",
+          "butir_lama": "v1-002",
+          "butir_baru": "v2-002",
+          "detail": {
+            "dari": 41.0,
+            "ke": 43.2,
+            "satuan": "persen",
+            "arah": "naik"
+          },
+          "kutipan_lama": "up to 41% reduction of emissions by 2030",
+          "kutipan_baru": "up to 43.20% reduction of emissions in 2030",
+          "langkah": [
+            "'41%' read as 41.0 percent",
+            "'43.20%' read as 43.2 percent",
+            "difference 2.2, above tolerance 0.01"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        }
+      ],
+      "buatan_tangan": [],
+      "sumber_butir": "tangan"
+    },
+    {
+      "id": "demo-01",
+      "judul": "Sungai Biru city climate pledge, 2025 to 2027 (synthetic)",
+      "bahasa": "id",
+      "versi_lama": "2025",
+      "versi_baru": "2027",
+      "teks_lama": "Komitmen Iklim Pemerintah Kota Sungai Biru (dokumen fiktif untuk pengujian), versi 2025\n\n1. Pemerintah Kota Sungai Biru wajib mengurangi emisi gas rumah kaca sebesar 30 persen dibanding tahun dasar 2020 pada akhir 2030.\n2. Pemerintah Kota Sungai Biru wajib menyediakan 20 halte bus listrik sampai 2028.\n3. Pemerintah Kota Sungai Biru berupaya menanam 100.000 pohon pada 2029.\n4. Pemerintah Kota Sungai Biru wajib menerbitkan laporan kemajuan setiap tahun.\n5. Pemerintah Kota Sungai Biru wajib menghentikan pembakaran sampah terbuka pada 2027.\n6. Pemerintah Kota Sungai Biru wajib mengelola 60 persen sampah organik di tingkat kelurahan pada akhir 2028.\n",
+      "teks_baru": "Komitmen Iklim Pemerintah Kota Sungai Biru (dokumen fiktif untuk pengujian), versi 2027\n\n1. Pemerintah Kota Sungai Biru wajib mengurangi emisi gas rumah kaca sebesar 25 persen dibanding tahun dasar 2020 pada akhir 2030.\n2. Pemerintah Kota Sungai Biru wajib menyediakan 20 halte bus listrik sampai 2032.\n3. Pemerintah Kota Sungai Biru berupaya menanam 100.000 pohon pada 2029.\n4. Pemerintah Kota Sungai Biru wajib menerbitkan laporan kemajuan tiap tahun.\n5. Pemerintah Kota Sungai Biru berupaya mengelola 60 persen sampah organik di tingkat kelurahan pada akhir 2028.\n6. Pemerintah Kota Sungai Biru wajib memasang 500 titik pengisian kendaraan listrik pada 2031.\n",
+      "perubahan": [
+        {
+          "jenis": "nilai_berubah",
+          "butir_lama": "v1-001",
+          "butir_baru": "v2-001",
+          "detail": {
+            "dari": 30.0,
+            "ke": 25.0,
+            "satuan": "persen",
+            "arah": "turun"
+          },
+          "kutipan_lama": "sebesar 30 persen dibanding tahun dasar 2020",
+          "kutipan_baru": "sebesar 25 persen dibanding tahun dasar 2020",
+          "langkah": [
+            "'30 persen' read as 30.0 percent",
+            "'25 persen' read as 25.0 percent",
+            "difference -5.0, above tolerance 0.01"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        },
+        {
+          "jenis": "tenggat_bergeser",
+          "butir_lama": "v1-002",
+          "butir_baru": "v2-002",
+          "detail": {
+            "dari": "2028-12-31",
+            "ke": "2032-12-31",
+            "selisih_bulan": 48
+          },
+          "kutipan_lama": "wajib menyediakan 20 halte bus listrik sampai 2028",
+          "kutipan_baru": "wajib menyediakan 20 halte bus listrik sampai 2032",
+          "langkah": [
+            "old deadline 2028-12-31, new deadline 2032-12-31",
+            "dates differ: 48 months apart, deadline shifted"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        },
+        {
+          "jenis": "kewajiban_berubah",
+          "butir_lama": "v1-006",
+          "butir_baru": "v2-005",
+          "detail": {
+            "dari": "wajib",
+            "ke": "diupayakan",
+            "arah": "melemah"
+          },
+          "kutipan_lama": "wajib mengelola 60 persen sampah organik",
+          "kutipan_baru": "berupaya mengelola 60 persen sampah organik",
+          "langkah": [
+            "obligation word 'wajib' read as must",
+            "obligation word 'berupaya' read as tries to",
+            "obligation must to tries to (weaker)"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "tidak_pasti",
+            "status": "perlu_ditinjau",
+            "alasan": "The judge is unsure, a human should review this. The wording is weaker, but the quotes alone do not settle whether the duty was softened."
+          }
+        },
+        {
+          "jenis": "dihapus",
+          "butir_lama": "v1-005",
+          "butir_baru": null,
+          "detail": {},
+          "kutipan_lama": "wajib menghentikan pembakaran sampah terbuka pada 2027",
+          "kutipan_baru": null,
+          "langkah": [
+            "old item has no counterpart in the new version"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        },
+        {
+          "jenis": "ditambahkan",
+          "butir_lama": null,
+          "butir_baru": "v2-006",
+          "detail": {},
+          "kutipan_lama": null,
+          "kutipan_baru": "wajib memasang 500 titik pengisian kendaraan listrik pada 2031",
+          "langkah": [
+            "new item has no counterpart in the old version"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. The two quotes state the same commitment with the changed detail."
+          }
+        },
+        {
+          "jenis": "nilai_berubah",
+          "butir_lama": "v1-004",
+          "butir_baru": "v2-004",
+          "detail": {
+            "dari": 1.0,
+            "ke": 2.0,
+            "satuan": "laporan",
+            "arah": "naik"
+          },
+          "kutipan_lama": "wajib menerbitkan laporan kemajuan setiap tahun",
+          "kutipan_baru": "wajib menerbitkan laporan kemajuan tiap tahun",
+          "langkah": [
+            "hand-written example: a change an extraction step might wrongly propose"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "tidak_mendukung",
+            "status": "ditolak",
+            "alasan": "The quotes exist but the judge says they do not support the claim, so it is rejected. The quotes restate the same sentence and name no count of reports, so the claimed value change is not supported."
+          }
+        }
+      ],
+      "buatan_tangan": [
+        5
+      ],
+      "sumber_butir": "tangan"
+    }
+  ]
+}

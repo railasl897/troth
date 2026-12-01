@@ -4,7 +4,7 @@ Troth compares two versions of a commitment document (for example a national cli
 
 Languages supported: Indonesian and English only.
 
-Status: work in progress for SLAY HACKS 2026. The time and number resolver, the data contract and the tests are in place. The extraction, alignment, evidence checker and UI follow.
+Status: work in progress for SLAY HACKS 2026. In the repository: the time and number resolver, the change rules, the evidence checker, the Gemini adapter with a recorded-answer cache, the data contract, a React demo UI and the tests. Evaluation numbers come last and are not in this file yet.
 
 ## Design rule
 
@@ -17,6 +17,14 @@ The LLM never decides what changed and never writes a final date. It fills a str
     python3 -m radar.validasi data/contoh/*.json
 
 The resolver uses only the Python standard library.
+
+## Demo UI
+
+    cd ui
+    npm install
+    npm run dev
+
+The UI is in English and Indonesian (toggle at the top right). It shows results the pipeline already produced for the ready pairs. It does not run the pipeline on files you drop in, and it says so on screen. See `ui/README.md` for fonts and the build.
 
 ## Date conventions (from `radar/waktu.py`)
 

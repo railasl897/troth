@@ -1,0 +1,8 @@
+/* Apple Garamond is proprietary and is NOT in the repository. This file only uses a copy installed on the
+   viewer's computer. For a private demo or video, build with VITE_TROTH_FONTS=1 to embed it (see ui/README.md).
+   Without it the page uses EB Garamond, an open Garamond. */
+@font-face { font-family: "Apple Garamond"; src: local("Apple Garamond Light"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apple Garamond"; src: local("Apple Garamond Light Italic"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Apple Garamond"; src: local("Apple Garamond"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Apple Garamond"; src: local("Apple Garamond Italic"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Apple Garamond"; src: local("Apple Garamond Bold"); font-weight: 700; font-style: normal; font-display: swap; }
