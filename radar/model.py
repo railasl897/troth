@@ -41,6 +41,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CACHE_BAWAAN = RAIZ / "data" / "cache" / "model.jsonl"
 BAHASA = ("id", "en")
 KODE_ULANG = {429, 500, 502, 503, 504}
+ALASAN_A = "konfigurasi A: tanpa pemeriksaan"
 
 
 class ModelGalat(Exception):
@@ -122,11 +123,11 @@ def _rapikan(teks: Any) -> Any:
     return " ".join(teks.split()) if isinstance(teks, str) else teks
 
 
-def kunci_cache(fungsi: str, masukan: dict) -> str:
+def kunci_cache(fungsi: str, masukan: dict, versi: Optional[str] = None) -> str:
     """Hash stabil: tidak terpengaruh urutan kunci atau spasi ganda. Memuat versi prompt,
     sehingga mengubah prompt otomatis membuat cache lama tidak terpakai."""
     baku = {k: _rapikan(v) for k, v in masukan.items()}
-    mentah = json.dumps({"f": fungsi, "m": baku, "p": P.PROMPT_VERSI}, sort_keys=True, ensure_ascii=False)
+    mentah = json.dumps({"f": fungsi, "m": baku, "p": versi or P.PROMPT_VERSI}, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(mentah.encode("utf-8")).hexdigest()[:24]
 
 
@@ -159,8 +160,9 @@ class Cache:
         with self._kunci_lock:
             return self._muat().get(kunci)
 
-    def simpan(self, kunci: str, fungsi: str, masukan: dict, model: str, keluaran: Optional[dict], galat: list) -> None:
-        entri = {"kunci": kunci, "fungsi": fungsi, "prompt": P.PROMPT_VERSI, "model": model,
+    def simpan(self, kunci: str, fungsi: str, masukan: dict, model: str, keluaran: Optional[dict], galat: list,
+               versi: Optional[str] = None) -> None:
+        entri = {"kunci": kunci, "fungsi": fungsi, "prompt": versi or P.PROMPT_VERSI, "model": model,
                  "masukan": masukan, "keluaran": keluaran, "galat": galat}
         with self._kunci_lock:
             self._muat()[kunci] = entri
@@ -330,8 +332,9 @@ class Adaptor:
 
     # inti: cache -> panggilan -> validasi -> coba ulang sekali -> simpan
     def _jalankan(self, fungsi: str, masukan: dict, sistem: str, pesan: str, skema: dict,
-                  semantik, teks_acuan: str, model: str) -> tuple[Optional[dict], list]:
-        kunci = kunci_cache(fungsi, masukan)
+                  semantik, teks_acuan: str, model: str,
+                  versi: Optional[str] = None) -> tuple[Optional[dict], list]:
+        kunci = kunci_cache(fungsi, masukan, versi)
         if not self.k.segar:
             ada = self.cache.ambil(kunci)
             if ada is not None:
@@ -355,11 +358,11 @@ class Adaptor:
                 if not galat:
                     galat = semantik(obj, teks_acuan)
                 if not galat:
-                    self.cache.simpan(kunci, fungsi, masukan, model, obj, [])
+                    self.cache.simpan(kunci, fungsi, masukan, model, obj, [], versi)
                     return obj, []
             pesan_kini = (pesan + "\n\n<galat_sebelumnya>\n" + "\n".join(f"- {g}" for g in galat) +
                           "\n</galat_sebelumnya>\nPerbaiki semua galat di atas dan jawab ulang.")
-        self.cache.simpan(kunci, fungsi, masukan, model, None, galat)
+        self.cache.simpan(kunci, fungsi, masukan, model, None, galat, versi)
         return None, galat
 
     @staticmethod
@@ -426,6 +429,36 @@ class Adaptor:
         return {"dukungan": obj["dukungan"], "alasan": " ".join(obj["alasan"].split())}
 
 
+    def analisis_llm_saja(self, teks_lama: str, teks_baru: str, bahasa: str) -> list:
+        """Konfigurasi A (LLM saja): dua dokumen utuh, satu panggilan, daftar perubahan sesuai
+        skema/perubahan.schema.json. LLM hanya mengisi jenis, kutipan_lama, kutipan_baru, detail,
+        langkah. butir_lama dan butir_baru null. Bidang bukti diisi di sini, bukan oleh LLM, dan
+        tidak ada pemeriksaan yang menyaring hasil: kutipan_ada hanya untuk mengukur.
+        Cache memakai PROMPT_VERSI_A, jadi menyetel prompt A tidak membatalkan cache B sampai D."""
+        if bahasa not in BAHASA:
+            raise ValueError(f"bahasa harus salah satu dari {BAHASA}")
+        masukan = {"lama": teks_lama, "baru": teks_baru, "bahasa": bahasa}
+        obj, galat = self._jalankan(
+            "llm_saja", masukan, P.SISTEM_A, P.pesan_a(teks_lama, teks_baru, bahasa), P.SKEMA_ANALISIS_A,
+            lambda _obj, _teks: [], "", self.k.model_ekstraksi, versi=P.PROMPT_VERSI_A)
+        if obj is None:
+            raise EkstraksiGagal("konfigurasi A: " + "; ".join(galat))
+        hasil = []
+        for p in obj["perubahan"]:
+            lama, baru = p["kutipan_lama"], p["kutipan_baru"]
+            ada = ((lama is not None or baru is not None)
+                   and (lama is None or _ada(lama, teks_lama))
+                   and (baru is None or _ada(baru, teks_baru)))
+            hasil.append({
+                "jenis": p["jenis"], "butir_lama": None, "butir_baru": None,
+                "detail": p["detail"], "kutipan_lama": lama, "kutipan_baru": baru,
+                "langkah": list(p["langkah"]),
+                "bukti": {"kutipan_ada": ada, "dukungan": "tidak_pasti", "status": "perlu_ditinjau",
+                          "alasan": ALASAN_A},
+            })
+        return hasil
+
+
 # ---------------------------------------------------------------- antarmuka modul
 
 _bawaan: Optional[Adaptor] = None
@@ -457,6 +490,10 @@ def judge_match(butir_lama, butir_baru):
 
 def judge_support(klaim, kutipan_lama, kutipan_baru):
     return adaptor().judge_support(klaim, kutipan_lama, kutipan_baru)
+
+
+def analisis_llm_saja(teks_lama, teks_baru, bahasa):
+    return adaptor().analisis_llm_saja(teks_lama, teks_baru, bahasa)
 
 
 # ---------------------------------------------------------------- uji cepat

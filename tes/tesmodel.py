@@ -412,3 +412,83 @@ def test_cache_aman_untuk_banyak_utas(tmp_path):
     t = [threading.Thread(target=kerja, args=(i,)) for i in range(5)]
     [x.start() for x in t]; [x.join() for x in t]
     assert M.Cache(tmp_path / "c.jsonl").ukuran() == 100
+
+
+
+# ---------------------------------------------------------------- Konfigurasi A (LLM saja)
+
+DOK_LAMA = P.CONTOH_A_LAMA
+DOK_BARU = P.CONTOH_A_BARU
+
+
+def tes_kunci_bawaan_tetap_sama_seperti_rumus_lama():
+    import hashlib
+    masukan = {"teks": "x y", "bahasa": "id"}
+    mentah = json.dumps({"f": "extract", "m": masukan, "p": P.PROMPT_VERSI}, sort_keys=True, ensure_ascii=False)
+    assert M.kunci_cache("extract", masukan) == hashlib.sha256(mentah.encode("utf-8")).hexdigest()[:24]
+
+
+def tes_kunci_versi_a_tidak_ikut_prompt_versi(monkeypatch):
+    m = {"lama": "a", "baru": "b", "bahasa": "id"}
+    a = M.kunci_cache("llm_saja", m, P.PROMPT_VERSI_A)
+    monkeypatch.setattr(P, "PROMPT_VERSI", "versi-lain")
+    assert M.kunci_cache("llm_saja", m, P.PROMPT_VERSI_A) == a
+    monkeypatch.setattr(P, "PROMPT_VERSI_A", "A-lain")
+    assert M.kunci_cache("llm_saja", m, P.PROMPT_VERSI_A) != a
+
+
+def tes_contoh_a_konsisten():
+    for p in P.CONTOH_A_JAWABAN["perubahan"]:
+        assert p["jenis"] in P.JENIS_A
+        assert p["kutipan_lama"] is None or p["kutipan_lama"] in P.CONTOH_A_LAMA
+        assert p["kutipan_baru"] is None or p["kutipan_baru"] in P.CONTOH_A_BARU
+    jenis_skema = json.loads((M.RAIZ / "skema" / "perubahan.schema.json").read_text(encoding="utf-8"))["properties"]["jenis"]["enum"]
+    assert set(P.JENIS_A) <= set(jenis_skema)
+    assert not list(M.Draft202012Validator(P.SKEMA_ANALISIS_A).iter_errors(P.CONTOH_A_JAWABAN))
+
+
+def tes_a_hasil_sesuai_skema_perubahan(tmp_path):
+    palsu = Palsu(P.CONTOH_A_JAWABAN)
+    hasil = M.Adaptor(konfig(tmp_path), palsu).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id")
+    skema = json.loads((M.RAIZ / "skema" / "perubahan.schema.json").read_text(encoding="utf-8"))
+    for h in hasil:
+        assert not list(M.Draft202012Validator(skema).iter_errors(h))
+        assert h["butir_lama"] is None and h["butir_baru"] is None
+        assert h["bukti"] == {"kutipan_ada": True, "dukungan": "tidak_pasti", "status": "perlu_ditinjau",
+                              "alasan": "konfigurasi A: tanpa pemeriksaan"}
+    assert [h["jenis"] for h in hasil] == ["kewajiban_berubah", "tenggat_bergeser", "dihapus", "ditambahkan"]
+    assert len(palsu.panggilan) == 1
+    assert DOK_LAMA in palsu.panggilan[0]["pesan"] and DOK_BARU in palsu.panggilan[0]["pesan"]
+
+
+def tes_a_kutipan_tidak_ada_tidak_menyaring_hanya_menandai(tmp_path):
+    jawab = {"perubahan": [{"jenis": "nilai_berubah", "kutipan_lama": "kalimat karangan", "kutipan_baru": None,
+                            "detail": {"ringkasan": "x"}, "langkah": []}]}
+    hasil = M.Adaptor(konfig(tmp_path), Palsu(jawab)).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id")
+    assert len(hasil) == 1 and hasil[0]["bukti"]["kutipan_ada"] is False
+
+
+def tes_a_daftar_kosong_berarti_tidak_ada_perubahan(tmp_path):
+    assert M.Adaptor(konfig(tmp_path), Palsu({"perubahan": []})).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id") == []
+
+
+def tes_a_cache_dipakai_dan_tidak_terpengaruh_prompt_versi(tmp_path, monkeypatch):
+    k = konfig(tmp_path)
+    M.Adaptor(k, Palsu(P.CONTOH_A_JAWABAN)).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id")
+    baris = json.loads(k.cache.read_text(encoding="utf-8").splitlines()[0])
+    assert baris["fungsi"] == "llm_saja" and baris["prompt"] == P.PROMPT_VERSI_A
+    monkeypatch.setattr(P, "PROMPT_VERSI", "versi-lain")
+    hasil = M.Adaptor(konfig(tmp_path, mode="contoh"), Terlarang()).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id")
+    assert len(hasil) == 4
+
+
+def tes_a_keluaran_rusak_gagal_tanpa_menebak(tmp_path):
+    palsu = Palsu("bukan json", "tetap bukan json")
+    with pytest.raises(M.EkstraksiGagal, match="konfigurasi A"):
+        M.Adaptor(konfig(tmp_path), palsu).analisis_llm_saja(DOK_LAMA, DOK_BARU, "id")
+    assert len(palsu.panggilan) == 2
+
+
+def tes_a_bahasa_salah_ditolak(tmp_path):
+    with pytest.raises(ValueError):
+        M.Adaptor(konfig(tmp_path), Terlarang()).analisis_llm_saja(DOK_LAMA, DOK_BARU, "fr")
