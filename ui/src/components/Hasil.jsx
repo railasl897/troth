@@ -108,7 +108,6 @@ export default function Hasil({ t, bahasa, demo, pilih, setPilih, saringan, setS
                     tabIndex={i === fokus ? 0 : -1}
                     onFocus={() => setFokus(i)}
                     onClick={() => buka(nomorAsli(p))}
-                    aria-label={`${JENIS_L[bahasa][p.jenis]}: ${ringk}. ${t.stat[p.bukti.status]}. ${t.open}`}
                   >
                     <span className="z2 kartu-kepala">
                       <Seal status={p.bukti.status} size={42} label={t.stat[p.bukti.status]} />

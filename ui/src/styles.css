@@ -93,7 +93,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .tombol.garis:hover:not(:disabled) { border-color: var(--emas); background: rgba(201, 162, 74, 0.1); }
 .tombol.emas { background: linear-gradient(180deg, var(--emas-t), var(--emas)); color: var(--tinta); padding: 14px 30px; font-size: 16px; box-shadow: 0 6px 24px rgba(201, 162, 74, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 .tombol.emas:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201, 162, 74, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
-.tombol.zamrud { background: var(--zamrud); color: #fff; }
+.tombol.zamrud { background: var(--zamrud-t); color: #fff; }
 .tombol.rubi { background: var(--rubi); color: #fff; }
 .tombol.zamrud:hover, .tombol.rubi:hover { filter: brightness(1.1); }
 .tautan { background: none; border: 0; color: var(--emas-t); text-decoration: underline; padding: 0 4px; }
@@ -309,3 +309,7 @@ mark { background: none; color: inherit; border-radius: 4px; padding: 0 2px; }
   .kartu-ringkas { margin-left: 0; }
   .bk-kepala { flex-direction: column; align-items: flex-start; }
 }
+
+.taruh input[type="file"] { font: inherit; font-size: 13px; color: var(--teks-redup, #b9b2cf); }
+.taruh input[type="file"]::file-selector-button { font: inherit; font-size: 13px; font-weight: 600; margin-right: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(201, 162, 74, 0.55); background: rgba(201, 162, 74, 0.12); color: #f3e3b3; cursor: pointer; }
+.taruh input[type="file"]::file-selector-button:hover { background: rgba(201, 162, 74, 0.22); }

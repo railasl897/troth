@@ -108,12 +108,12 @@ function Konteks({ pasangan, p, t }) {
   useEffect(() => { penanda.current?.scrollIntoView?.({ block: "nearest" }); }, [sisi, p]);
   return (
     <div className="konteks">
-      <h3 className="kecil">{t.evContext}</h3>
+      <h2 className="kecil">{t.evContext}</h2>
       <div className="seg" role="tablist">
         <button type="button" role="tab" aria-selected={sisi === "lama"} onClick={() => setSisi("lama")} disabled={p.kutipan_lama == null}>{t.evCtxOld}</button>
         <button type="button" role="tab" aria-selected={sisi === "baru"} onClick={() => setSisi("baru")} disabled={p.kutipan_baru == null}>{t.evCtxNew}</button>
       </div>
-      <div className="kertas garamond" role="tabpanel">
+      <div className="kertas garamond" role="tabpanel" tabIndex={0}>
         {bagiTeks(teks, kutipan).map((s, i) => (s.sorot ? <mark key={i} ref={penanda} className={sisi === "baru" ? "m-baru sorot" : "m-lama sorot"}>{s.teks}</mark> : <span key={i}>{s.teks}</span>))}
       </div>
     </div>
@@ -152,19 +152,19 @@ export default function Bukti({ t, bahasa, pasangan, indeks, ke, kembali, ulasan
         </div>
         <div className="bk-kanan">
           <div className="blok">
-            <h3 className="kecil">{t.evWhy}</h3>
+            <h2 className="kecil">{t.evWhy}</h2>
             <p>{p.bukti.alasan}</p>
           </div>
           {p.langkah?.length > 0 && (
             <div className="blok">
-              <h3 className="kecil">{t.evSteps}</h3>
+              <h2 className="kecil">{t.evSteps}</h2>
               <ol className="rantai">
                 {p.langkah.map((l, i) => (<li key={i} style={{ "--urut": i }}>{l}</li>))}
               </ol>
             </div>
           )}
           <div className="blok tinjau">
-            <h3 className="kecil">{t.evReview}</h3>
+            <h2 className="kecil">{t.evReview}</h2>
             {tanda ? (
               <p className="tanda-ulasan">{tanda === "benar" ? t.evMarkedRight : t.evMarkedWrong} <button type="button" className="tautan" onClick={() => setUlasan({ ...ulasan, [kunci]: undefined })}>{t.evClear}</button></p>
             ) : (

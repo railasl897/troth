@@ -44,7 +44,7 @@ export default function App() {
   const gerak = !tenang;
   const pasangan = demo.pasangan.find((p) => p.id === pilih) ?? demo.pasangan[0];
 
-  useEffect(() => { document.documentElement.lang = bahasa; simpan("troth.bahasa", bahasa); }, [bahasa]);
+  useEffect(() => { document.documentElement.lang = bahasa; document.title = t.docTitle; simpan("troth.bahasa", bahasa); }, [bahasa, t]);
   useEffect(() => { simpan("troth.tenang", tenang ? "1" : ""); }, [tenang]);
 
   const kabar = useCallback((teks) => {
@@ -70,6 +70,8 @@ export default function App() {
       const mengetik = el && (el.tagName === "INPUT" && el.type !== "range" && el.type !== "checkbox" || el.tagName === "TEXTAREA");
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalet((v) => !v); return; }
       if (palet || mengetik) return;
+      const bebas = !el || el === document.body || el.closest?.(".kartu-daftar");
+      if (layar === "results" && !bebas) return;
       if (layar === "results") {
         if (e.key === "/") { e.preventDefault(); cariRef.current?.focus(); }
         else if (e.key === "j") setFokus((f) => f + 1);
@@ -94,7 +96,7 @@ export default function App() {
   return (
     <div className="aplikasi" data-calm={tenang ? "true" : "false"}>
       <Bintang aktif={gerak} />
-      <a className="lompat" href="#isi">Skip to content</a>
+      <a className="lompat" href="#isi">{t.skip}</a>
       <header className="atas">
         <div className="merek"><Lambang /><span className="logo">{t.brand}</span><span className="merek-tag">{t.tag}</span></div>
         <nav className="menu" aria-label="Main">
@@ -104,7 +106,7 @@ export default function App() {
         </nav>
         <div className="sakelar">
           <button type="button" className="sakel-tombol" aria-pressed={tenang} onClick={() => setTenang(!tenang)} title={t.calmHint}>{t.calm}</button>
-          <button type="button" className="sakel-tombol" onClick={() => setBahasa(bahasa === "en" ? "id" : "en")} aria-label={t.lang} lang={bahasa === "en" ? "id" : "en"}>{bahasa === "en" ? "ID" : "EN"}</button>
+          <button type="button" className="sakel-tombol" onClick={() => setBahasa(bahasa === "en" ? "id" : "en")} aria-label={bahasa === "en" ? "ID, Bahasa Indonesia" : "EN, English"} lang={bahasa === "en" ? "id" : "en"}>{bahasa === "en" ? "ID" : "EN"}</button>
         </div>
       </header>
 
