@@ -445,10 +445,11 @@ class Adaptor:
             raise EkstraksiGagal("konfigurasi A: " + "; ".join(galat))
         hasil = []
         for p in obj["perubahan"]:
+            from radar.bukti import kutipan_ada  # normalisasi sama dengan B sampai D
             lama, baru = p["kutipan_lama"], p["kutipan_baru"]
             ada = ((lama is not None or baru is not None)
-                   and (lama is None or _ada(lama, teks_lama))
-                   and (baru is None or _ada(baru, teks_baru)))
+                   and (lama is None or kutipan_ada(lama, teks_lama))
+                   and (baru is None or kutipan_ada(baru, teks_baru)))
             hasil.append({
                 "jenis": p["jenis"], "butir_lama": None, "butir_baru": None,
                 "detail": p["detail"], "kutipan_lama": lama, "kutipan_baru": baru,

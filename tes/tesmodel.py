@@ -492,3 +492,14 @@ def tes_a_keluaran_rusak_gagal_tanpa_menebak(tmp_path):
 def tes_a_bahasa_salah_ditolak(tmp_path):
     with pytest.raises(ValueError):
         M.Adaptor(konfig(tmp_path), Terlarang()).analisis_llm_saja(DOK_LAMA, DOK_BARU, "fr")
+
+
+def tes_a_kutipan_ada_toleran_kutip_lengkung_seperti_b_sampai_d(tmp_path):
+    lama = 'Pemerintah menyebut "wajib" menanam 500 pohon pada akhir 2029.'
+    baru = 'Pemerintah menyebut "wajib" menanam 800 pohon pada akhir 2029.'
+    jawab = {"perubahan": [{"jenis": "nilai_berubah",
+                            "kutipan_lama": "menyebut \u201cwajib\u201d menanam 500 pohon",
+                            "kutipan_baru": "menyebut \u201cwajib\u201d menanam 800 pohon",
+                            "detail": {"ringkasan": "x"}, "langkah": []}]}
+    hasil = M.Adaptor(konfig(tmp_path), Palsu(jawab)).analisis_llm_saja(lama, baru, "id")
+    assert len(hasil) == 1 and hasil[0]["bukti"]["kutipan_ada"] is True
