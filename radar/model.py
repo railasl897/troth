@@ -41,6 +41,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 CACHE_BAWAAN = RAIZ / "data" / "cache" / "model.jsonl"
 BAHASA = ("id", "en")
 KODE_ULANG = {429, 500, 502, 503, 504}
+
+
+def _timeout(e):
+    """Timeout klien tidak punya kode HTTP; kenali dari nama kelas atau pesannya."""
+    return "timeout" in type(e).__name__.lower() or "timed out" in str(e).lower()
 ALASAN_A = "konfigurasi A: tanpa pemeriksaan"
 
 
@@ -88,7 +93,7 @@ class Konfigurasi:
     model_ekstraksi: str = "gemini-3.5-flash-lite"
     model_penilai: str = ""          # kosong = sama dengan model_ekstraksi
     thinking: str = "low"            # hemat kuota; naikkan bila mutu ekstraksi kurang
-    jeda_detik: float = 0.0          # jarak minimum antarpanggilan, isi 60/RPM bila perlu
+    jeda_detik: float = 4.0          # jarak minimum antarpanggilan: 60/RPM, kuota gratis 15 RPM
     timeout_detik: float = 90.0
     maks_coba_jaringan: int = 4
     skema_ringan: bool = False
@@ -103,7 +108,7 @@ class Konfigurasi:
             model_ekstraksi=e("TROTH_MODEL", "gemini-3.5-flash-lite"),
             model_penilai=e("TROTH_MODEL_PENILAI", ""),
             thinking=e("TROTH_THINKING", "low"),
-            jeda_detik=_env_float("TROTH_JEDA_DETIK", 0.0),
+            jeda_detik=_env_float("TROTH_JEDA_DETIK", 4.0),
             timeout_detik=_env_float("TROTH_TIMEOUT", 90.0),
             maks_coba_jaringan=_env_int("TROTH_MAKS_COBA", 4),
             skema_ringan=e("TROTH_SKEMA_RINGAN", "") == "1",
@@ -235,7 +240,7 @@ class PenyediaGemini:
             except Exception as e:  # SDK memakai beberapa kelas galat; kodenya yang dipakai
                 kode = getattr(e, "code", None) or getattr(e, "status_code", None)
                 galat_akhir = e
-                if kode in KODE_ULANG and percobaan + 1 < self.k.maks_coba_jaringan:
+                if (kode in KODE_ULANG or _timeout(e)) and percobaan + 1 < self.k.maks_coba_jaringan:
                     self._tidur(min(60.0, 2.0 ** (percobaan + 1)) + random.uniform(0, 1))
                     continue
                 if kode == 429:

@@ -134,3 +134,17 @@ Hanya baris berketerangan "held-out" yang menguji prompt pada pasangan yang belu
 **Perlakuan anggaran.** Yang disamakan antara A dan B sampai D adalah batas anggaran dan perlakuannya, bukan jumlah panggilan yang terpakai: A memakai 2 dari 8 panggilan tuning dan 1 dari 3 panggilan uji, sedangkan B sampai D memakai 8 + 3. A cocok semua pada putaran tuning pertama, sehingga tidak ada pasangan yang ditambah dan prompt A tetap beku di `A-2026-12-01.1`.
 
 **Pengukuran kutipan.** `kutipan_ada` pada A dihitung dengan `bukti.kutipan_ada`, normalisasi yang sama dengan B sampai D (kutip lengkung, tanda hubung, spasi), sehingga persen kutipan yang ada sebanding antara A dan D. Pada A nilai ini hanya menandai dan tidak menyaring.
+
+## Merekam cache dengan `radar.alur`
+
+`radar/alur.py` merangkai pemecah, `extract`, `perkaya`, penjajar, pembanding, dan pemeriksa bukti. Urutan merekam, satu perintah per tahap (butuh `TROTH_MODE=gemini` dan kunci untuk tahap yang memanggil model):
+
+```
+python -m radar.alur ekstrak data/sintetis/pasangan.json data/ndc/pasangan-ndc.json
+python -m radar.alur penjajaran data/sintetis/pasangan.json data/ndc/pasangan-ndc.json
+python -m radar.alur jalankan data/sintetis/pasangan.json data/ndc/pasangan-ndc.json --konfig D --keluar hasil-d.json
+```
+
+* `ekstrak` merekam semua panggilan `extract` dan melaporkan butir yang gagal.
+* `penjajaran` tidak memanggil model. Ia hanya membaca cache `extract` dan melaporkan, per pasangan, berapa pasangan di zona abu-abu (calon `judge_match`). Periksa angkanya dan ambang 85/55 sebelum lanjut.
+* `jalankan` memanggil `judge_match` dan, untuk konfigurasi D, `judge_support`. `--konfig A` memanggil `analisis_llm_saja`. `--hanya sint-01,ndc-2021-2022` membatasi pasangan.
