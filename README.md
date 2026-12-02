@@ -54,3 +54,5 @@ The model prompt was tuned on the target section of NDC 2022 (8 tuning calls plu
 ## Limits
 
 Test data is small and partly synthetic. Results on it do not show general accuracy. Synthetic documents are fictional and marked as such.
+
+The copy of Indonesia's First NDC (November 2016) used in `data/ndc` comes from the Asian Development Bank, not from the UNFCCC registry. The 2021 and 2022 texts come from the UNFCCC files.
