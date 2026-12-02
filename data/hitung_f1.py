@@ -1,8 +1,8 @@
 """Hitung presisi, recall, dan F1 deteksi perubahan untuk konfigurasi A dan D.
 
 Pemakaian:
-    python3 data/hitung_f1.py prediksi.json
-    python3 data/hitung_f1.py prediksi.json --png data/hasil-f1.png --json data/hasil-f1.json
+    python3 data/hitung_f1.py hasil-a.json hasil-d.json
+    python3 data/hitung_f1.py hasil-a.json hasil-d.json --png data/hasil-f1.png --json data/hasil-f1.json
     python3 data/hitung_f1.py --uji        # uji bawaan: prediksi sempurna dan kosong
 
 Aturan pencocokan (diputuskan tim, jangan diubah setelah hasil keluar):
@@ -18,9 +18,11 @@ Aturan pencocokan (diputuskan tim, jangan diubah setelah hasil keluar):
    hanya status terverifikasi dan perlu_ditinjau. Yang ditolak dilaporkan
    jumlahnya terpisah dan tidak dihitung FP.
 
-Berkas prediksi (JSON), satu keluaran sistem per pasangan. Dua bentuk diterima:
-    {"sint-01": [perubahan, ...], "sint-02": [...]}
-    [{"id_pasangan": "sint-01", "perubahan": [perubahan, ...]}, ...]
+Dua berkas hasil, keluaran `python -m radar.alur jalankan ... --konfig A|D --keluar berkas.json`:
+baris konfigurasi A diambil dari berkas pertama, baris konfigurasi D dari berkas kedua.
+Tiap berkas adalah dict per pasangan: {"sint-01": {"perubahan": [...], ...}, ...}.
+Bentuk lain yang tetap diterima: {"sint-01": [perubahan, ...]} dan
+[{"id_pasangan": "sint-01", "perubahan": [...]}, ...].
 Tiap perubahan berbentuk skema/perubahan.schema.json. Yang dibaca: jenis,
 kutipan_lama, kutipan_baru, bukti.status. Perubahan berjenis
 tidak_ada_perubahan_bermakna bukan prediksi dan dilewati.
@@ -51,6 +53,7 @@ def muat_prediksi(path):
         d = json.load(f)
     if isinstance(d, list):
         d = {x["id_pasangan"]: x["perubahan"] for x in d}
+    d = {k: (v["perubahan"] if isinstance(v, dict) else v) for k, v in d.items()}
     return {k: [p for p in v if p.get("jenis") != TIDAK_ADA] for k, v in d.items()}
 
 
@@ -87,9 +90,10 @@ def rasio(tp, fp, fn):
     return pr, rc, f1
 
 
-def evaluasi(prediksi, sintetis, ndc):
+def evaluasi(hasil_a, hasil_d, sintetis, ndc):
     hasil = {"jumlah_sintetis": len(sintetis), "jumlah_ndc": len(ndc), "konfigurasi": {}, "ndc": {}, "sint-10": {}}
     for kf in ("A", "D"):
+        prediksi = hasil_a if kf == "A" else hasil_d
         tp = fp = fn = ditolak = 0
         per = {}
         for pas in sintetis:
@@ -137,23 +141,23 @@ def gambar(h, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    nama = ["Presisi", "Recall", "F1"]
+    nama = ["Precision", "Recall", "F1"]
     kunci = ["presisi", "recall", "f1"]
     a = [h["konfigurasi"]["A"][k] for k in kunci]
     d = [h["konfigurasi"]["D"][k] for k in kunci]
     fig, ax = plt.subplots(figsize=(6.4, 4), dpi=200)
     x = range(3)
     lebar = 0.36
-    b1 = ax.bar([i - lebar / 2 for i in x], a, lebar, label="A", color="#6b7a8f")
-    b2 = ax.bar([i + lebar / 2 for i in x], d, lebar, label="D", color="#1f6f5c")
+    b1 = ax.bar([i - lebar / 2 for i in x], a, lebar, label="A (model only)", color="#6b7a8f")
+    b2 = ax.bar([i + lebar / 2 for i in x], d, lebar, label="D (full pipeline)", color="#1f6f5c")
     for bars in (b1, b2):
         for r in bars:
             ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.015, f"{r.get_height():.2f}", ha="center", fontsize=9)
     ax.set_xticks(list(x))
     ax.set_xticklabels(nama)
     ax.set_ylim(0, 1.1)
-    ax.set_ylabel("Nilai (mikro)")
-    ax.set_title(f"Konfigurasi A dan D pada {h['jumlah_sintetis']} pasangan sintetis")
+    ax.set_ylabel("Score (micro-averaged)")
+    ax.set_title(f"Configurations A and D on {h['jumlah_sintetis']} synthetic pairs")
     ax.legend(frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -167,8 +171,8 @@ def uji():
         sempurna[pas["id_pasangan"]] = [
             {"jenis": k["jenis"], "kutipan_lama": k["kutipan_lama"], "kutipan_baru": k["kutipan_baru"],
              "bukti": {"status": "terverifikasi"}} for k in pas["kunci"]]
-    h1 = evaluasi(sempurna, sintetis, ndc)
-    h2 = evaluasi({}, sintetis, ndc)
+    h1 = evaluasi(sempurna, sempurna, sintetis, ndc)
+    h2 = evaluasi({}, {}, sintetis, ndc)
     for kf in ("A", "D"):
         assert h1["konfigurasi"][kf]["f1"] == 1.0, (kf, h1["konfigurasi"][kf])
         assert h1["konfigurasi"][kf]["fp"] == 0 and h1["konfigurasi"][kf]["fn"] == 0
@@ -188,10 +192,10 @@ def main(argv):
         if a in ("--png", "--json") and i + 1 < len(argv):
             opsi[a] = argv[i + 1]
             args = [x for x in args if x != argv[i + 1]]
-    if len(args) != 1:
+    if len(args) != 2:
         print(__doc__)
         return 2
-    h = evaluasi(muat_prediksi(args[0]), muat(KUNCI_SINTETIS), muat(KUNCI_NDC))
+    h = evaluasi(muat_prediksi(args[0]), muat_prediksi(args[1]), muat(KUNCI_SINTETIS), muat(KUNCI_NDC))
     cetak(h)
     if "--json" in opsi:
         with open(opsi["--json"], "w", encoding="utf-8") as f:
