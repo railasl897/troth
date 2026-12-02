@@ -362,6 +362,17 @@ def test_gemini_mengulang_saat_429_lalu_berhasil(tmp_path):
     assert len(klien.permintaan) == 3 and len(tidur) == 2
 
 
+def test_gemini_mengulang_saat_timeout_klien(tmp_path):
+    pg, klien, tidur = gemini(tmp_path, _Galat(None, "Request timed out"), "{}")
+    assert pg.hasilkan(sistem="S", pesan="P", skema={}, model="m") == "{}"
+    assert len(klien.permintaan) == 2 and len(tidur) == 1
+
+
+def test_jeda_bawaan_mengikuti_kuota_15_rpm(monkeypatch):
+    monkeypatch.delenv("TROTH_JEDA_DETIK", raising=False)
+    assert M.Konfigurasi.dari_env().jeda_detik >= 4.0
+
+
 def test_gemini_429_terus_menerus_menjadi_penyedia_gagal(tmp_path):
     pg, klien, _ = gemini(tmp_path, *[_Galat(429)] * 4)
     with pytest.raises(M.PenyediaGagal, match="kuota habis"):
