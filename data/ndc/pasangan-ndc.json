@@ -23,6 +23,25 @@
         "jenis": "nilai_berubah",
         "kutipan_lama": "up to 41% reduction of emissions by 2030",
         "kutipan_baru": "up to 43.20% reduction of emissions in 2030"
+      },
+      {
+        "jenis": "dihapus",
+        "kutipan_lama": "committed to reduce unconditionally 26% of its greenhouse gases against the business as usual scenario by the year 2020",
+        "kutipan_baru": null
+      }
+    ]
+  },
+  {
+    "id_pasangan": "ndc-2021-2022-lts",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/ndc/ndc-2021-lts.txt",
+    "berkas_baru": "data/ndc/ndc-2022-lts.txt",
+    "kunci": [
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": null,
+        "kutipan_baru": "It is expected that net zero emissions (NZE) will be achieved by 2060 or sooner."
       }
     ]
   }
