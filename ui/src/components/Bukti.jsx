@@ -10,7 +10,7 @@ function Tanda({ segmen, kelas }) {
 
 // Two quotes stacked, the newer one revealed by a draggable edge.
 function Geser({ p, t }) {
-  const [x, setX] = useState(50);
+  const [x, setX] = useState(100);
   const d = diffKata(p.kutipan_lama, p.kutipan_baru);
   const ada = p.kutipan_lama != null && p.kutipan_baru != null;
   if (!ada) {
