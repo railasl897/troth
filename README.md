@@ -1,20 +1,23 @@
 # Troth
 
-Troth compares two versions of a commitment document (for example a national climate pledge or a city policy) and reports what shifted: values, deadlines, obligation strength, baselines, scope, removed and added commitments. Every reported change links to the exact quote in both versions. The output is a first-pass check for a human reviewer, not an accusation.
+Troth compares two versions of a commitment document (for example a national climate pledge or a city policy) and reports what shifted: values, deadlines, obligation strength, baselines, scope, removed and added commitments. Every reported change links to a quote from the version where the commitment appears. The output is a first-pass check for a human reviewer, not an accusation.
 
 Languages supported: Indonesian and English only.
 
-Status: work in progress for SLAY HACKS 2026. In the repository: the time and number resolver, the change rules, the evidence checker, the Gemini adapter with a recorded-answer cache, the data contract, a React demo UI and the tests. Evaluation numbers come last and are not in this file yet.
+Status: work in progress for SLAY HACKS 2026. In the repository: the time and number resolver, the change rules, the evidence checker, the Gemini adapter with a recorded-answer cache, the data contract, a React demo UI and the tests. Evaluation results are in the Results section below.
 
 ## Design rule
 
-The LLM never decides what changed and never writes a final date. It fills a strict JSON schema and gives a second opinion. Deterministic code resolves dates and numbers, applies the change rules, and checks that each quote exists in the document.
+The model does not decide the type of a change, and it does not decide the final numbers and dates. It fills a strict JSON schema and gives a second opinion. Deterministic code resolves dates and numbers, applies the change rules, and checks that each quote exists in the document.
 
 ## Install and test
 
-    python3 -m pip install pytest jsonschema rapidfuzz scipy
+    python3 -m pip install -r requirements.txt
     python3 -m pytest -q
     python3 -m radar.validasi data/contoh/*.json
+    python3 -m radar.alur jalankan data/sintetis/pasangan.json data/ndc/pasangan-ndc.json --konfig D
+
+`radar.alur jalankan` reads the model's answers from the recorded cache in `data/cache`, so it runs without an API key.
 
 The resolver uses only the Python standard library. The version aligner (`radar/penjajar.py`) needs `rapidfuzz` and `scipy`.
 
@@ -23,6 +26,8 @@ The resolver uses only the Python standard library. The version aligner (`radar/
     cd ui
     npm install
     npm run dev
+
+Live demo: https://railasl897.github.io/troth/
 
 The UI is in English and Indonesian (toggle at the top right). It shows results the real pipeline computed beforehand for two ready pairs, replayed from the recorded model answers. It does not run the pipeline on files you drop in, and it says so on screen. The support judge writes its note in Indonesian, so the English view leaves that note out and the Indonesian view shows it. See `ui/README.md` for fonts and the build.
 
@@ -47,6 +52,58 @@ Decimal comma and decimal point are both read (`31,89%` and `31.89 percent`). A 
 
 See `docs/KONTRAK.md` (Indonesian) and the JSON schemas in `skema/`.
 
+## Data and evaluation
+
+- 21 synthetic pairs in `data/sintetis`. The pairs and their answer keys were written with the help of Claude, a large language model. The documents are fictional.
+- Three public pairs from Indonesia's NDCs in `data/ndc`, reported separately: 2016 to 2021, 2021 to 2022 (target section) and 2021 to 2022 (long-term strategy section). The 2016 to 2021 pair has an empty key and is only a sanity check.
+- A comparison label sheet for eight of the synthetic pairs (`data/lembar-jawab-nezsya-gabungan.csv`).
+
+The comparison label sheet for eight pairs (sint-02, 03, 05, 06, 08, 09, 10, 15) was prepared by a team member (Nezsya) with the help of Claude, a large language model. Claude read the old and new documents and the labeling guide, then filled in the CSV without access to the answer key or any system output. Quotes were automatically verified against the source text. Nezsya re-read every row against the source documents and did not change any label. Because the labeler was a language model rather than a human, agreement with the key is not reported as inter-annotator agreement between human labelers. Eight pairs is a small sample, and one row (sint-15, scope) was marked uncertain.
+
+### How results are scored
+
+These rules were fixed before any result was computed and will not change afterwards.
+
+1. A prediction matches a key when the change type is the same and both the old and the new quotation overlap. Two quotations overlap when one contains the other after normalisation, with at least 15 characters. An empty quotation matches an empty one. The same normalisation and overlap functions are used for the label sheet (`data/hitung_kesepakatan.py`) and for the machine evaluation (`data/hitung_f1.py`).
+2. A true positive is a prediction that matches a key. A false positive is a prediction that matches no key. A false negative is a key that no prediction found.
+3. F1 is micro-averaged over all synthetic pairs. NDC pairs are reported separately, pair by pair. The 2016 to 2021 NDC pair has an empty key, so only its number of predictions is reported, without F1.
+4. Configuration A counts every output as a prediction. Configuration D counts only outputs with status verified or needs review. Rejected outputs are reported as a separate count and are not counted as false positives.
+5. We also report the number of changes found on the wording-only pair `sint-10`, which should be zero.
+
+Run it with two result files, one per configuration:
+
+    python3 -m radar.alur jalankan data/sintetis/pasangan.json data/ndc/pasangan-ndc.json --konfig A --keluar hasil-a.json
+    python3 -m radar.alur jalankan data/sintetis/pasangan.json data/ndc/pasangan-ndc.json --konfig D --keluar hasil-d.json
+    python3 data/hitung_f1.py hasil-a.json hasil-d.json
+
+### Results
+
+Results come from the recorded cache (143 entries) and were computed with `data/hitung_f1.py`. The 21 synthetic pairs contain 19 keyed changes. F1 is micro-averaged over these pairs.
+
+| Config | TP | FP | FN | Precision | Recall | F1 | Rejected |
+|---|---|---|---|---|---|---|---|
+| A | 19 | 5 | 0 | 0.792 | 1.000 | 0.884 | 0 |
+| D | 17 | 0 | 2 | 1.000 | 0.895 | 0.944 | 9 |
+
+A counts every output as a prediction (model only). D counts only verified and needs-review outputs (full pipeline). Rejected outputs are listed in their own column and are not counted as false positives.
+
+Configuration D rejected 9 outputs. Two of them were real changes, both in `sint-15` (an obligation change and a deadline change). The other seven were wrong claims. Those two rejected real changes are the two false negatives in D's recall.
+
+On the wording-only pair `sint-10`, both configurations reported 0 changes.
+
+Public NDC pairs are reported separately and are not part of the F1 above:
+
+| NDC pair | Config | TP | FP | FN | Predictions |
+|---|---|---|---|---|---|
+| 2021 to 2022, target section | A | 2 | 2 | 1 | 4 |
+| 2021 to 2022, target section | D | 2 | 2 | 1 | 4 |
+| 2021 to 2022, long-term strategy | A | 1 | 1 | 0 | 2 |
+| 2021 to 2022, long-term strategy | D | 0 | 1 | 1 | 1 |
+| 2016 to 2021 (sanity check, empty key) | A | n/a | n/a | n/a | 3 |
+| 2016 to 2021 (sanity check, empty key) | D | n/a | n/a | n/a | 0 |
+
+On the long-term strategy pair, configuration D scored lower than A. The answer keys were written with the help of a language model, so these numbers measure agreement with those keys, not accuracy on real documents.
+
 ## Tuning and held-out data
 
 The model prompt was tuned on the target section of NDC 2022 (8 tuning calls plus 3 test calls, below the cap of 100; see `docs/MODEL.md`). NDC results are therefore **not held-out**. The prompt was frozen afterwards.
@@ -56,3 +113,15 @@ The model prompt was tuned on the target section of NDC 2022 (8 tuning calls plu
 Test data is small and partly synthetic. Results on it do not show general accuracy. Synthetic documents are fictional and marked as such.
 
 The copy of Indonesia's First NDC (November 2016) used in `data/ndc` comes from the Asian Development Bank, not from the UNFCCC registry. The 2021 and 2022 texts come from the UNFCCC files.
+
+## Novelty
+
+In our search on 30 November 2026, we did not find a tool that specifically compares two versions of a climate commitment document, determines the type of each change with code-based rules, and verifies each change against an exact quotation. General-purpose document comparison tools do exist, including [Continua](https://askcontinua.com/solutions/compare-documents) and Drata's [AI Policy Version Comparison](https://help.drata.com/en/articles/15436872-compare-policy-versions-with-ai). The search covered a few queries, not every paid product or all of GitHub.
+
+## Team
+
+Troth was built for SLAY HACKS 2026 by Rifa (team lead), Dessi (AI and backend), Nezsya (user interface), Ravica (demo video) and Noval Al Varis (data, research, documentation and evaluation).
+
+## License
+
+MIT. See `LICENSE`.
