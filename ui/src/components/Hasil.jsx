@@ -39,6 +39,7 @@ export default function Hasil({ t, bahasa, demo, pilih, setPilih, saringan, setS
         <div>
           <h1 id="hs-judul">{t.resTitle}</h1>
           <p>{t.resLead(pasangan.versi_lama, pasangan.versi_baru)}</p>
+          <p className="catatan">{t.sample}</p>
         </div>
         <div className="aksi-kepala">
           <div className="seg" role="group" aria-label="pair">

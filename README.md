@@ -24,7 +24,7 @@ The resolver uses only the Python standard library. The version aligner (`radar/
     npm install
     npm run dev
 
-The UI is in English and Indonesian (toggle at the top right). It shows results the pipeline already produced for the ready pairs. It does not run the pipeline on files you drop in, and it says so on screen. See `ui/README.md` for fonts and the build.
+The UI is in English and Indonesian (toggle at the top right). It shows results the real pipeline computed beforehand for two ready pairs, replayed from the recorded model answers. It does not run the pipeline on files you drop in, and it says so on screen. The support judge writes its note in Indonesian, so the English view leaves that note out and the Indonesian view shows it. See `ui/README.md` for fonts and the build.
 
 ## Date conventions (from `radar/waktu.py`)
 

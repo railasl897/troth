@@ -10,7 +10,7 @@ npm test         # diff and summary helpers
 npm run build
 ```
 
-The UI reads `data/demo/demo.json`, which `python -m radar.demo` regenerates. In it the extracted items are written by hand, while the comparer (`radar/pembanding.py`) and the evidence check (`radar/bukti.py`) are the real code. One rejected claim is a hand-made example and is labelled as such.
+The UI reads `data/demo/demo.json` and `data/demo/demo.id.json`, which `python -m radar.demo` regenerates. They hold real output of the full pipeline (configuration D) for the `ndc-2021-2022` and `sint-01` pairs, replayed from the recorded model answers, so no API key is needed. The support judge writes its note in Indonesian, so the English file leaves that note out.
 
 Live mode is off unless `VITE_API_URL` is set. It then posts `{teks_lama, teks_baru, bahasa}` to `${VITE_API_URL}/compare` and expects one object in the same shape as an entry of `pasangan` in `demo.json`. No backend serves that route yet.
 
