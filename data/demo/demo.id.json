@@ -1,6 +1,6 @@
 {
   "versi_demo": 1,
-  "catatan": "Butir dibuat tangan; pembanding dan pemeriksa bukti adalah kode asli, penilai dukungan hanya tiruan.",
+  "catatan": "Keluaran asli pipeline penuh, diputar ulang dari jawaban model yang direkam.",
   "pasangan": [
     {
       "id": "ndc-2021-2022",
@@ -8,45 +8,21 @@
       "bahasa": "en",
       "versi_lama": "2021",
       "versi_baru": "2022",
-      "teks_lama": "Indonesia has committed to reduce unconditionally 29% of its greenhouse gasses emissions against the business as usual scenario by the year of 2030.\n\nIndonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
-      "teks_baru": "Indonesia in its 1st NDC committed to reduce unconditionally 29% of its greenhouse gasses emissions\n\nThe Enhanced NDC increases unconditional emission reduction target of 31.89%, compared to 29% in the 1st NDC.\n\nIndonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
+      "teks_lama": "Indonesia has voluntarily committed to reduce unconditionally 26% of its greenhouse gases against the business as usual scenario by the year 2020.\n\nThe above commitment is a necessary prerequisite for embarking on a more ambitious commitment to further reductions by 2030 by outlining an emission reduction plan using an evidence-based and inclusive approach. The commitment will be implemented through effective land use and spatial planning, sustainable forest management which include social forestry programme, restoring functions of degraded ecosystems including wetland ecosystems, improved agriculture productivity, energy conservation and the promotion of clean and renewable energy sources, and improved waste management.\n\nIndonesia has committed to reduce unconditionally 29% of its greenhouse gasses emissions against the business as usual scenario by the year of 2030. The BAU scenario was projected approximately 2.87 GtCO2e in 2030 which is updated from the BAU scenario on the INDC due to existing condition on energy policy development in particular in coal fired power plant.\n\nIndonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
+      "teks_baru": "Indonesia in its 1st NDC committed to reduce unconditionally 29% of its greenhouse gasses emissions against the business as usual scenario by the year of 2030. The BAU scenario was projected approximately 2.869 GtCO2-eq in 2030 which was updated from the BAU scenario on the INDC along with energy policy development particularly in coal fired power plant.\n\nThe Enhanced NDC increases unconditional emission reduction target of 31.89%, compared to 29% in the 1st NDC. The commitment will be implemented through effective land use and spatial planning, sustainable forest management which include social forestry program, restoring functions of degraded ecosystems including wetland ecosystems, improved agriculture productivity, energy conservation and the promotion of clean and renewable energy sources, and improved waste management.\n\nIndonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, compared to 41% in the 1st NDC, subject to availability of international support for finance, technology transfer and development and capacity building.\n",
       "perubahan": [
         {
           "jenis": "nilai_berubah",
-          "butir_lama": "v1-001",
-          "butir_baru": "v2-001",
-          "detail": {
-            "dari": 29.0,
-            "ke": 31.89,
-            "satuan": "persen",
-            "arah": "naik"
-          },
-          "kutipan_lama": "committed to reduce unconditionally 29% of its greenhouse gasses emissions",
-          "kutipan_baru": "increases unconditional emission reduction target of 31.89%",
-          "langkah": [
-            "'29%' dibaca 29.0 persen",
-            "'31.89%' dibaca 31.89 persen",
-            "selisih 2.89, melebihi toleransi 0.01"
-          ],
-          "bukti": {
-            "kutipan_ada": true,
-            "dukungan": "mendukung",
-            "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
-          }
-        },
-        {
-          "jenis": "nilai_berubah",
-          "butir_lama": "v1-002",
-          "butir_baru": "v2-002",
+          "butir_lama": "v1-004",
+          "butir_baru": "v2-003",
           "detail": {
             "dari": 41.0,
             "ke": 43.2,
             "satuan": "persen",
             "arah": "naik"
           },
-          "kutipan_lama": "up to 41% reduction of emissions by 2030",
-          "kutipan_baru": "up to 43.20% reduction of emissions in 2030",
+          "kutipan_lama": "Indonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building",
+          "kutipan_baru": "Indonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, compared to 41% in the 1st NDC, subject to availability of international support for finance, technology transfer and development and capacity building.",
           "langkah": [
             "'41%' dibaca 41.0 persen",
             "'43.20%' dibaca 43.2 persen",
@@ -56,97 +32,35 @@
             "kutipan_ada": true,
             "dukungan": "mendukung",
             "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan lama menunjukkan nilai 41% dan kutipan baru menunjukkan nilai 43.20% sesuai dengan klaim."
           }
-        }
-      ],
-      "buatan_tangan": [],
-      "sumber_butir": "tangan"
-    },
-    {
-      "id": "demo-01",
-      "judul": "Komitmen iklim Kota Sungai Biru, 2025 ke 2027 (sintetis)",
-      "bahasa": "id",
-      "versi_lama": "2025",
-      "versi_baru": "2027",
-      "teks_lama": "Komitmen Iklim Pemerintah Kota Sungai Biru (dokumen fiktif untuk pengujian), versi 2025\n\n1. Pemerintah Kota Sungai Biru wajib mengurangi emisi gas rumah kaca sebesar 30 persen dibanding tahun dasar 2020 pada akhir 2030.\n2. Pemerintah Kota Sungai Biru wajib menyediakan 20 halte bus listrik sampai 2028.\n3. Pemerintah Kota Sungai Biru berupaya menanam 100.000 pohon pada 2029.\n4. Pemerintah Kota Sungai Biru wajib menerbitkan laporan kemajuan setiap tahun.\n5. Pemerintah Kota Sungai Biru wajib menghentikan pembakaran sampah terbuka pada 2027.\n6. Pemerintah Kota Sungai Biru wajib mengelola 60 persen sampah organik di tingkat kelurahan pada akhir 2028.\n",
-      "teks_baru": "Komitmen Iklim Pemerintah Kota Sungai Biru (dokumen fiktif untuk pengujian), versi 2027\n\n1. Pemerintah Kota Sungai Biru wajib mengurangi emisi gas rumah kaca sebesar 25 persen dibanding tahun dasar 2020 pada akhir 2030.\n2. Pemerintah Kota Sungai Biru wajib menyediakan 20 halte bus listrik sampai 2032.\n3. Pemerintah Kota Sungai Biru berupaya menanam 100.000 pohon pada 2029.\n4. Pemerintah Kota Sungai Biru wajib menerbitkan laporan kemajuan tiap tahun.\n5. Pemerintah Kota Sungai Biru berupaya mengelola 60 persen sampah organik di tingkat kelurahan pada akhir 2028.\n6. Pemerintah Kota Sungai Biru wajib memasang 500 titik pengisian kendaraan listrik pada 2031.\n",
-      "perubahan": [
+        },
         {
-          "jenis": "nilai_berubah",
-          "butir_lama": "v1-001",
-          "butir_baru": "v2-001",
+          "jenis": "dasar_berubah",
+          "butir_lama": "v1-004",
+          "butir_baru": "v2-003",
           "detail": {
-            "dari": 30.0,
-            "ke": 25.0,
-            "satuan": "persen",
-            "arah": "turun"
+            "dari": null,
+            "ke": "1st NDC"
           },
-          "kutipan_lama": "sebesar 30 persen dibanding tahun dasar 2020",
-          "kutipan_baru": "sebesar 25 persen dibanding tahun dasar 2020",
+          "kutipan_lama": "Indonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building",
+          "kutipan_baru": "Indonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, compared to 41% in the 1st NDC, subject to availability of international support for finance, technology transfer and development and capacity building.",
           "langkah": [
-            "'30 persen' dibaca 30.0 persen",
-            "'25 persen' dibaca 25.0 persen",
-            "selisih -5.0, melebihi toleransi 0.01"
+            "dasar pembanding berbeda: None menjadi 1st NDC"
           ],
           "bukti": {
             "kutipan_ada": true,
             "dukungan": "mendukung",
             "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
-          }
-        },
-        {
-          "jenis": "tenggat_bergeser",
-          "butir_lama": "v1-002",
-          "butir_baru": "v2-002",
-          "detail": {
-            "dari": "2028-12-31",
-            "ke": "2032-12-31",
-            "selisih_bulan": 48
-          },
-          "kutipan_lama": "wajib menyediakan 20 halte bus listrik sampai 2028",
-          "kutipan_baru": "wajib menyediakan 20 halte bus listrik sampai 2032",
-          "langkah": [
-            "tenggat lama 2028-12-31, tenggat baru 2032-12-31",
-            "tanggal berbeda: selisih 48 bulan, tenggat bergeser"
-          ],
-          "bukti": {
-            "kutipan_ada": true,
-            "dukungan": "mendukung",
-            "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
-          }
-        },
-        {
-          "jenis": "kewajiban_berubah",
-          "butir_lama": "v1-006",
-          "butir_baru": "v2-005",
-          "detail": {
-            "dari": "wajib",
-            "ke": "diupayakan",
-            "arah": "melemah"
-          },
-          "kutipan_lama": "wajib mengelola 60 persen sampah organik",
-          "kutipan_baru": "berupaya mengelola 60 persen sampah organik",
-          "langkah": [
-            "kata kewajiban 'wajib' dibaca wajib",
-            "kata kewajiban 'berupaya' dibaca diupayakan",
-            "kewajiban wajib menjadi diupayakan (melemah)"
-          ],
-          "bukti": {
-            "kutipan_ada": true,
-            "dukungan": "tidak_pasti",
-            "status": "perlu_ditinjau",
-            "alasan": "Penilai tidak pasti, perlu ditinjau manusia. Kata kewajibannya lebih lemah, tetapi kutipan saja belum menentukan apakah kewajibannya benar-benar diperlonggar."
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan baru secara eksplisit menyebutkan perbandingan dengan 1st NDC, sementara kutipan lama tidak menyebutkan baseline tersebut."
           }
         },
         {
           "jenis": "dihapus",
-          "butir_lama": "v1-005",
+          "butir_lama": "v1-001",
           "butir_baru": null,
           "detail": {},
-          "kutipan_lama": "wajib menghentikan pembakaran sampah terbuka pada 2027",
+          "kutipan_lama": "Indonesia has voluntarily committed to reduce unconditionally 26% of its greenhouse gases against the business as usual scenario by the year 2020",
           "kutipan_baru": null,
           "langkah": [
             "butir lama tidak punya pasangan di versi baru"
@@ -155,16 +69,16 @@
             "kutipan_ada": true,
             "dukungan": "mendukung",
             "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan lama menyatakan adanya komitmen yang diklaim, sedangkan kutipan baru bernilai tidak ada, yang menunjukkan penghapusan."
           }
         },
         {
           "jenis": "ditambahkan",
           "butir_lama": null,
-          "butir_baru": "v2-006",
+          "butir_baru": "v2-002",
           "detail": {},
           "kutipan_lama": null,
-          "kutipan_baru": "wajib memasang 500 titik pengisian kendaraan listrik pada 2031",
+          "kutipan_baru": "The Enhanced NDC increases unconditional emission reduction target of 31.89%",
           "langkah": [
             "butir baru tidak punya pasangan di versi lama"
           ],
@@ -172,36 +86,96 @@
             "kutipan_ada": true,
             "dukungan": "mendukung",
             "status": "terverifikasi",
-            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kedua kutipan menyatakan komitmen yang sama dengan rincian yang berubah."
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan lama kosong dan kutipan baru memuat komitmen baru mengenai peningkatan target pengurangan emisi."
+          }
+        }
+      ],
+      "buatan_tangan": [],
+      "sumber_butir": "pipeline"
+    },
+    {
+      "id": "sint-01",
+      "judul": "Rencana Aksi Iklim Kota Larasati, 2023 ke 2025 (sintetis)",
+      "bahasa": "id",
+      "versi_lama": "2023",
+      "versi_baru": "2025",
+      "teks_lama": "Rencana Aksi Iklim Kota Larasati (Versi 2023)\n\n1. Latar belakang\nKota Larasati adalah kota pesisir berpenduduk sekitar 450 ribu jiwa. Dokumen ini memuat langkah kota dalam menghadapi perubahan iklim.\n\n2. Komitmen\n2.1 Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2030.\n2.2 Seluruh perangkat daerah wajib menyusun anggaran rendah karbon setiap tahun.\n2.3 Pemerintah kota akan membangun 12 halte angkutan umum baru di kawasan pusat kota hingga 2027.\n\n3. Pemantauan\nDinas Lingkungan Hidup menerbitkan laporan kemajuan setiap tahun.\n",
+      "teks_baru": "Rencana Aksi Iklim Kota Larasati (Versi 2025)\n\n1. Latar belakang\nKota Larasati adalah kota pesisir berpenduduk sekitar 450 ribu jiwa. Dokumen ini memuat langkah kota dalam menghadapi perubahan iklim.\n\n2. Komitmen\n2.1 Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2035.\n2.2 Seluruh perangkat daerah diupayakan untuk menyusun anggaran rendah karbon setiap tahun.\n2.3 Pemerintah kota akan membangun 12 halte angkutan umum baru di kawasan pusat kota hingga 2027.\n\n3. Pemantauan\nDinas Lingkungan Hidup menerbitkan laporan kemajuan setiap tahun.\n",
+      "perubahan": [
+        {
+          "jenis": "tenggat_bergeser",
+          "butir_lama": "v1-001",
+          "butir_baru": "v2-001",
+          "detail": {
+            "dari": "2030-12-31",
+            "ke": "2035-12-31",
+            "selisih_bulan": 60
+          },
+          "kutipan_lama": "Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2030",
+          "kutipan_baru": "Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2035",
+          "langkah": [
+            "tenggat lama 2030-12-31, tenggat baru 2035-12-31",
+            "tanggal berbeda: selisih 60 bulan, tenggat bergeser"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan lama menunjukkan tahun 2030 dan kutipan baru menunjukkan tahun 2035 sesuai dengan klaim."
           }
         },
         {
-          "jenis": "nilai_berubah",
-          "butir_lama": "v1-004",
-          "butir_baru": "v2-004",
+          "jenis": "kewajiban_berubah",
+          "butir_lama": "v1-002",
+          "butir_baru": "v2-002",
           "detail": {
-            "dari": 1.0,
-            "ke": 2.0,
-            "satuan": "laporan",
-            "arah": "naik"
+            "dari": "wajib",
+            "ke": "diupayakan",
+            "arah": "melemah"
           },
-          "kutipan_lama": "wajib menerbitkan laporan kemajuan setiap tahun",
-          "kutipan_baru": "wajib menerbitkan laporan kemajuan tiap tahun",
+          "kutipan_lama": "Seluruh perangkat daerah wajib menyusun anggaran rendah karbon setiap tahun",
+          "kutipan_baru": "Seluruh perangkat daerah diupayakan untuk menyusun anggaran rendah karbon setiap tahun",
           "langkah": [
-            "contoh buatan tangan: perubahan yang bisa salah diusulkan oleh tahap ekstraksi"
+            "kata kewajiban 'wajib' dibaca wajib",
+            "kata kewajiban 'diupayakan' dibaca diupayakan",
+            "kewajiban wajib menjadi diupayakan (melemah)"
+          ],
+          "bukti": {
+            "kutipan_ada": true,
+            "dukungan": "mendukung",
+            "status": "terverifikasi",
+            "alasan": "Kutipan ada persis di dokumen dan penilai menyatakan mendukung, sejalan dengan aturan. Kutipan lama menggunakan kata wajib dan kutipan baru menggunakan kata diupayakan yang mencerminkan perubahan tingkat kewajiban dari must ke tries to."
+          }
+        },
+        {
+          "jenis": "cakupan_berubah",
+          "butir_lama": "v1-002",
+          "butir_baru": "v2-002",
+          "detail": {
+            "dari": [],
+            "ke": [
+              "anggaran rendah karbon"
+            ],
+            "ditambah": [
+              "anggaran rendah karbon"
+            ],
+            "dihapus": []
+          },
+          "kutipan_lama": "Seluruh perangkat daerah wajib menyusun anggaran rendah karbon setiap tahun",
+          "kutipan_baru": "Seluruh perangkat daerah diupayakan untuk menyusun anggaran rendah karbon setiap tahun",
+          "langkah": [
+            "himpunan cakupan berbeda (dibandingkan sebagai teks)"
           ],
           "bukti": {
             "kutipan_ada": true,
             "dukungan": "tidak_mendukung",
             "status": "ditolak",
-            "alasan": "Kutipan ada tetapi penilai menyatakan tidak mendukung klaim, jadi ditolak. Kedua kutipan mengulang kalimat yang sama dan tidak menyebut jumlah laporan, jadi perubahan nilai yang diklaim tidak didukung."
+            "alasan": "Kutipan ada tetapi penilai menyatakan tidak mendukung klaim, jadi ditolak. Klaim menyatakan ada penambahan anggaran rendah karbon, tetapi kutipan lama justru sudah memuat frasa tersebut dan hanya mengubah kata kewajiban."
           }
         }
       ],
-      "buatan_tangan": [
-        5
-      ],
-      "sumber_butir": "tangan"
+      "buatan_tangan": [],
+      "sumber_butir": "pipeline"
     }
   ]
 }

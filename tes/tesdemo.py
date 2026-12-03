@@ -1,91 +1,122 @@
+"""Data demo harus keluaran pipeline asli (konfigurasi D) yang diputar dari cache."""
 import json
 from pathlib import Path
 
+import pytest
+
+from radar.alur import analisis_pasangan
+from radar.bukti import putuskan_status
 from radar.demo import bangun_demo
+from radar.model import adaptor
 from radar.skema import galat
 
-DEMO = bangun_demo()
-SEMUA = [p for pas in DEMO["pasangan"] for p in pas["perubahan"]]
+ROOT = Path(__file__).resolve().parent.parent
+DEMO = bangun_demo("en")
+DEMO_ID = bangun_demo("id")
+DUA_BAHASA = DEMO["pasangan"] + DEMO_ID["pasangan"]
+
+
+def _pas(demo, pid):
+    return next(p for p in demo["pasangan"] if p["id"] == pid)
+
+
+def _ringkas(pas):
+    return [(p["jenis"], p["bukti"]["status"]) for p in pas["perubahan"]]
+
+
+def _templat(bukti, bahasa):
+    return putuskan_status(bukti["kutipan_ada"], bukti["dukungan"], True, bahasa)["alasan"]
+
+
+def test_dua_pasangan_memakai_teks_dokumen_aslinya():
+    assert [p["id"] for p in DEMO["pasangan"]] == ["ndc-2021-2022", "sint-01"]
+    berkas = [("data/ndc/ndc-2021-target.txt", "data/ndc/ndc-2022-target.txt"),
+              ("data/sintetis/sint-01-lama.txt", "data/sintetis/sint-01-baru.txt")]
+    for pas, (lama, baru) in zip(DEMO["pasangan"], berkas):
+        assert pas["teks_lama"] == (ROOT / lama).read_text(encoding="utf-8")
+        assert pas["teks_baru"] == (ROOT / baru).read_text(encoding="utf-8")
+
+
+def test_hanya_kunci_yang_diwajibkan_dan_sumbernya_pipeline():
+    for pas in DUA_BAHASA:
+        assert set(pas) == {"id", "judul", "bahasa", "versi_lama", "versi_baru", "teks_lama", "teks_baru",
+                            "perubahan", "buatan_tangan", "sumber_butir"}
+        assert pas["sumber_butir"] == "pipeline" and pas["buatan_tangan"] == []
+
+
+def test_perubahan_sama_dengan_keluaran_pipeline_d():
+    for pas in DEMO["pasangan"]:
+        asli = analisis_pasangan(pas["teks_lama"], pas["teks_baru"], pas["bahasa"], "D", adaptor(), "en")["perubahan"]
+        assert len(pas["perubahan"]) == len(asli)
+        for tampil, p in zip(pas["perubahan"], asli):
+            assert {k: v for k, v in tampil.items() if k != "bukti"} == {k: v for k, v in p.items() if k != "bukti"}
+            for kunci in ("kutipan_ada", "dukungan", "status"):
+                assert tampil["bukti"][kunci] == p["bukti"][kunci]
+            assert p["bukti"]["alasan"].startswith(tampil["bukti"]["alasan"])
+
+
+def test_ndc_memuat_empat_perubahan_asli():
+    ndc = _pas(DEMO, "ndc-2021-2022")
+    assert _ringkas(ndc) == [("nilai_berubah", "terverifikasi"), ("dasar_berubah", "terverifikasi"),
+                             ("dihapus", "terverifikasi"), ("ditambahkan", "terverifikasi")]
+    nilai = ndc["perubahan"][0]["detail"]
+    assert (nilai["dari"], nilai["ke"]) == (41.0, 43.2)
+
+
+def test_sint01_memuat_dua_terverifikasi_dan_satu_ditolak():
+    s = _pas(DEMO, "sint-01")
+    assert _ringkas(s) == [("tenggat_bergeser", "terverifikasi"), ("kewajiban_berubah", "terverifikasi"),
+                           ("cakupan_berubah", "ditolak")]
+    tenggat, kewajiban, cakupan = s["perubahan"]
+    assert (tenggat["detail"]["dari"], tenggat["detail"]["ke"]) == ("2030-12-31", "2035-12-31")
+    assert (kewajiban["detail"]["dari"], kewajiban["detail"]["ke"]) == ("wajib", "diupayakan")
+    assert cakupan["bukti"]["kutipan_ada"] is True and cakupan["bukti"]["dukungan"] == "tidak_mendukung"
 
 
 def test_semua_perubahan_lolos_skema():
-    for p in SEMUA:
-        assert galat(p, "perubahan") == [], p["jenis"]
+    for pas in DUA_BAHASA:
+        for p in pas["perubahan"]:
+            assert galat(p, "perubahan") == [], p["jenis"]
 
 
-def test_ada_dua_pasangan_dengan_teks_dokumen():
-    ids = [p["id"] for p in DEMO["pasangan"]]
-    assert ids == ["ndc-2021-2022", "demo-01"]
-    for pas in DEMO["pasangan"]:
-        assert pas["teks_lama"] and pas["teks_baru"] and pas["bahasa"] in ("en", "id")
+def test_kutipan_ada_persis_di_teks_dokumen():
+    # UI menyorot kutipan dengan indexOf, jadi harus persis, bukan sekadar mirip
+    for pas in DUA_BAHASA:
+        for p in pas["perubahan"]:
+            assert p["kutipan_lama"] is None or p["kutipan_lama"] in pas["teks_lama"]
+            assert p["kutipan_baru"] is None or p["kutipan_baru"] in pas["teks_baru"]
 
 
-def test_ndc_dua_nilai_berubah_terverifikasi():
-    ndc = DEMO["pasangan"][0]["perubahan"]
-    nilai = [p for p in ndc if p["jenis"] == "nilai_berubah"]
-    assert [(p["detail"]["dari"], p["detail"]["ke"]) for p in nilai] == [(29.0, 31.89), (41.0, 43.2)]
-    assert all(p["bukti"]["status"] == "terverifikasi" for p in nilai)
-
-
-def test_demo01_memuat_lima_jenis_dan_tanpa_butir_sama():
-    pas = DEMO["pasangan"][1]
-    jenis = sorted(p["jenis"] for i, p in enumerate(pas["perubahan"]) if i not in pas["buatan_tangan"])
-    assert jenis == ["dihapus", "ditambahkan", "kewajiban_berubah", "nilai_berubah", "tenggat_bergeser"]
-
-
-def test_kutipan_semua_ada_di_teks_dokumen():
-    from radar.bukti import kutipan_ada
+def test_demo_inggris_hanya_kalimat_templat_tanpa_catatan_penilai():
     for pas in DEMO["pasangan"]:
         for p in pas["perubahan"]:
-            if p["bukti"]["status"] != "ditolak" or p["bukti"]["kutipan_ada"]:
-                assert kutipan_ada(p["kutipan_lama"], pas["teks_lama"]) or p["kutipan_lama"] is None
-                assert kutipan_ada(p["kutipan_baru"], pas["teks_baru"]) or p["kutipan_baru"] is None
+            assert p["bukti"]["alasan"] == _templat(p["bukti"], "en")
 
 
-def test_tepat_satu_contoh_ditolak_dan_ditandai_buatan_tangan():
-    ditolak = [(pas["id"], i) for pas in DEMO["pasangan"] for i, p in enumerate(pas["perubahan"])
-               if p["bukti"]["status"] == "ditolak"]
-    assert len(ditolak) == 1
-    pid, i = ditolak[0]
-    pas = next(x for x in DEMO["pasangan"] if x["id"] == pid)
-    bukti = pas["perubahan"][i]["bukti"]
-    assert bukti["kutipan_ada"] is True and bukti["dukungan"] == "tidak_mendukung"
-    assert pas["buatan_tangan"] == [i]
-    assert all(x["buatan_tangan"] == [] for x in DEMO["pasangan"] if x["id"] != pid)
+def test_demo_indonesia_memuat_templat_dan_catatan_penilai():
+    for pas in DEMO_ID["pasangan"]:
+        for p in pas["perubahan"]:
+            templat = _templat(p["bukti"], "id")
+            assert p["bukti"]["alasan"].startswith(templat) and len(p["bukti"]["alasan"]) > len(templat)
 
 
-def test_tepat_satu_contoh_perlu_ditinjau_karena_penilai_ragu():
-    ragu = [(pas["id"], p) for pas in DEMO["pasangan"] for p in pas["perubahan"]
-            if p["bukti"]["status"] == "perlu_ditinjau"]
-    assert len(ragu) == 1
-    pid, p = ragu[0]
-    assert pid == "demo-01" and p["jenis"] == "kewajiban_berubah"
-    assert p["bukti"]["kutipan_ada"] is True and p["bukti"]["dukungan"] == "tidak_pasti"
+def test_dua_bahasa_sama_isinya_kecuali_teks_tampilan():
+    def isi(p):
+        return p["jenis"], p["kutipan_lama"], p["kutipan_baru"], p["bukti"]["status"]
+    for en, indo in zip(DEMO["pasangan"], DEMO_ID["pasangan"]):
+        assert en["id"] == indo["id"] and en["judul"] != indo["judul"]
+        assert [isi(p) for p in en["perubahan"]] == [isi(p) for p in indo["perubahan"]]
 
 
-def test_hanya_pasangan_dan_perubahan_yang_diwajibkan_kunci():
-    for pas in DEMO["pasangan"]:
-        assert set(pas) == {"id", "judul", "bahasa", "versi_lama", "versi_baru", "teks_lama", "teks_baru",
-                            "perubahan", "buatan_tangan", "sumber_butir"}
-        assert pas["sumber_butir"] == "tangan"
+def test_menolak_dibangun_di_luar_mode_contoh():
+    class AdaptorHidup:
+        class k:
+            mode = "gemini"
+    with pytest.raises(RuntimeError):
+        bangun_demo("en", AdaptorHidup())
 
 
-def test_berkas_data_contoh_sinkron_dengan_pembangun():
-    berkas = Path(__file__).resolve().parent.parent / "data" / "demo" / "demo.json"
-    assert json.loads(berkas.read_text()) == json.loads(json.dumps(DEMO))
-
-
-def test_versi_indonesia_punya_status_sama_dan_teks_berbeda():
-    from radar.demo import bangun_demo as bangun
-    id_ = bangun("id")
-    for pen, pid in zip(DEMO["pasangan"], id_["pasangan"]):
-        assert pen["id"] == pid["id"]
-        assert [p["bukti"]["status"] for p in pen["perubahan"]] == [p["bukti"]["status"] for p in pid["perubahan"]]
-        assert pen["judul"] != pid["judul"]
-    assert DEMO["pasangan"][0]["perubahan"][0]["bukti"]["alasan"] != id_["pasangan"][0]["perubahan"][0]["bukti"]["alasan"]
-
-
-def test_berkas_demo_indonesia_sinkron_dengan_pembangun():
-    from radar.demo import bangun_demo as bangun
-    berkas = Path(__file__).resolve().parent.parent / "data" / "demo" / "demo.id.json"
-    assert json.loads(berkas.read_text()) == json.loads(json.dumps(bangun("id")))
+def test_berkas_data_demo_sinkron_dengan_pembangun():
+    for nama, demo in (("demo.json", DEMO), ("demo.id.json", DEMO_ID)):
+        berkas = ROOT / "data" / "demo" / nama
+        assert json.loads(berkas.read_text(encoding="utf-8")) == json.loads(json.dumps(demo))

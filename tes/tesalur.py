@@ -3,9 +3,23 @@ import re
 import pytest
 
 from radar import alur
-from radar.demo import _butir, _tahun
 from radar.model import EkstraksiGagal
 from radar.skema import galat
+
+
+def _butir(id, versi, kutipan, pelaku, tindakan, jumlah_teks=None, tenggat=None, dasar=None,
+           kewajiban="tidak_jelas", cakupan=None, halaman=1):
+    return {
+        "id": id, "versi": versi, "halaman": halaman, "kutipan": kutipan, "pelaku": pelaku, "tindakan": tindakan,
+        "nilai": {"jumlah_teks": jumlah_teks, "jumlah": None, "satuan": None, "kondisi": None} if jumlah_teks else None,
+        "tenggat": {"ekspresi": tenggat, "iso": None} if tenggat else None,
+        "dasar": dasar, "kewajiban": kewajiban, "cakupan": cakupan or [], "catatan": [],
+    }
+
+
+def _tahun(t, bagian=None):
+    return {"tipe": "tahun", "nilai": t, "bagian": bagian}
+
 
 LAMA = """Rencana Kota Uji (2023)
 
