@@ -147,7 +147,7 @@ export default function Bukti({ t, bahasa, pasangan, indeks, ke, kembali, ulasan
 
       <div className="bk-grid">
         <div className="bk-kiri">
-          <Geser p={p} t={t} />
+          <Geser key={kunci} p={p} t={t} />
           <Visual p={p} t={t} bahasa={bahasa} />
         </div>
         <div className="bk-kanan">

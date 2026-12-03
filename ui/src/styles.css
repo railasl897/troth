@@ -218,8 +218,8 @@ mark { background: none; color: inherit; border-radius: 4px; padding: 0 2px; }
 .geser-tumpuk { position: relative; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, #f3e8d2, var(--gading-2)); color: var(--tinta); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(201, 162, 74, 0.5); display: grid; }
 .geser-tumpuk blockquote { grid-area: 1 / 1; padding: 28px 30px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.38; }
 .geser-tumpuk blockquote small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--tinta-2); margin-bottom: 8px; }
-.geser-tumpuk blockquote.baru { background: linear-gradient(160deg, #e9f1e2, #dbe8d3); clip-path: inset(0 0 0 var(--x)); }
-.geser-garis { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; pointer-events: none; }
+.geser-tumpuk blockquote.baru { background: linear-gradient(160deg, #e9f1e2, #dbe8d3); clip-path: inset(0 0 0 clamp(13px, var(--x), calc(100% - 13px))); }
+.geser-garis { position: absolute; top: 0; bottom: 0; left: clamp(13px, var(--x), calc(100% - 13px)); width: 0; pointer-events: none; }
 .geser-garis i { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--emas); box-shadow: 0 0 12px rgba(201, 162, 74, 0.9); }
 .geser-garis i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--emas); border: 3px solid #f6efe0; }
 .geser input[type="range"] { width: 100%; accent-color: var(--emas); }
