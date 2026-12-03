@@ -30,6 +30,15 @@ describe("diffKata", () => {
     expect(lama.every((s) => s.beda)).toBe(true);
     expect(baru.every((s) => s.beda)).toBe(true);
   });
+  it("ignores punctuation at the edges of a word, but not inside numbers or units", () => {
+    const sama = diffKata("by 2030, capacity building", "by (2030) capacity building.");
+    expect([...sama.lama, ...sama.baru].some((s) => s.beda)).toBe(false);
+    expect(sama.baru.map((s) => s.teks).join("")).toBe("by (2030) capacity building.");
+    const beda = (a, b) => diffKata(a, b).baru.filter((s) => s.beda).map((s) => s.teks.trim());
+    expect(beda("up to 41% now", "up to 4.1% now")).toEqual(["4.1%"]);
+    expect(beda("up to 41% now", "up to 41 now")).toEqual(["41"]);
+    expect(beda("a . b", "a ( b")).toEqual(["("]);
+  });
 });
 
 describe("ringkas", () => {

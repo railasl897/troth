@@ -20,7 +20,9 @@ export const STATUS = {
 export const STATUS_URUT = { perlu_ditinjau: 0, terverifikasi: 1, ditolak: 2 };
 
 const potong = (teks) => teks.match(/\S+\s*/g) ?? [];
-const kunci = (token) => token.trim();
+// Words are compared without punctuation at their edges; the text shown keeps it.
+const TEPI = /^[("'\[{“‘«]+|[.,;:!?)"'\]}”’»]+$/g;
+const kunci = (token) => token.trim().replace(TEPI, "") || token.trim();
 
 function gabung(segmen) {
   const hasil = [];
