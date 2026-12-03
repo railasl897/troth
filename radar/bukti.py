@@ -107,7 +107,8 @@ def lengkapi_bukti(perubahan: dict, teks_lama: str, teks_baru: str,
         return hasil
     dukungan, alasan_penilai = None, ""
     if ada and penilai is not None:
-        nilai = penilai(rumuskan_klaim(hasil, keluaran), kl, kb)
+        # klaim selalu bahasa Inggris, sama dengan saat dievaluasi dan direkam; keluaran hanya bahasa tampilan
+        nilai = penilai(rumuskan_klaim(hasil, "en"), kl, kb)
         dukungan, alasan_penilai = nilai["dukungan"], nilai.get("alasan", "")
     perlu = (hasil.get("detail") or {}).get("perlu_ditinjau")
     bukti = putuskan_status(ada, dukungan, selaras=not perlu, keluaran=keluaran, alasan_penilai=alasan_penilai)

@@ -138,6 +138,18 @@ def test_penilai_menerima_klaim_dan_kedua_kutipan():
     assert hasil["bukti"]["status"] == "perlu_ditinjau"
 
 
+def test_klaim_ke_penilai_selalu_inggris_walau_keluaran_indonesia():
+    diterima = []
+    def penilai(klaim, kl, kb):
+        diterima.append(klaim)
+        return {"dukungan": "mendukung", "alasan": "-"}
+    en = lengkapi_bukti(perubahan(), TEKS_LAMA, TEKS_BARU, penilai, "en")
+    indo = lengkapi_bukti(perubahan(), TEKS_LAMA, TEKS_BARU, penilai, "id")
+    # penilai direkam dengan klaim bahasa Inggris; bahasa keluaran hanya untuk teks yang ditampilkan
+    assert diterima == [rumuskan_klaim(perubahan(), "en")] * 2
+    assert indo["bukti"]["alasan"] != en["bukti"]["alasan"]
+
+
 def test_galat_penilai_tidak_ditelan():
     def penilai(*a):
         raise RuntimeError("kuota habis")
