@@ -152,13 +152,13 @@ def gambar(h, path):
     b2 = ax.bar([i + lebar / 2 for i in x], d, lebar, label="D (full pipeline)", color="#1f6f5c")
     for bars in (b1, b2):
         for r in bars:
-            ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.015, f"{r.get_height():.2f}", ha="center", fontsize=9)
+            ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.015, f"{r.get_height():.3f}", ha="center", fontsize=9)
     ax.set_xticks(list(x))
     ax.set_xticklabels(nama)
-    ax.set_ylim(0, 1.1)
+    ax.set_ylim(0, 1.12)
     ax.set_ylabel("Score (micro-averaged)")
     ax.set_title(f"Configurations A and D on {h['jumlah_sintetis']} synthetic pairs")
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(path)
