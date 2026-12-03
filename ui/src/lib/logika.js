@@ -167,6 +167,17 @@ export function bagiTeks(teks, kutipan) {
   return hasil;
 }
 
+// Scroll only the document box so the highlighted quote shows. scrollIntoView would move the whole page too.
+export function gulirDalam(wadah, tanda, jarak = 12) {
+  if (!wadah || !tanda) return;
+  const k = wadah.getBoundingClientRect();
+  const m = tanda.getBoundingClientRect();
+  const atas = m.top - k.top - (wadah.clientTop || 0) + wadah.scrollTop;
+  const bawah = atas + m.height;
+  if (atas < wadah.scrollTop || m.height > wadah.clientHeight) wadah.scrollTop = Math.max(0, atas - jarak);
+  else if (bawah > wadah.scrollTop + wadah.clientHeight) wadah.scrollTop = bawah - wadah.clientHeight + jarak;
+}
+
 export function tahunDari(tanggal) {
   const m = typeof tanggal === "string" ? tanggal.match(/^(\d{4})-\d{2}-\d{2}/) : null;
   return m ? Number(m[1]) : null;

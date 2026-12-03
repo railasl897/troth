@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Seal from "./Seal.jsx";
 import { Ringkas } from "./Panah.jsx";
-import { bagiTeks, diffKata, kekuatan, namaSatuan, ringkas, selisihNilai, tahunDari } from "../lib/logika.js";
+import { bagiTeks, diffKata, gulirDalam, kekuatan, namaSatuan, ringkas, selisihNilai, tahunDari } from "../lib/logika.js";
 import { ARAH_L, JENIS_L } from "../i18n.js";
 
 function Tanda({ segmen, kelas }) {
@@ -104,8 +104,9 @@ function Konteks({ pasangan, p, t }) {
   const teks = sisi === "baru" ? pasangan.teks_baru : pasangan.teks_lama;
   const kutipan = sisi === "baru" ? p.kutipan_baru : p.kutipan_lama;
   const penanda = useRef(null);
+  const kotak = useRef(null);
   useEffect(() => { setSisi(p.kutipan_baru != null ? "baru" : "lama"); }, [p]);
-  useEffect(() => { penanda.current?.scrollIntoView?.({ block: "nearest" }); }, [sisi, p]);
+  useEffect(() => { gulirDalam(kotak.current, penanda.current); }, [sisi, p]);
   return (
     <div className="konteks">
       <h2 className="kecil">{t.evContext}</h2>
@@ -113,7 +114,7 @@ function Konteks({ pasangan, p, t }) {
         <button type="button" role="tab" aria-selected={sisi === "lama"} onClick={() => setSisi("lama")} disabled={p.kutipan_lama == null}>{t.evCtxOld}</button>
         <button type="button" role="tab" aria-selected={sisi === "baru"} onClick={() => setSisi("baru")} disabled={p.kutipan_baru == null}>{t.evCtxNew}</button>
       </div>
-      <div className="kertas garamond" role="tabpanel" tabIndex={0}>
+      <div className="kertas garamond" role="tabpanel" tabIndex={0} ref={kotak}>
         {bagiTeks(teks, kutipan).map((s, i) => (s.sorot ? <mark key={i} ref={penanda} className={sisi === "baru" ? "m-baru sorot" : "m-lama sorot"}>{s.teks}</mark> : <span key={i}>{s.teks}</span>))}
       </div>
     </div>

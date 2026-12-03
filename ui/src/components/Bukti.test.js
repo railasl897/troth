@@ -49,3 +49,11 @@ describe("quote wipe between changes", () => {
     expect(css).toContain(`clip-path: inset(0 0 0 ${aman})`);
   });
 });
+
+describe("opening evidence", () => {
+  it("scrolls only the document box, never the whole page", () => {
+    const sumber = readFileSync(new URL("./Bukti.jsx", import.meta.url), "utf8");
+    expect(sumber).not.toContain("scrollIntoView");
+    expect(sumber).toContain("gulirDalam(");
+  });
+});

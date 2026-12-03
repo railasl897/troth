@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   diffKata, ringkas, hitungJenis, urutkan, STATUS_URUT,
-  selisihNilai, namaSatuan, kekuatan, saring, statistik, eksporMarkdown, bagiTeks, tahunDari,
+  selisihNilai, namaSatuan, kekuatan, saring, statistik, eksporMarkdown, bagiTeks, tahunDari, gulirDalam,
 } from "./logika.js";
 
 describe("diffKata", () => {
@@ -209,5 +209,35 @@ describe("obligation words in the summary", () => {
   });
   it("leaves a baseline untouched", () => {
     expect(ringkas({ jenis: "dasar_berubah", detail: { dari: "tahun 2015", ke: "BAU" } }, "en")).toBe("tahun 2015 → BAU");
+  });
+});
+
+describe("showing the highlighted quote inside the document box", () => {
+  const elemen = (top, height) => ({ getBoundingClientRect: () => ({ top, height }) });
+  const kotak = (scrollTop) => ({ ...elemen(700, 300), clientHeight: 300, clientTop: 0, scrollTop });
+  it("scrolls the box down to a quote below its edge", () => {
+    const wadah = kotak(0);
+    gulirDalam(wadah, elemen(1200, 40));
+    expect(wadah.scrollTop).toBe(252); // quote ends at 540, box is 300 high, 12 spare
+  });
+  it("scrolls the box up to a quote above its edge", () => {
+    const wadah = kotak(400);
+    gulirDalam(wadah, elemen(600, 40)); // starts at 300 inside the content
+    expect(wadah.scrollTop).toBe(288);
+  });
+  it("leaves the box alone when the quote already shows", () => {
+    const wadah = kotak(100);
+    gulirDalam(wadah, elemen(800, 40));
+    expect(wadah.scrollTop).toBe(100);
+  });
+  it("shows the start of a quote taller than the box", () => {
+    const wadah = kotak(0);
+    gulirDalam(wadah, elemen(900, 500));
+    expect(wadah.scrollTop).toBe(188);
+  });
+  it("does nothing without a highlighted quote", () => {
+    const wadah = kotak(50);
+    gulirDalam(wadah, null);
+    expect(wadah.scrollTop).toBe(50);
   });
 });
