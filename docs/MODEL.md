@@ -70,7 +70,7 @@ Lihat `.env.example`. Yang paling berguna:
 | gemini-3.8-flash | 5 | 250K | 20 |
 | gemini-3.5-flash-lite | 15 | 250K | 500 |
 
-## Anggaran panggilan dan keputusan biaya (tenggat 8 Desember 2026)
+## Anggaran panggilan dan keputusan biaya
 
 Angka di bawah dihitung dari data nyata: pemecah butir dijalankan pada `data/sintetis/pasangan.json` dan `data/ndc/pasangan-ndc.json` tanpa memanggil API. Taksiran awal (sekitar 460–510 panggilan, `extract` sintetis ~240) diganti karena data sintetis hanya berisi 88 butir.
 
@@ -89,7 +89,7 @@ Cara membaca total: **~210** bila `extract` dan `judge_match` di batas atasnya d
 
 ### Keputusan biaya
 
-* **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan (putusan Rifa, 1 Desember 2026). Kuota `gemini-3.5-flash-lite` (500 RPD, 15 RPM) cukup untuk total ~210 sampai ~350 panggilan, jadi perekaman bisa selesai dalam satu hari tanpa biaya. Perekaman penuh baru dimulai setelah prompt final dan pasangan uji Noval final (Rabu 2 Desember 23.00), jadi rekam kemungkinan **Kamis 3 Desember 2026**. Dua syarat dari Rifa:
+* **Jalur utama (opsi 0, paket gratis):** Tier 1 belum diaktifkan (putusan Rifa, 1 Desember 2026). Kuota `gemini-3.5-flash-lite` (500 RPD, 15 RPM) cukup untuk total ~210 sampai ~350 panggilan, jadi perekaman bisa selesai dalam satu hari tanpa biaya. Perekaman penuh baru dimulai setelah prompt final dan pasangan uji Noval final, jadi rekam dilakukan **Rabu 2 Desember 2026** (commit 2185c5a). Cache berisi 143 entri: extract 79, judge_match 3, judge_support 37, llm_saja 24 (Konfigurasi A). Dua syarat dari Rifa:
   1. Runner harus bisa dilanjutkan dari cache. Bila kena 429, lanjutkan setelah reset (sekitar 15.00 WIB), tidak mulai dari nol.
   2. Sebelum merekam, cek `aistudio.google.com/rate-limit` dan kabari Rifa angka RPD yang tampil hari itu.
 * **Urutan rekam:** `extract` dulu, periksa hasil penjajaran secara offline (tanpa kuota), baru `judge_match`, lalu `judge_support`. Kunci cache `judge_match` bergantung pada pasangan yang ditanyakan, jadi ambang penjajaran harus final sebelum `judge_match` direkam.
