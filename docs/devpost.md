@@ -16,7 +16,7 @@ Troth is for people who read and compare such documents: researchers, analysts a
 
 The pipeline has five steps: an item splitter, LLM extraction, alignment, a resolver and rules in code for dates, numbers and change types, and an evidence checker.
 
-The model (Gemini through Google AI Studio, free tier, `gemini-3.5-flash-lite`) fills a strict JSON schema and gives a second opinion. It does not decide the type of a change or the final numbers and dates. Model answers are recorded in a cache, so judges can run the repository without an API key.
+The model (Gemini through Google AI Studio, free tier, `gemini-3.5-flash-lite`) fills a strict JSON schema and gives a second opinion. It does not decide the type of a change or the final numbers and dates. Model answers are recorded in a cache, so judges can run the repository without an API key. Claude, a large language model, was used to build the repository, the synthetic data and the documentation.
 
 ## 4. Demo
 
@@ -50,11 +50,11 @@ Video link: to be added when the video is uploaded.
 
 ## Team
 
-Rifa (team lead, resolver, change rules, evidence checker, user interface, integration), Dessi (AI and backend), Noval Al Varis (data, research, documentation and evaluation), Nezsya (labeling and final checks) and Ravica (demo recording and voice over).
+Rifa Naila Silmi (team lead, resolver, change rules, evidence checker, user interface, integration), Dessi Putri Mardanah (AI and backend), Noval Al Varis (data, research, documentation and evaluation), Nezsya Zifarah Pratama (labeling and final checks) and Ravica Maharani Damayanti (demo recording and voice over).
 
 ## Evaluation and limits
 
-The scoring script `data/hitung_f1.py` was written with the help of Claude, a large language model. Parts of the code, tests, data and documentation were written with the help of Claude, a large language model.
+The scoring script `data/hitung_f1.py` and parts of the code, tests, data and documentation were written with the help of Claude, a large language model.
 
 The evaluation uses 21 synthetic pairs and their answer keys, written with the help of Claude, a large language model. Three public pairs from Indonesia's NDCs (2016 to 2021, and 2021 to 2022 for both the target section and the long-term strategy section) are reported separately, and the 2016 to 2021 pair is only a sanity check. The copy of the 2016 NDC comes from the Asian Development Bank.
 

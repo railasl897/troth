@@ -58,7 +58,7 @@ See `docs/KONTRAK.md` (Indonesian) and the JSON schemas in `skema/`.
 - Three public pairs from Indonesia's NDCs in `data/ndc`, reported separately: 2016 to 2021, 2021 to 2022 (target section) and 2021 to 2022 (long-term strategy section). The 2016 to 2021 pair has an empty key and is only a sanity check.
 - A comparison label sheet for eight of the synthetic pairs (`data/lembar-jawab-nezsya-gabungan.csv`).
 
-The scoring script `data/hitung_f1.py` was written with the help of Claude, a large language model. Parts of the code, tests, data and documentation were written with the help of Claude, a large language model.
+The scoring script `data/hitung_f1.py` and parts of the code, tests, data and documentation were written with the help of Claude, a large language model.
 
 The comparison label sheet for eight pairs (sint-02, 03, 05, 06, 08, 09, 10, 15) was prepared by a team member (Nezsya) with the help of Claude, a large language model. Claude read the old and new documents and the labeling guide, then filled in the CSV without access to the answer key or any system output. Quotes were automatically verified against the source text. Nezsya re-read every row against the source documents and did not change any label. Because the labeler was a language model rather than a human, agreement with the key is not reported as inter-annotator agreement between human labelers. Eight pairs is a small sample, and one row (sint-15, scope) was marked uncertain.
 
@@ -122,7 +122,7 @@ In our search on 30 November 2026, we did not find a tool that specifically comp
 
 ## Team
 
-Troth was built for SLAY HACKS 2026 by Rifa (team lead, resolver, change rules, evidence checker, user interface, integration), Dessi (AI and backend), Noval Al Varis (data, research, documentation and evaluation), Nezsya (labeling and final checks) and Ravica (demo recording and voice over).
+Troth was built for SLAY HACKS 2026 by Rifa Naila Silmi (team lead, resolver, change rules, evidence checker, user interface, integration), Dessi Putri Mardanah (AI and backend), Noval Al Varis (data, research, documentation and evaluation), Nezsya Zifarah Pratama (labeling and final checks) and Ravica Maharani Damayanti (demo recording and voice over).
 
 ## License
 
