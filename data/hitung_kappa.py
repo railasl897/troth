@@ -15,6 +15,11 @@ Cara hitung:
    Jenis tidak menentukan sah-tidaknya pencocokan. Jenis hanya dipakai untuk urutan: lewat pertama
    memasangkan baris yang jenisnya sama, lewat kedua memasangkan sisanya tanpa melihat jenis.
    Tujuannya supaya hasil tidak bergantung pada urutan baris bila satu kalimat dilabeli dua jenis.
+   Pengecualian: ini tidak berlaku bila salah satu kutipan_baru kosong. Kalau A melabeli satu kalimat
+   "dihapus" (kutipan_baru kosong) dan B melabelinya "nilai_berubah" (kutipan_baru terisi),
+   tumpang(kosong, terisi) salah, sehingga keduanya tidak cocok dan dihitung dua butir, (dihapus,
+   tidak ditemukan) dan (tidak ditemukan, nilai_berubah), bukan satu pasangan. Hal yang sama berlaku
+   untuk "tidak ada perubahan bermakna" lawan perubahan nyata.
 2. Pasangan yang cocok menjadi (jenis A, jenis B). Baris tanpa pasangan menjadi (jenis, "tidak ditemukan").
    Baris berjenis "tidak ada perubahan bermakna" ikut dihitung sebagai butir (kutipannya kosong, jadi dua
    baris seperti itu pada pasangan yang sama saling cocok). Ini berbeda dari hitung_kesepakatan.py yang
@@ -242,8 +247,27 @@ def uji():
     _tulis(p("e2.csv"), e, ";", True)
     h = hitung(p("e1.csv"), p("e2.csv"))
     assert h["n"] == 2 and abs(h["po"] - 1.0) < 1e-12, h
+    # (e) kutipan_baru kosong lawan terisi: jenis tidak menolong, keduanya tidak cocok.
+    # A melabeli "dihapus" (kutipan_baru kosong), B "nilai_berubah" (kutipan_baru terisi), kutipan_lama sama.
+    # tumpang(kosong, terisi) salah, jadi bukan 1 pasangan tetapi 2 butir:
+    # (dihapus, tidak ditemukan) dan (tidak ditemukan, nilai_berubah).
+    # Hitungan tangan: po = 0. Marginal A: dihapus 1/2, tidak ditemukan 1/2.
+    # Marginal B: tidak ditemukan 1/2, nilai_berubah 1/2. pe = 1/2 x 1/2 = 1/4 (hanya "tidak ditemukan"
+    # ada di keduanya). kappa = (0 - 1/4) / (1 - 1/4) = -1/3.
+    lama_e = "Dinas Contoh wajib memasang papan informasi"
+    baru_e = "Dinas Contoh wajib memasang papan informasi di setiap kantor"
+    _tulis(p("g1.csv"), [["p11", "dihapus", lama_e, "", ""]], ",", False)
+    _tulis(p("g2.csv"), [["p11", "nilai_berubah", lama_e, baru_e, ""]], ",", False)
+    h = hitung(p("g1.csv"), p("g2.csv"))
+    assert h["n"] == 2 and h["ambigu"] == 0, h
+    assert h["pasang"].count(("dihapus", TIDAK_DITEMUKAN)) == 1, h["pasang"]
+    assert h["pasang"].count((TIDAK_DITEMUKAN, "nilai_berubah")) == 1, h["pasang"]
+    assert abs(h["po"] - 0.0) < 1e-12 and abs(h["pe"] - 1 / 4) < 1e-12, (h["po"], h["pe"])
+    assert abs(h["kappa"] - (-1 / 3)) < 1e-12, h["kappa"]
+
     print("UJI LULUS: (a) berkas sama kappa 1.0; (b) satu jenis diubah + satu baris dihapus -> po 4/6, kappa 5/8 = 0.625;"
-          " (c) urutan baris tidak berpengaruh; (d) 'tidak ada perubahan bermakna' saling cocok.")
+          " (c) urutan baris tidak berpengaruh; (d) 'tidak ada perubahan bermakna' saling cocok;"
+        " (e) kutipan_baru kosong lawan terisi tidak cocok: dua butir, kappa -1/3.")
 
 
 def main(argv):
