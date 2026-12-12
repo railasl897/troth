@@ -56,17 +56,17 @@ See `docs/KONTRAK.md` (Indonesian) and the JSON schemas in `skema/`.
 
 - 21 synthetic pairs in `data/sintetis`. The pairs and their answer keys were written with the help of Claude, a large language model. The documents are fictional.
 - Three public pairs from Indonesia's NDCs in `data/ndc`, reported separately: 2016 to 2021, 2021 to 2022 (target section) and 2021 to 2022 (long-term strategy section). The 2016 to 2021 pair has an empty key and is only a sanity check.
-- A comparison label sheet for eight of the synthetic pairs (`data/lembar-jawab-nezsya-gabungan.csv`).
+- A comparison answer sheet for eight of the synthetic pairs (`data/lembar-jawab-nezsya-gabungan.csv`).
 
 The scoring script `data/hitung_f1.py` and parts of the code, tests, data and documentation were written with the help of Claude, a large language model.
 
-The comparison label sheet for eight pairs (sint-02, 03, 05, 06, 08, 09, 10, 15) was prepared by a team member (Nezsya) with the help of Claude, a large language model. Claude read the old and new documents and the labeling guide, then filled in the CSV without access to the answer key or any system output. Quotes were automatically verified against the source text. Nezsya re-read every row against the source documents and did not change any label. Because the labeler was a language model rather than a human, agreement with the key is not reported as inter-annotator agreement between human labelers. Eight pairs is a small sample, and one row (sint-15, scope) was marked uncertain.
+The comparison answer sheet for eight pairs (sint-02, 03, 05, 06, 08, 09, 10, 15) was prepared by a team member (Nezsya) with the help of Claude, a large language model. Claude read the old and new documents and the labeling guide, then filled in the CSV without access to the answer key or any system output. Quotes were automatically verified against the source text. Nezsya re-read every row against the source documents and did not change any label. Because the labeler was a language model rather than a human, agreement with the key is not reported as inter-annotator agreement between human labelers. Eight pairs is a small sample, and one row (sint-15, scope) was marked uncertain.
 
 ### How results are scored
 
 The matching rule in item 1 was written on 1 December 2026 (commit 3da9301), before the pipeline results were computed. The counting rules in items 2 to 5 were written with the scoring script, after the model answers were recorded.
 
-1. A prediction matches a key when the change type is the same and both the old and the new quotation overlap. Two quotations overlap when one contains the other after normalisation, with at least 15 characters. An empty quotation matches an empty one. The same normalisation and overlap functions are used for the label sheet (`data/hitung_kesepakatan.py`) and for the machine evaluation (`data/hitung_f1.py`).
+1. A prediction matches a key when the change type is the same and both the old and the new quotation overlap. Two quotations overlap when one contains the other after normalisation, with at least 15 characters. An empty quotation matches an empty one. The same normalisation and overlap functions are used for the answer sheet (`data/hitung_kesepakatan.py`) and for the machine evaluation (`data/hitung_f1.py`).
 2. A true positive is a prediction that matches a key. A false positive is a prediction that matches no key. A false negative is a key that no prediction found.
 3. F1 is micro-averaged over all synthetic pairs. NDC pairs are reported separately, pair by pair. The 2016 to 2021 NDC pair has an empty key, so only its number of predictions is reported, without F1.
 4. Configuration A counts every output as a prediction. Configuration D counts only outputs with status verified or needs review. Rejected outputs are reported as a separate count and are not counted as false positives.
