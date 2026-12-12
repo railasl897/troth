@@ -44,7 +44,7 @@ Lihat `.env.example`. Yang paling berguna:
 - `TROTH_MODEL`: model utama (bawaan `gemini-3.5-flash-lite`). Pastikan seragam untuk Konfigurasi A–D.
 - `TROTH_MODEL_PENILAI`: model penilai bila dipisah. Kosong berarti sama dengan model ekstraksi.
 - `TROTH_JEDA_DETIK`: jarak antarpanggilan agar tidak melewati RPM. Isi 60 dibagi batas RPM; untuk 15 RPM pakai 4.
-- `TROTH_THINKING`: bawaan kode `low`; uji dan perekaman memakai `minimal` untuk latensi dan kuota yang lebih hemat.
+- `TROTH_THINKING`: bawaan kode `low` (sejak 30 November 2026). Tingkat thinking saat perekaman 2 Desember tidak tersimpan di cache (cache hanya menyimpan model dan versi prompt). Perintah uji (`python -m radar.model uji`) memakai `minimal` untuk latensi dan kuota yang lebih hemat.
 - `TROTH_SKEMA_RINGAN=1`: bila API menolak skema dengan galat 400.
 - `TROTH_CACHE`: lokasi berkas cache (bawaan `data/cache/model.jsonl`).
 
