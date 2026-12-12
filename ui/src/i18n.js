@@ -88,7 +88,7 @@ export const T = {
     upLead: "Troth membaca kedua versi, menyejajarkan komitmennya, lalu melaporkan setiap perubahan lengkap dengan kata-kata persis dari dokumen sumber.",
     upPick: "Coba pasangan siap pakai",
     upDrop: "Letakkan dua berkas teks di sini",
-    upDropNote: "Hanya pratinjau. Demo di peramban ini tidak menjalankan pipeline pada berkasmu. Untuk pasangan siap pakai, yang tampil adalah hasil pipeline asli yang dihitung sebelumnya dari jawaban model yang direkam.",
+    upDropNote: "Hanya pratinjau. Demo di peramban ini tidak menjalankan alur kerja pada berkasmu. Untuk pasangan siap pakai, yang tampil adalah hasil alur kerja asli yang dihitung sebelumnya dari jawaban model yang direkam.",
     upLoaded: (n) => `${n} berkas tercatat. Pilih pasangan siap pakai untuk melihat hasil yang sudah dihitung.`,
     upRun: "Bandingkan versi ini",
     upRunning: "Membandingkan",
@@ -119,7 +119,7 @@ export const T = {
     evOf: (i, n) => `${i} dari ${n}`,
     evPrev: "Sebelumnya", evNext: "Berikutnya",
     evWhy: "Mengapa statusnya begini",
-    evSteps: "Cara kode sampai ke sana",
+    evSteps: "Cara kode sampai pada status ini",
     evWipe: "Geser untuk membandingkan kedua kutipan",
     evContext: "Di dalam dokumen",
     evCtxOld: "Versi lama", evCtxNew: "Versi baru",
@@ -130,7 +130,7 @@ export const T = {
     scale: { 0: "tak jelas", 1: "berupaya", 2: "wajib" },
     scaleLabel: "Seberapa tegas kewajibannya",
     limTitle: "Apa yang diputuskan Troth, dan apa yang tidak",
-    limLead: "Tiap jenis pekerjaan diberikan kepada yang bisa mengerjakannya dengan andal. Model tidak menentukan jenis perubahan, atau angka dan tanggal akhir.",
+    limLead: "Tiap jenis pekerjaan diberikan kepada yang bisa mengerjakannya dengan andal. Model tidak menentukan jenis perubahan, maupun angka dan tanggal final.",
     lanes: [
       { who: "Kode", tone: "ok", items: ["Jenis perubahannya", "Memasangkan komitmen lama dan baru dari kemiripan teks", "Tanggal dan angka, dibaca dengan aturan", "Apakah tiap kutipan ada di teks, kata demi kata", "Menggabungkan cek kutipan, jawaban penilai, dan aturan menjadi status"] },
       { who: "Model bahasa", tone: "mid", items: ["Mengambil nilai dan kewajiban dari teks", "Memutuskan pasangan butir yang masih meragukan", "Menilai apakah kutipan mendukung sebuah klaim"] },
@@ -139,12 +139,12 @@ export const T = {
     limsHead: "Batas yang diketahui",
     lims: [
       "Troth membandingkan dua versi sekali jalan, bukan seluruh riwayat.",
-      "Troth bekerja pada teks. Tabel dan halaman hasil pindai harus diubah jadi teks lebih dulu.",
+      "Troth bekerja dengan teks. Tabel dan halaman hasil pindai harus diubah jadi teks lebih dulu.",
       "Sebuah perubahan bisa terlewat. Butir yang ditolak tetap ditampilkan agar kamu tahu apa yang disisihkan.",
-      "Pasangan demo kecil dan sebagian sintetis. Jangan dibaca sebagai skor akurasi.",
+      "Pasangan demo ini kecil dan sebagian sintetis. Jangan dibaca sebagai skor akurasi.",
     ],
     footer: "Troth, dengan modul Pledge. Dibuat untuk SLAY HACKS 2026.",
-    keys: "Tombol: / cari, J K pindah, Enter buka, Esc kembali, Ctrl K lompat",
+    keys: "Pintasan: / cari, J K pindah, Enter buka, Esc kembali, Ctrl K lompat",
   },
 };
 
