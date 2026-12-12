@@ -71,6 +71,8 @@ Results on the 21 synthetic pairs (19 keyed changes):
 
 A counts every output as a prediction (model only). D counts only verified and needs-review outputs (full pipeline). Configuration D rejected 9 outputs. Two of them were real changes, both in `sint-15` (an obligation change and a deadline change). The other seven were wrong claims. Those two are the two false negatives in D's recall. On the wording-only pair `sint-10`, both configurations reported 0 changes.
 
+Stability: the table is the recorded run of 2 December 2026. We repeated the full run three more times with an empty cache (8 and 11 December 2026). Over the four runs of D, F1 was 0.944, 0.919, 0.944 and 0.914; over the two runs of A it was 0.884 and 0.878. D was above A in every run, mainly because it made 0 to 1 false positives against 4 to 5 for A. The price is lower recall (0.842 to 0.895 against 0.947 to 1.000). The number of outputs D rejected changed between runs (9, 15, 13 and 14), and we do not claim a cause. The two sint-15 false negatives appeared in every run; a third appeared once, on the scope item the labeler marked as uncertain. With 21 pairs, one item moves F1 by about 0.03, so we do not claim that the difference between A and D is significant. Details are in `docs/STABILITAS.md` in the repository.
+
 Public NDC pairs, reported separately:
 
 | NDC pair | Config | TP | FP | FN | Predictions |
