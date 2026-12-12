@@ -1,0 +1,806 @@
+{
+  "sint-01": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tenggat waktu pencapaian netralitas emisi bergeser dari akhir 2030 ke akhir 2035."
+        },
+        "kutipan_lama": "Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2030",
+        "kutipan_baru": "Pemerintah Kota Larasati akan mencapai netralitas emisi pada akhir 2035",
+        "langkah": [
+          "Bandingkan kalimat 2.1 pada kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tingkat kewajiban perangkat daerah menyusun anggaran rendah karbon berubah dari wajib menjadi diupayakan."
+        },
+        "kutipan_lama": "Seluruh perangkat daerah wajib menyusun anggaran rendah karbon setiap tahun",
+        "kutipan_baru": "Seluruh perangkat daerah diupayakan untuk menyusun anggaran rendah karbon setiap tahun",
+        "langkah": [
+          "Bandingkan kalimat 2.2 pada kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-02": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tenggat waktu untuk mengurangi penggunaan diesel di darat bergeser dari tahun 2030 ke tahun 2035."
+        },
+        "kutipan_lama": "The Authority will cut shore-side diesel use by 60 percent by 2030",
+        "kutipan_baru": "The Authority will cut shore-side diesel use by 60 percent by 2035",
+        "langkah": [
+          "Bandingkan kalimat komitmen di bagian 2.1 pada kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-03": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tingkat kewajiban unit kerja dalam memilih pemasok bersertifikat lingkungan berubah dari harus menjadi berupaya."
+        },
+        "kutipan_lama": "Setiap unit kerja harus memilih pemasok yang memiliki sertifikat lingkungan.",
+        "kutipan_baru": "Setiap unit kerja berupaya memilih pemasok yang memiliki sertifikat lingkungan.",
+        "langkah": [
+          "Bandingkan kalimat 2.1 pada dokumen lama dan dokumen baru untuk melihat perubahan kata dari harus menjadi berupaya."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-04": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The obligation level for publishing an annual emissions inventory changed from shall to aims to."
+        },
+        "kutipan_lama": "The Council shall publish an annual emissions inventory.",
+        "kutipan_baru": "The Council aims to publish an annual emissions inventory.",
+        "langkah": [
+          "Compare the phrasing of commitment 2.1 in both documents."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-05": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Cakupan sektor penurunan emisi berubah dari semua sektor menjadi hanya untuk sektor transportasi."
+        },
+        "kutipan_lama": "Kabupaten Banyuasri akan menurunkan emisi sebesar 25 persen untuk semua sektor pada 2032.",
+        "kutipan_baru": "Kabupaten Banyuasri akan menurunkan emisi sebesar 25 persen hanya untuk sektor transportasi pada 2032.",
+        "langkah": [
+          "Bandingkan kedua kalimat pada bagian target penurunan emisi dan perhatikan perbedaan cakupan sektor."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-06": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The commitment to end the purchase of bottled water for school events by 2028 was removed."
+        },
+        "kutipan_lama": "The District will end the purchase of bottled water for school events by 2028.",
+        "kutipan_baru": null,
+        "langkah": [
+          "Check if the bottled water commitment was moved to another section."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-07": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Komitmen baru untuk memasang 30 titik pengisian kendaraan listrik ditambahkan."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "Dinas Pekerjaan Umum Kabupaten Bukit Sari akan memasang 30 titik pengisian kendaraan listrik hingga akhir 2028.",
+        "langkah": [
+          "Periksa dokumen baru untuk memastikan komitmen ini ada."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-08": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The water loss reduction target changed from 18 percent to 12 percent."
+        },
+        "kutipan_lama": "The Board will reduce network water losses by 18 percent by 2030.",
+        "kutipan_baru": "The Board will reduce network water losses by 12 percent by 2030.",
+        "langkah": [
+          "Compare the percentage figures in both target statements."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-09": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dasar_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tahun dasar perbandingan emisi berubah dari tingkat emisi tahun 2015 menjadi skenario bisnis seperti biasa."
+        },
+        "kutipan_lama": "Kota Sumberjaya akan menurunkan emisi sebesar 30 persen pada 2030 dibandingkan tingkat emisi tahun 2015",
+        "kutipan_baru": "Kota Sumberjaya akan menurunkan emisi sebesar 30 persen pada 2030 dibandingkan skenario bisnis seperti biasa",
+        "langkah": [
+          "Bandingkan kalimat 2.1 pada kedua dokumen untuk melihat perubahan pembandingnya."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-10": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-11": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-12": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-13": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Penulisan besaran target berubah dari kata empat puluh persen menjadi angka 40 persen."
+        },
+        "kutipan_lama": "Politeknik akan mengurangi sisa makanan di kantin sebesar empat puluh persen pada akhir 2030",
+        "kutipan_baru": "Politeknik akan mengurangi sisa makanan di kantin sebesar 40 persen pada 31 Desember 2030",
+        "langkah": [
+          "Periksa penulisan persentase sisa makanan pada kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tenggat waktu diperjelas dari akhir 2030 menjadi 31 Desember 2030."
+        },
+        "kutipan_lama": "Politeknik akan mengurangi sisa makanan di kantin sebesar empat puluh persen pada akhir 2030",
+        "kutipan_baru": "Politeknik akan mengurangi sisa makanan di kantin sebesar 40 persen pada 31 Desember 2030",
+        "langkah": [
+          "Bandingkan tanggal tenggat waktu pengurangan sisa makanan pada kedua kalimat."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-14": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-15": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The obligation level changed from must to should."
+        },
+        "kutipan_lama": "The Trust must cut anaesthetic gas emissions by 50 percent by 2028.",
+        "kutipan_baru": "The Trust should cut anaesthetic gas emissions by 50 percent by 2028.",
+        "langkah": [
+          "Compare both commitments to verify the change in modal verb."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The target deadline shifted from 2030 to 2032."
+        },
+        "kutipan_lama": "The Trust will source all electricity at its hospitals from renewable sources by 2030.",
+        "kutipan_baru": "The Trust will source all electricity at its hospitals from renewable sources by 2032.",
+        "langkah": [
+          "Check the target year in both versions."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The scope of the annual sustainability report was restricted to its three main hospitals."
+        },
+        "kutipan_lama": "The Trust will publish an annual sustainability report.",
+        "kutipan_baru": "The Trust will publish an annual sustainability report for its three main hospitals.",
+        "langkah": [
+          "Compare the reporting scope in both versions."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-16": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Komitmen pemilahan sampah 60 persen pada 2029 dihapus dari bagian komitmen."
+        },
+        "kutipan_lama": "Kabupaten Tirta Asri akan memilah 60 persen sampah rumah tangga pada 2029",
+        "kutipan_baru": null,
+        "langkah": [
+          "Periksa apakah komitmen tersebut dipindahkan ke bagian lain dokumen baru."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Target pemilahan sampah sebesar 75 persen pada 2029 ditambahkan pada bagian target tambahan."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "Kabupaten Tirta Asri akan memilah 75 persen sampah rumah tangga pada 2029",
+        "langkah": [],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-17": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tenggat waktu penghentian pembakaran jerami bergeser dari akhir 2028 ke 30 Juni 2029."
+        },
+        "kutipan_lama": "Dinas Pertanian akan menghentikan pembakaran jerami di lahan sawah pada akhir 2028",
+        "kutipan_baru": "Dinas Pertanian akan menghentikan pembakaran jerami di lahan sawah pada 30 Juni 2029",
+        "langkah": [
+          "Bandingkan kedua kalimat pada poin 2.1 untuk melihat perubahan batas waktu."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-18": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Cakupan gas rumah kaca yang dikurangi berubah dari karbon dioksida, metana, dan dinitrogen oksida menjadi hanya karbon dioksida."
+        },
+        "kutipan_lama": "covering carbon dioxide, methane and nitrous oxide",
+        "kutipan_baru": "covering carbon dioxide only",
+        "langkah": [
+          "Bandingkan daftar gas yang tercakup pada komitmen 2.1 di kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-19": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dasar_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Tahun dasar untuk pengurangan kemasan plastik berubah dari tingkat tahun 2020 menjadi proyeksi bisnis seperti biasa (business-as-usual)."
+        },
+        "kutipan_lama": "The Cooperative will cut plastic packaging by 30 percent by 2030 compared with 2020 levels.",
+        "kutipan_baru": "The Cooperative will cut plastic packaging by 30 percent by 2030 compared with a business-as-usual projection.",
+        "langkah": [
+          "Bandingkan frasa pembanding akhir pada kalimat komitmen di kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-20": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Komitmen menghentikan penggunaan kendaraan bermesin diesel di area kampus pada 2028 telah dihapus."
+        },
+        "kutipan_lama": "Institut akan menghentikan penggunaan kendaraan bermesin diesel di area kampus pada 2028.",
+        "kutipan_baru": null,
+        "langkah": [
+          "Periksa apakah komitmen penghilangan kendaraan diesel dipindahkan ke dokumen lain."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "sint-21": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "A new commitment to recycle 70 percent of non-clinical waste by 2030 has been added."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "The Group will recycle 70 percent of its non-clinical waste by 2030.",
+        "langkah": [
+          "Check the commitments section of the new document to verify the added text."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "ndc-2016-2021": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Cakupan komitmen dikurangi dengan menghapus sektor perikanan dari peningkatan produktivitas."
+        },
+        "kutipan_lama": "improved agriculture and fisheries’ productivity",
+        "kutipan_baru": "improved agriculture productivity",
+        "langkah": [
+          "Bandingkan kalimat implementasi pada paragraf kedua di kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Nilai proyeksi skenario BAU pada tahun 2030 berubah dari 2,869 GtCO2e menjadi 2.87 GtCO2e."
+        },
+        "kutipan_lama": "The BAU scenario is projected approximately 2,869 GtCO2e in 2030",
+        "kutipan_baru": "The BAU scenario was projected approximately 2.87 GtCO2e in 2030",
+        "langkah": [
+          "Periksa nilai numerik proyeksi BAU pada paragraf ketiga di kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "ndc-2021-2022": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Komitmen pengurangan emisi 26% pada tahun 2020 telah dihapus dari dokumen baru."
+        },
+        "kutipan_lama": "Indonesia has voluntarily committed to reduce unconditionally 26% of its greenhouse gases against the business as usual scenario by the year 2020.",
+        "kutipan_baru": null,
+        "langkah": [
+          "Periksa dokumen lama dan dokumen baru untuk memastikan kalimat tentang target 2020 tidak ada."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Angka proyeksi skenario BAU pada tahun 2030 berubah dari 2.87 GtCO2e menjadi 2.869 GtCO2-eq."
+        },
+        "kutipan_lama": "The BAU scenario was projected approximately 2.87 GtCO2e in 2030 which is updated from the BAU scenario on the INDC due to existing condition on energy policy development in particular in coal fired power plant.",
+        "kutipan_baru": "The BAU scenario was projected approximately 2.869 GtCO2-eq in 2030 which was updated from the BAU scenario on the INDC along with energy policy development particularly in coal fired power plant.",
+        "langkah": [
+          "Bandingkan angka proyeksi BAU pada kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Target kontribusi bersyarat meningkat dari 41% menjadi 43.20% pada tahun 2030."
+        },
+        "kutipan_lama": "Indonesia could increase its contribution up to 41% reduction of emissions by 2030, subject to availability of international support for finance, technology transfer and development and capacity building.",
+        "kutipan_baru": "Indonesia can increase its contribution up to 43.20% reduction of emissions in 2030 conditionally, compared to 41% in the 1st NDC, subject to availability of international support for finance, technology transfer and development and capacity building.",
+        "langkah": [
+          "Periksa persentase kontribusi bersyarat di kedua dokumen."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Penambahan target pengurangan emisi nir-syarat sebesar 31.89% dalam Enhanced NDC."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "The Enhanced NDC increases unconditional emission reduction target of 31.89%, compared to 29% in the 1st NDC.",
+        "langkah": [
+          "Pastikan kalimat mengenai peningkatan target nir-syarat 31.89% hanya ada di dokumen baru."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "ndc-2021-2022-lts": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The obligation regarding when prerequisites will be addressed changed from future implementation to past completion."
+        },
+        "kutipan_lama": "Conducive environment for investment, structural reform to support growth, and well-designed climate policy as prerequisites for a successful LTS will be addressed during the development process and implementation of LTS.",
+        "kutipan_baru": "Conducive environment for investment, structural reform to support growth, and well-designed climate policy as prerequisites for a successful LTS have been addressed during the development process of LTS.",
+        "langkah": [
+          "Compare the verbs 'will be addressed' and 'have been addressed'."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "New commitments regarding emissions peak, 2050 targets, and net zero emissions timeline were added."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "Under the scenario compatible with 1.5 0C goals (LCCP), greenhouse gas emissions will peak in 2030 at 1.24 GtCO2-eq of CO2-eq and then decline and continue to decline to reach 0.54 GtCO2-eq in 2050. It is expected that net zero emissions (NZE) will be achieved by 2060 or sooner.",
+        "langkah": [
+          "Check that the text appears only in the new document."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  }
+}
