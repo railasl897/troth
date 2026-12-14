@@ -1,0 +1,241 @@
+{
+  "nyata-01": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "kewajiban_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The 45% reduction target changed from partly conditional to entirely unconditional."
+        },
+        "kutipan_lama": "This consist of 35% on an unconditional basis and a further 10% is condition upon receipt of climate finance, technology transfer and capacity building from developed countries.",
+        "kutipan_baru": "The 45% of carbon intensity reduction is unconditional;",
+        "langkah": [
+          "Compare the conditions mentioned in both documents."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "The GHG coverage is expanded to seven greenhouse gases."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "The GHG coverage is expanded to seven (7) greenhouse gasses (GHG): Carbon dioxide (CO2), Methane (CH4), Nitrous oxide (N2O), Hydrofluorocarbons (HFCs), Perfluorocarbon (PFCs), Sulphur hexafluoride (SF6) and Nitrogen trifluoride (NF3).",
+        "langkah": [],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-02": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-03": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Unconditional emission reduction contribution increased from 9% to 15.8% and conditional contribution increased from 27% to 43.5%."
+        },
+        "kutipan_lama": "Viet Nam will have reduced its GHG emissions by 9% compared to the BAU scenario by 2030 with its own domestic resources. This contribution can be raised up to 27% with international support",
+        "kutipan_baru": "Unconditional contribution increased from 9% to 15.8% and Conditional contribution increased from 27% to 43.5%.",
+        "langkah": [
+          "Compare the percentage values in both documents."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-04": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-05": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-06": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Penetapan tahun dasar 2010 ditambahkan sebagai tahap kegiatan mitigasi."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "penetapan tahun dasar 2010",
+        "langkah": [],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Target pengurangan emisi 50% pada tahun 2030 ditambahkan."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "menetapkan target 50% (lima puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "langkah": [],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Target net zero emission pada tahun 2050 ditambahkan."
+        },
+        "kutipan_lama": null,
+        "kutipan_baru": "menetapkan net zero emission pada tahun 2050",
+        "langkah": [],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-07": {
+    "konfig": "A",
+    "perubahan": [
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Aim 1 changed from net zero across entire operations to a 50% reduction in operational Scope 1 and 2 emissions in 2030."
+        },
+        "kutipan_lama": "Our aim 1 is to be net zero across our entire operations on an absolute basis by 2050 or sooner. This aim relates to Scope 1 and 2 GHG emissions (around 55Mte CO2e in 2019).",
+        "kutipan_baru": "For aim 1 we now aim for a 50% reduction in our operational Scope 1 and 2 emissions in 2030 (formerly 30-35%).",
+        "langkah": [
+          "Compare the target description of aim 1 in both documents."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "nilai_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Aim 3 2050 target changed from a 50% reduction to net zero."
+        },
+        "kutipan_lama": "Our aim 3 is to cut the carbon intensity of the products we sell by 50% by 2050 or sooner.",
+        "kutipan_baru": "For aim 3 we are aiming to reduce to net zero the average carbon intensity of sold energy products by 2050 or sooner (previously a reduction of 50%).",
+        "langkah": [
+          "Check the target for aim 3 in 2050 in both documents."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": null,
+        "butir_baru": null,
+        "detail": {
+          "ringkasan": "Aim 3 was expanded to include physically traded energy products."
+        },
+        "kutipan_lama": "Our aim 3 is to cut the carbon intensity of the products we sell by 50% by 2050 or sooner.",
+        "kutipan_baru": "We also expanded aim 3 to include physically traded energy products.",
+        "langkah": [
+          "Check the scope addition in aim 3."
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_pasti",
+          "status": "perlu_ditinjau",
+          "alasan": "konfigurasi A: tanpa pemeriksaan"
+        }
+      }
+    ],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-08": {
+    "konfig": "A",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "nyata-01": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": "v1-001",
+        "butir_baru": "v2-001",
+        "detail": {
+          "dari": [
+            "greenhouse gas (GHG) emissions intensity of GDP"
+          ],
+          "ke": [
+            "economy-wide"
+          ],
+          "ditambah": [
+            "economy-wide"
+          ],
+          "dihapus": [
+            "greenhouse gas (GHG) emissions intensity of GDP"
+          ]
+        },
+        "kutipan_lama": "Malaysia intends to reduce its greenhouse gas (GHG) emissions intensity of GDP by 45% by 2030 relative to the emissions intensity of GDP in 2005",
+        "kutipan_baru": "Malaysia intends to reduce its economy-wide carbon intensity1 (against GDP) of 45% in 2030 compared to 2005 level.",
+        "langkah": [
+          "scope sets differ (compared as text)"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menunjukkan perubahan cakupan dari intensitas emisi gas rumah kaca GDP menjadi economy-wide carbon intensity."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-001",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Malaysia intends to reduce its greenhouse gas (GHG) emissions intensity of GDP by 45% by 2030 relative to the emissions intensity of GDP in 2005",
+        "pelaku": "Malaysia",
+        "tindakan": "reduce its greenhouse gas emissions intensity of GDP",
+        "nilai": {
+          "jumlah_teks": "45%",
+          "jumlah": 45.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": "2005",
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "greenhouse gas (GHG) emissions intensity of GDP"
+        ],
+        "catatan": []
+      }
+    ],
+    "butir_baru": [
+      {
+        "id": "v2-001",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "Malaysia intends to reduce its economy-wide carbon intensity1 (against GDP) of 45% in 2030 compared to 2005 level.",
+        "pelaku": "Malaysia",
+        "tindakan": "reduce its economy-wide carbon intensity against GDP",
+        "nilai": {
+          "jumlah_teks": "45%",
+          "jumlah": 45.0,
+          "satuan": "persen",
+          "kondisi": "unconditional"
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": "2005 level",
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "economy-wide"
+        ],
+        "catatan": []
+      }
+    ],
+    "ragu": [],
+    "ditanya": 1,
+    "gagal": []
+  },
+  "nyata-02": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": "v1-004",
+        "butir_baru": "v2-004",
+        "detail": {
+          "dari": [
+            "new and renewable energy",
+            "primary energy supply"
+          ],
+          "ke": [
+            "new and renewable energy",
+            "primary energy supply mix"
+          ],
+          "ditambah": [
+            "primary energy supply mix"
+          ],
+          "dihapus": [
+            "primary energy supply"
+          ]
+        },
+        "kutipan_lama": "Government Regulation No. 79/2014 on National Energy Policy, set out the ambition to transform, by 2025 and 2050, the primary energy supply mix with shares as follows: a) new and renewable energy at least 23% in 2025 and at least 31% in 2050; b) oil should be less than 25% in 2025 and less than 20% in 2050; c) coal should be minimum 30% in 2025 and minimum 25% in 2050; and d) gas should be minimum 22% in 2025 and minimum 24% in 2050.",
+        "kutipan_baru": "Government Regulation No. 79/2014 on National Energy Policy, set out the ambition to transform, by 2025 and 2050, the primary energy supply mix with shares as follows: a) new and renewable energy at least 23% in 2025 and at least 31% in 2050",
+        "langkah": [
+          "scope sets differ (compared as text)"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "tidak_mendukung",
+          "status": "ditolak",
+          "alasan": "The quotes exist but the judge says they do not support the claim, so it is rejected. Kutipan lama dan baru sama-sama menyebutkan primary energy supply mix, sehingga klaim penghapusan tidak terbukti."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-004",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Government Regulation No. 79/2014 on National Energy Policy, set out the ambition to transform, by 2025 and 2050, the primary energy supply mix with shares as follows: a) new and renewable energy at least 23% in 2025 and at least 31% in 2050; b) oil should be less than 25% in 2025 and less than 20% in 2050; c) coal should be minimum 30% in 2025 and minimum 25% in 2050; and d) gas should be minimum 22% in 2025 and minimum 24% in 2050.",
+        "pelaku": "Government Regulation No. 79/2014 on National Energy Policy",
+        "tindakan": "transform the primary energy supply mix",
+        "nilai": {
+          "jumlah_teks": "23%",
+          "jumlah": 23.0,
+          "satuan": "persen",
+          "kondisi": "at least"
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2025,
+            "bagian": null
+          },
+          "iso": "2025-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "primary energy supply",
+          "new and renewable energy"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      }
+    ],
+    "butir_baru": [
+      {
+        "id": "v2-004",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "Government Regulation No. 79/2014 on National Energy Policy, set out the ambition to transform, by 2025 and 2050, the primary energy supply mix with shares as follows: a) new and renewable energy at least 23% in 2025 and at least 31% in 2050",
+        "pelaku": "Government Regulation No. 79/2014 on National Energy Policy",
+        "tindakan": "transform the primary energy supply mix",
+        "nilai": {
+          "jumlah_teks": "at least 23%",
+          "jumlah": 23.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2025,
+            "bagian": null
+          },
+          "iso": "2025-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "primary energy supply mix",
+          "new and renewable energy"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      }
+    ],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-03": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-001",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Viet Nam will have reduced its GHG emissions by 9% compared to the BAU scenario by 2030 with its own domestic resources.",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama menyatakan komitmen penurunan emisi sedangkan kutipan baru tidak ada, menunjukkan komitmen tersebut telah dihapus."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-001",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Viet Nam will have reduced its GHG emissions by 9% compared to the BAU scenario by 2030 with its own domestic resources.",
+        "pelaku": "Viet Nam",
+        "tindakan": "reduced its GHG emissions",
+        "nilai": {
+          "jumlah_teks": "9%",
+          "jumlah": 9.0,
+          "satuan": "persen",
+          "kondisi": "with its own domestic resources"
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": "BAU scenario",
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "GHG emissions"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      }
+    ],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-04": {
+    "konfig": "D",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-05": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "tenggat_bergeser",
+        "butir_lama": "v1-002",
+        "butir_baru": "v2-001",
+        "detail": {
+          "dari": "2039-12-31",
+          "ke": "2030-12-31",
+          "selisih_bulan": -108
+        },
+        "kutipan_lama": "We have an ambitious plan to take us to net zero emissions by 2039",
+        "kutipan_baru": "we’ve set out a clear pathway to take us to zero emissions in our operations by 2030 and net zero emissions across our value chain by 2039",
+        "langkah": [
+          "old deadline 2039-12-31, new deadline 2030-12-31",
+          "dates differ: -108 months apart, deadline shifted"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama menunjukkan tahun 2039 dan kutipan baru menunjukkan tahun 2030 untuk operasi serta 2039 untuk rantai nilai, yang membuktikan pergeseran tenggat waktu."
+        }
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": "v1-002",
+        "butir_baru": "v2-001",
+        "detail": {
+          "dari": [],
+          "ke": [
+            "operations"
+          ],
+          "ditambah": [
+            "operations"
+          ],
+          "dihapus": []
+        },
+        "kutipan_lama": "We have an ambitious plan to take us to net zero emissions by 2039",
+        "kutipan_baru": "we’ve set out a clear pathway to take us to zero emissions in our operations by 2030 and net zero emissions across our value chain by 2039",
+        "langkah": [
+          "scope sets differ (compared as text)"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru secara eksplisit menambahkan cakupan operations yang tidak ada pada kutipan lama."
+        }
+      },
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-003",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our Climate Transition Action Plan explains the steps we're taking to reduce emissions to zero within our own operations by 2030 and to net zero across our value chain by 2039",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menunjukkan status (tidak ada), yang sesuai dengan klaim bahwa komitmen dihapus di versi baru."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-002",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "We have an ambitious plan to take us to net zero emissions by 2039",
+        "pelaku": "We",
+        "tindakan": "take us to net zero emissions",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2039,
+            "bagian": null
+          },
+          "iso": "2039-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": []
+      },
+      {
+        "id": "v1-003",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our Climate Transition Action Plan explains the steps we're taking to reduce emissions to zero within our own operations by 2030 and to net zero across our value chain by 2039",
+        "pelaku": "we",
+        "tindakan": "reduce emissions to zero within our own operations",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "our own operations"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      }
+    ],
+    "butir_baru": [
+      {
+        "id": "v2-001",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "we’ve set out a clear pathway to take us to zero emissions in our operations by 2030 and net zero emissions across our value chain by 2039",
+        "pelaku": "we",
+        "tindakan": "take us to zero emissions",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "operations"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      }
+    ],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  },
+  "nyata-06": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "dasar_berubah",
+        "butir_lama": "v1-001",
+        "butir_baru": "v2-001",
+        "detail": {
+          "dari": null,
+          "ke": "Dasar Pengukuran"
+        },
+        "kutipan_lama": "komitmen Gubernur untuk menurunkan 30% (tiga puluh persen) emisi Gas Rumah Kaca (GRK) pada tahun 2030",
+        "kutipan_baru": "mencapai tingkat emisi 30% (tiga puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "langkah": [
+          "baseline differs: None to Dasar Pengukuran"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru secara eksplisit menambahkan referensi ke Dasar Pengukuran yang sebelumnya tidak ada di kutipan lama."
+        }
+      },
+      {
+        "jenis": "cakupan_berubah",
+        "butir_lama": "v1-001",
+        "butir_baru": "v2-001",
+        "detail": {
+          "dari": [
+            "Gas Rumah Kaca"
+          ],
+          "ke": [],
+          "ditambah": [],
+          "dihapus": [
+            "Gas Rumah Kaca"
+          ]
+        },
+        "kutipan_lama": "komitmen Gubernur untuk menurunkan 30% (tiga puluh persen) emisi Gas Rumah Kaca (GRK) pada tahun 2030",
+        "kutipan_baru": "mencapai tingkat emisi 30% (tiga puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "langkah": [
+          "scope sets differ (compared as text)"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama menyebutkan emisi Gas Rumah Kaca (GRK), sedangkan kutipan baru tidak lagi menyebutkannya."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-002",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "menetapkan target 50% (lima puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama kosong dan kutipan baru memuat komitmen baru yang diklaim."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-003",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "menetapkan net zero emission pada tahun 2050",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama kosong yang menunjukkan penambahan komitmen baru pada versi terbaru."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-001",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "komitmen Gubernur untuk menurunkan 30% (tiga puluh persen) emisi Gas Rumah Kaca (GRK) pada tahun 2030",
+        "pelaku": "Gubernur",
+        "tindakan": "menurunkan emisi Gas Rumah Kaca",
+        "nilai": {
+          "jumlah_teks": "30%",
+          "jumlah": 30.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "Gas Rumah Kaca"
+        ],
+        "catatan": []
+      }
+    ],
+    "butir_baru": [
+      {
+        "id": "v2-001",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "mencapai tingkat emisi 30% (tiga puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "pelaku": null,
+        "tindakan": "mencapai tingkat emisi",
+        "nilai": {
+          "jumlah_teks": "30% (tiga puluh persen)",
+          "jumlah": 30.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": "Dasar Pengukuran",
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": []
+      },
+      {
+        "id": "v2-002",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "menetapkan target 50% (lima puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "pelaku": null,
+        "tindakan": "menetapkan target di bawah Dasar Pengukuran",
+        "nilai": {
+          "jumlah_teks": "50% (lima puluh persen)",
+          "jumlah": 50.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": "Dasar Pengukuran",
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": []
+      },
+      {
+        "id": "v2-003",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "menetapkan net zero emission pada tahun 2050",
+        "pelaku": null,
+        "tindakan": "menetapkan net zero emission",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": []
+      }
+    ],
+    "ragu": [],
+    "ditanya": 1,
+    "gagal": []
+  },
+  "nyata-07": {
+    "konfig": "D",
+    "perubahan": [
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-003",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our aim 1 is to be net zero across our entire operations on an absolute basis by 2050 or sooner",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menunjukkan status (tidak ada) yang berarti komitmen pada kutipan lama telah dihapus."
+        }
+      },
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-004",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our aim 2 is to be net zero on an absolute basis across the carbon in our upstream oil and gas production by 2050 or sooner.",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama menyatakan komitmen net zero pada 2050 dan kutipan baru menunjukkan bahwa komitmen tersebut tidak ada lagi."
+        }
+      },
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-005",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our aim 3 is to cut the carbon intensity of the products we sell by 50% by 2050 or sooner",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menyatakan tidak ada sementara kutipan lama berisi komitmen yang dimaksud, sehingga komitmen tersebut memang telah dihapus."
+        }
+      },
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-006",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our aim 4 is to install methane measurement at all our existing major oil and gas processing sites by 2023, publish the data, and then drive a 50% reduction in methane intensity of our operations",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menunjukkan komitmen tersebut telah dihapus karena berisi keterangan tidak ada."
+        }
+      },
+      {
+        "jenis": "dihapus",
+        "butir_lama": "v1-007",
+        "butir_baru": null,
+        "detail": {},
+        "kutipan_lama": "Our aim 5 is to increase the proportion of investment we make into our non-oil and gas businesses",
+        "kutipan_baru": null,
+        "langkah": [
+          "old item has no counterpart in the new version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan baru menunjukkan bahwa komitmen tersebut sudah tidak ada sama sekali."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-005",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "we now aim for a 50% reduction in our operational Scope 1 and 2 emissions in 2030",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama bernilai tidak ada, menunjukkan adanya penambahan komitmen baru pada kutipan baru."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-006",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "targeting a 10-15% reduction by 2025 (previously 20%) in the emissions associated with the carbon in our upstream oil and gas production",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama bernilai tidak ada dan kutipan baru menunjukkan komitmen baru yang ditambahkan."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-007",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "we are aiming to reduce to net zero the average carbon intensity of sold energy products by 2050 or sooner",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama kosong dan kutipan baru mencakup komitmen baru tentang pengurangan intensitas karbon."
+        }
+      },
+      {
+        "jenis": "ditambahkan",
+        "butir_lama": null,
+        "butir_baru": "v2-008",
+        "detail": {},
+        "kutipan_lama": null,
+        "kutipan_baru": "we expect to invest more than 40%, or $6-8 billion of our capital expenditure in transition growth engines by 2025",
+        "langkah": [
+          "new item has no counterpart in the old version"
+        ],
+        "bukti": {
+          "kutipan_ada": true,
+          "dukungan": "mendukung",
+          "status": "terverifikasi",
+          "alasan": "The quotes appear verbatim in the documents, the judge says they support the claim, and the rules agree. Kutipan lama menyatakan tidak ada, sementara kutipan baru menampilkan komitmen investasi baru."
+        }
+      }
+    ],
+    "butir_lama": [
+      {
+        "id": "v1-001",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "We’ve set five aims to get bp to net zero by 2050 or sooner",
+        "pelaku": "bp",
+        "tindakan": "get to net zero",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      },
+      {
+        "id": "v1-002",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "we set out our ambition to be a net zero company by 2050 or sooner",
+        "pelaku": "we",
+        "tindakan": "to be a net zero company",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      },
+      {
+        "id": "v1-003",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our aim 1 is to be net zero across our entire operations on an absolute basis by 2050 or sooner",
+        "pelaku": null,
+        "tindakan": "to be net zero across our entire operations on an absolute basis",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "Scope 1 and 2 GHG emissions"
+        ],
+        "catatan": []
+      },
+      {
+        "id": "v1-004",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our aim 2 is to be net zero on an absolute basis across the carbon in our upstream oil and gas production by 2050 or sooner.",
+        "pelaku": null,
+        "tindakan": "to be net zero on an absolute basis across the carbon in our upstream oil and gas production",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tidak_jelas",
+            "alasan": "by 2050 or sooner"
+          },
+          "iso": null
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "upstream oil and gas production"
+        ],
+        "catatan": [
+          "deadline needs review: ekspresi tidak jelas: by 2050 or sooner"
+        ]
+      },
+      {
+        "id": "v1-005",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our aim 3 is to cut the carbon intensity of the products we sell by 50% by 2050 or sooner",
+        "pelaku": "We",
+        "tindakan": "cut the carbon intensity of the products we sell",
+        "nilai": {
+          "jumlah_teks": "50%",
+          "jumlah": 50.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "carbon intensity of the products we sell"
+        ],
+        "catatan": []
+      },
+      {
+        "id": "v1-006",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our aim 4 is to install methane measurement at all our existing major oil and gas processing sites by 2023, publish the data, and then drive a 50% reduction in methane intensity of our operations",
+        "pelaku": "Our",
+        "tindakan": "install methane measurement and publish data and drive reduction in methane intensity",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2023,
+            "bagian": null
+          },
+          "iso": "2023-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "existing major oil and gas processing sites"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      },
+      {
+        "id": "v1-007",
+        "versi": "v1",
+        "halaman": null,
+        "kutipan": "Our aim 5 is to increase the proportion of investment we make into our non-oil and gas businesses",
+        "pelaku": "Our",
+        "tindakan": "to increase the proportion of investment we make into our non-oil and gas businesses",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tanpa_tenggat"
+          },
+          "iso": null
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "non-oil and gas businesses"
+        ],
+        "catatan": []
+      }
+    ],
+    "butir_baru": [
+      {
+        "id": "v2-001",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "We’ve set five aims to get bp to net zero by 2050 or sooner",
+        "pelaku": "bp",
+        "tindakan": "get to net zero",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak"
+        ]
+      },
+      {
+        "id": "v2-002",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "set out our ambition to be a net zero company by 2050 or sooner",
+        "pelaku": "we",
+        "tindakan": "set out our ambition to be a net zero company",
+        "nilai": null,
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": null
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [],
+        "catatan": []
+      },
+      {
+        "id": "v2-005",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "we now aim for a 50% reduction in our operational Scope 1 and 2 emissions in 2030",
+        "pelaku": "we",
+        "tindakan": "reduction in our operational Scope and emissions",
+        "nilai": {
+          "jumlah_teks": "50%",
+          "jumlah": 50.0,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2030,
+            "bagian": null
+          },
+          "iso": "2030-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "Scope 1",
+          "Scope 2",
+          "operational"
+        ],
+        "catatan": []
+      },
+      {
+        "id": "v2-006",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "targeting a 10-15% reduction by 2025 (previously 20%) in the emissions associated with the carbon in our upstream oil and gas production",
+        "pelaku": null,
+        "tindakan": "reduction in the emissions associated with the carbon in our upstream oil and gas production",
+        "nilai": {
+          "jumlah_teks": "10-15%",
+          "jumlah": null,
+          "satuan": "persen",
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2025,
+            "bagian": null
+          },
+          "iso": "2025-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "upstream oil and gas production"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak",
+          "value range 10.0 to 15.0"
+        ]
+      },
+      {
+        "id": "v2-007",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "we are aiming to reduce to net zero the average carbon intensity of sold energy products by 2050 or sooner",
+        "pelaku": null,
+        "tindakan": "reduce to net zero the average carbon intensity of sold energy products",
+        "nilai": {
+          "jumlah_teks": "net zero",
+          "jumlah": null,
+          "satuan": null,
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2050,
+            "bagian": "akhir"
+          },
+          "iso": "2050-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "diupayakan",
+        "cakupan": [
+          "sold energy products"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak",
+          "number 'net zero' needs review: tidak ada angka dalam teks"
+        ]
+      },
+      {
+        "id": "v2-008",
+        "versi": "v2",
+        "halaman": null,
+        "kutipan": "we expect to invest more than 40%, or $6-8 billion of our capital expenditure in transition growth engines by 2025",
+        "pelaku": null,
+        "tindakan": "to invest in transition growth engines",
+        "nilai": {
+          "jumlah_teks": "more than 40%, or $6-8 billion",
+          "jumlah": null,
+          "satuan": null,
+          "kondisi": null
+        },
+        "tenggat": {
+          "ekspresi": {
+            "tipe": "tahun",
+            "nilai": 2025,
+            "bagian": null
+          },
+          "iso": "2025-12-31"
+        },
+        "dasar": null,
+        "kewajiban": "tidak_jelas",
+        "cakupan": [
+          "transition growth engines"
+        ],
+        "catatan": [
+          "teks butir memuat lebih dari satu komitmen; hanya yang pertama diekstrak",
+          "value range 6000000000.0 to 8000000000.0"
+        ]
+      }
+    ],
+    "ragu": [],
+    "ditanya": 2,
+    "gagal": []
+  },
+  "nyata-08": {
+    "konfig": "D",
+    "perubahan": [],
+    "butir_lama": [],
+    "butir_baru": [],
+    "ragu": [],
+    "ditanya": 0,
+    "gagal": []
+  }
+}

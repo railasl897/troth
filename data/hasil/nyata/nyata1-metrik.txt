@@ -1,0 +1,18 @@
+A: TP 5 FP 4 FN 7 | presisi 0.556 (0.267, 0.811) recall 0.417 (0.193, 0.68) F1 0.476 | ditolak 0 | alarm pada pasangan berkunci kosong 0
+   nyata-01: kunci 2 prediksi 2 TP 1 FP 1 FN 1
+   nyata-02: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+   nyata-03: kunci 4 prediksi 1 TP 1 FP 0 FN 3
+   nyata-04: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+   nyata-05: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+   nyata-06: kunci 2 prediksi 3 TP 2 FP 1 FN 0
+   nyata-07: kunci 4 prediksi 3 TP 1 FP 2 FN 3
+   nyata-08: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+D: TP 3 FP 15 FN 9 | presisi 0.167 (0.058, 0.392) recall 0.250 (0.089, 0.532) F1 0.200 | ditolak 1 | alarm pada pasangan berkunci kosong 3
+   nyata-01: kunci 2 prediksi 1 TP 0 FP 1 FN 2
+   nyata-02: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+   nyata-03: kunci 4 prediksi 1 TP 0 FP 1 FN 4
+   nyata-04: kunci 0 prediksi 0 TP 0 FP 0 FN 0
+   nyata-05: kunci 0 prediksi 3 TP 0 FP 3 FN 0
+   nyata-06: kunci 2 prediksi 4 TP 2 FP 2 FN 0
+   nyata-07: kunci 4 prediksi 9 TP 1 FP 8 FN 3
+   nyata-08: kunci 0 prediksi 0 TP 0 FP 0 FN 0
