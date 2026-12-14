@@ -86,6 +86,15 @@ Public NDC pairs, reported separately:
 
 On the long-term strategy pair, configuration D scored lower than A.
 
+Real-document set. After the synthetic and NDC runs, we ran one pass on 8 pairs of real public documents (`data/nyata`; sources in `data/nyata/sumber.md`): 4 pairs with changes and 4 with no meaningful change. The prompt was not tuned on these texts. The answer key (`data/kunci-nyata-claude.csv`, 12 keyed changes) was written by Claude from reading the two versions, not by independent human labelers, and Claude also helped collect and trim the pairs, so the key is not independent of the pair selection. Results are indicative only.
+
+| Config | TP | FP | FN | Precision (95% Wilson) | Recall (95% Wilson) | F1 |
+|---|---|---|---|---|---|---|
+| A | 5 | 4 | 7 | 0.556 (0.267 to 0.811) | 0.417 (0.193 to 0.680) | 0.476 |
+| D | 3 | 15 | 9 | 0.167 (0.058 to 0.392) | 0.250 (0.089 to 0.532) | 0.200 |
+
+On these documents D did not beat A, unlike on the synthetic set. On the four no-change pairs A raised no false alarm, while D raised three, all on one pair where only the wording was rewritten with the same commitments. On a web page that was restructured (bp), D reported all five old items as deleted and four new items as added; we have not yet separated how many of those are real changes missing from the key and how many are errors. It is one run, with 8 pairs and wide intervals, and source type partly predicts the label (government documents mostly changed, company documents mostly unchanged). Details and limits are in `docs/HASIL-NYATA.md`.
+
 The answer keys were written with the help of a language model, so these numbers measure agreement with those keys, not accuracy on real documents. The prompt was tuned on the text of NDC 2022, so NDC results are not held-out. Changes can be missed, rejected outputs are still shown, and tables and scanned pages must be converted to text first.
 
 ## Novelty
