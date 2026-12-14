@@ -1,0 +1,142 @@
+[
+  {
+    "id_pasangan": "nyata-01",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-01-lama.txt",
+    "berkas_baru": "data/nyata/nyata-01-baru.txt",
+    "kunci": [
+      {
+        "jenis": "kewajiban_berubah",
+        "kutipan_lama": "a further 10% is condition upon receipt of climate finance, technology transfer and capacity building from developed countries",
+        "kutipan_baru": "(a) The 45% of carbon intensity reduction is unconditional;",
+        "ragu": "ya"
+      },
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "(c) The GHG coverage is expanded to seven (7) greenhouse gasses (GHG)",
+        "ragu": "tidak"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "nyata-02",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-02-lama.txt",
+    "berkas_baru": "data/nyata/nyata-02-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "nyata-03",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-03-lama.txt",
+    "berkas_baru": "data/nyata/nyata-03-baru.txt",
+    "kunci": [
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "Viet Nam will have reduced its GHG emissions by 9% compared to the BAU scenario by 2030 with its own domestic resources",
+        "kutipan_baru": "Unconditional contribution increased from 9% to 15.8%",
+        "ragu": "tidak"
+      },
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "This contribution can be raised up to 27% with international support",
+        "kutipan_baru": "Conditional contribution increased from 27% to 43.5%",
+        "ragu": "tidak"
+      },
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "The implementation of NDC 2022 is in line with net zero target indicated in the National Climate Change Strategy to 2050",
+        "ragu": "tidak"
+      },
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "identification of measures to reduce methane emissions to achieve the 2030 target of a 30% reduction from 2020 levels by 2030 under the Global Methane Pledge",
+        "ragu": "tidak"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "nyata-04",
+    "bahasa": "id",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-04-lama.txt",
+    "berkas_baru": "data/nyata/nyata-04-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "nyata-05",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-05-lama.txt",
+    "berkas_baru": "data/nyata/nyata-05-baru.txt",
+    "kunci": []
+  },
+  {
+    "id_pasangan": "nyata-06",
+    "bahasa": "id",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-06-lama.txt",
+    "berkas_baru": "data/nyata/nyata-06-baru.txt",
+    "kunci": [
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "menetapkan target 50% (lima puluh persen) di bawah Dasar Pengukuran pada tahun 2030",
+        "ragu": "tidak"
+      },
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "menetapkan net zero emission pada tahun 2050",
+        "ragu": "tidak"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "nyata-07",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-07-lama.txt",
+    "berkas_baru": "data/nyata/nyata-07-baru.txt",
+    "kunci": [
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "For aim 1 we now aim for a 50% reduction in our operational Scope 1 and 2 emissions in 2030",
+        "ragu": "ya"
+      },
+      {
+        "jenis": "ditambahkan",
+        "kutipan_lama": "",
+        "kutipan_baru": "we are now targeting a 10-15% reduction by 2025 (previously 20%)",
+        "ragu": "ya"
+      },
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "Our aim 3 is to cut the carbon intensity of the products we sell by 50% by 2050 or sooner",
+        "kutipan_baru": "we are aiming to reduce to net zero the average carbon intensity of sold energy products by 2050 or sooner",
+        "ragu": "tidak"
+      },
+      {
+        "jenis": "nilai_berubah",
+        "kutipan_lama": "Our aim 5 is to increase the proportion of investment we make into our non-oil and gas businesses",
+        "kutipan_baru": "we expect to invest more than 40%, or $6-8 billion of our capital expenditure in transition growth engines by 2025",
+        "ragu": "ya"
+      }
+    ]
+  },
+  {
+    "id_pasangan": "nyata-08",
+    "bahasa": "en",
+    "sumber": "publik",
+    "berkas_lama": "data/nyata/nyata-08-lama.txt",
+    "berkas_baru": "data/nyata/nyata-08-baru.txt",
+    "kunci": []
+  }
+]
