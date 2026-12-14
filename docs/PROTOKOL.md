@@ -42,12 +42,13 @@ Pasangan nyata **tidak dipakai untuk menyetel** apa pun di atas. Bila setelah me
 * Setelah kedua kunci selesai dan **dibekukan**, kesepakatan dihitung dari kunci sebelum rekonsiliasi. Perbedaan lalu dibahas dan satu kunci rujukan dibuat, dengan catatan alasan untuk setiap butir yang berubah.
 * Kunci rujukan disimpan dengan berkas kunci masing-masing pelabel, supaya proses rekonsiliasi dapat ditelusuri.
 
-**Perubahan untuk set nyata (14 Desember 2026).** Set nyata dilabeli oleh satu orang, Rifa, yang juga memilih pasangannya. Dua pelabel mandiri seperti di atas tidak dikerjakan untuk set ini. Akibatnya:
+**Perubahan untuk set nyata (14 Desember 2026).** Set nyata tidak dilabeli oleh dua pelabel manusia mandiri: Rifa memilih pasangannya dan kuncinya disusun Claude (lihat butir terakhir). Dua pelabel mandiri seperti di atas tidak dikerjakan untuk set ini. Akibatnya:
 
 * Kappa Cohen tidak dihitung untuk set nyata, dan tidak ada klaim kesepakatan antarpelabel manusia untuk set ini.
-* Karena pemilih pasangan dan pelabel orang yang sama, hasil pada set nyata hanya indikatif.
+* Karena pemilih pasangan dan penyusun kunci berkaitan, hasil pada set nyata hanya indikatif.
 * Kunci Noval dan Nezsya untuk dua pasangan NDC (Vietnam dan Malaysia) tidak dipakai. Isi kunci Noval pernah dibaca oleh asistennya sebelum ia melabeli, jadi tidak mandiri.
-* Rifa menyusun kunci dari bacaannya sendiri, sebelum melihat keluaran sistem, dan kunci dibekukan di repo sebelum A dan D dijalankan.
+* Kunci set nyata (`data/kunci-nyata-claude.csv`) disusun oleh Claude dari membaca teks kedua versi, bukan oleh pelabel manusia mandiri, lalu ditinjau Rifa. Claude juga membantu mengumpulkan dan merapikan pasangan dokumennya, jadi kunci tidak independen dari proses pemilihan. Kunci dibuat sebelum keluaran sistem dilihat dan dibekukan di repo sebelum A dan D dijalankan.
+* Pada set ini, kesepakatan sistem dengan kunci adalah kesepakatan dengan kunci buatan model, bukan dengan manusia mandiri, dan ditulis begitu di laporan.
 
 
 ## 5. Metrik
