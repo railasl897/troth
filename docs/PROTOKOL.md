@@ -42,6 +42,14 @@ Pasangan nyata **tidak dipakai untuk menyetel** apa pun di atas. Bila setelah me
 * Setelah kedua kunci selesai dan **dibekukan**, kesepakatan dihitung dari kunci sebelum rekonsiliasi. Perbedaan lalu dibahas dan satu kunci rujukan dibuat, dengan catatan alasan untuk setiap butir yang berubah.
 * Kunci rujukan disimpan dengan berkas kunci masing-masing pelabel, supaya proses rekonsiliasi dapat ditelusuri.
 
+**Perubahan untuk set nyata (14 Desember 2026).** Set nyata dilabeli oleh satu orang, Rifa, yang juga memilih pasangannya. Dua pelabel mandiri seperti di atas tidak dikerjakan untuk set ini. Akibatnya:
+
+* Kappa Cohen tidak dihitung untuk set nyata, dan tidak ada klaim kesepakatan antarpelabel manusia untuk set ini.
+* Karena pemilih pasangan dan pelabel orang yang sama, hasil pada set nyata hanya indikatif.
+* Kunci Noval dan Nezsya untuk dua pasangan NDC (Vietnam dan Malaysia) tidak dipakai. Isi kunci Noval pernah dibaca oleh asistennya sebelum ia melabeli, jadi tidak mandiri.
+* Rifa menyusun kunci dari bacaannya sendiri, sebelum melihat keluaran sistem, dan kunci dibekukan di repo sebelum A dan D dijalankan.
+
+
 ## 5. Metrik
 
 Per kelompok data (sintetis, NDC, nyata), untuk konfigurasi A (hanya model) dan D (jalur lengkap):
